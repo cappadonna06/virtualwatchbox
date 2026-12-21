@@ -46,6 +46,7 @@ const SKIP_APPROVED      = ARGV.includes('--skip-approved')
 const ONLY_NEW           = ARGV.includes('--only-new')
 const ONLY_IDS_RAW       = flag('--only')
 const NO_TAG_OVERRIDES   = ARGV.includes('--no-tag-overrides')
+const PRESERVE_SOURCE_ALPHA = ARGV.includes('--preserve-source-alpha')
 const DRY_RUN            = ARGV.includes('--dry-run')
 const LIMIT              = Number(flag('--limit') ?? 0)
 const OUT_SUFFIX         = (flag('--out-suffix') ?? '').replace(/^[-_]+/, '')
@@ -96,6 +97,7 @@ Output:
   --dry-run            Print what would be processed; don't write anything.
 
 Tuning:
+  --preserve-source-alpha Preserve a reviewed, already-transparent product image; skip ML.
   --no-tag-overrides   Don't bump per-watch knobs based on review tags (default ON when --only-flagged
                        or --skip-approved is set).
 
@@ -376,6 +378,7 @@ async function main() {
     const watchId = withoutExtension(rawFilename)
     const review = reviews?.get(watchId)
     const opts: ProcessOptions = useTagOverrides && review?.tags ? overridesForTags(review.tags) : {}
+    if (PRESERVE_SOURCE_ALPHA) opts.preserveSourceAlpha = true
     const t0 = Date.now()
     const entry = await processImage(rawFilename, { png: processedDir, webp: processedWebpDir }, opts)
     if (entry) {

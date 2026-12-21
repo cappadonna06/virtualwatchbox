@@ -1,11 +1,11 @@
 {
   "_meta": {
     "note": "Snapshot of the LIVE on-site catalog (Supabase catalog_watches rows that have a watch_images photo). Source of truth is Supabase; regenerate with `npm run catalog:export-live`. Do not hand-edit.",
-    "catalog_total": 40626,
-    "on_site_total": 4163,
-    "with_lug_width": 3843,
-    "integrated_bracelet": 607,
-    "lug_resolved_pct": 98.5
+    "catalog_total": 40632,
+    "on_site_total": 4177,
+    "with_lug_width": 3850,
+    "integrated_bracelet": 611,
+    "lug_resolved_pct": 98.4
   },
   "watches": [
     {
@@ -7380,6 +7380,19 @@
       "estimated_value": 34798
     },
     {
+      "id": "audemars-piguet-15720st-oo-a027ca-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak Offshore Diver",
+      "model_family": "Royal Oak Offshore",
+      "reference": "15720ST.OO.A027CA.01",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 34419
+    },
+    {
       "id": "audemars-piguet-15500st-oo-1220st-01",
       "brand": "Audemars Piguet",
       "model": "Royal Oak Selfwinding",
@@ -9317,6 +9330,45 @@
       "estimated_value": 6500
     },
     {
+      "id": "cartier-wssa0018",
+      "brand": "Cartier",
+      "model": "Santos de Cartier Large",
+      "model_family": null,
+      "reference": "WSSA0018",
+      "watch_type": "Dress",
+      "case_size_mm": 39.8,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Silver",
+      "estimated_value": 7901
+    },
+    {
+      "id": "cartier-wssa0029",
+      "brand": "Cartier",
+      "model": "Santos de Cartier Medium",
+      "model_family": null,
+      "reference": "WSSA0029",
+      "watch_type": "Dress",
+      "case_size_mm": 35.1,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Silver",
+      "estimated_value": 7556
+    },
+    {
+      "id": "cartier-wssa0032",
+      "brand": "Cartier",
+      "model": "Santos-Dumont XL",
+      "model_family": null,
+      "reference": "WSSA0032",
+      "watch_type": "Dress",
+      "case_size_mm": 33.9,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 6711
+    },
+    {
       "id": "cartier-w4ta0016",
       "brand": "Cartier",
       "model": "Tank",
@@ -9562,6 +9614,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 3757
+    },
+    {
+      "id": "cartier-wgta0011",
+      "brand": "Cartier",
+      "model": "Tank Louis Cartier",
+      "model_family": "Tank",
+      "reference": "WGTA0011",
+      "watch_type": "Dress",
+      "case_size_mm": 25.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 13240
     },
     {
       "id": "cartier-wsta0041",
@@ -13228,6 +13293,19 @@
       "bracelet_type": null,
       "dial_color": "Green",
       "estimated_value": 6619
+    },
+    {
+      "id": "iwc-iw388101",
+      "brand": "IWC",
+      "model": "Pilot's Watch Chronograph 41",
+      "model_family": null,
+      "reference": "IW388101",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 7637
     },
     {
       "id": "iwc-iw387901",
@@ -47823,6 +47901,32 @@
       "estimated_value": 298
     },
     {
+      "id": "seiko-hdb003",
+      "brand": "Seiko",
+      "model": "5 Sports SKX 145th Anniversary",
+      "model_family": "5 Sports",
+      "reference": "HDB003",
+      "watch_type": "Sport",
+      "case_size_mm": 42.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Purple",
+      "estimated_value": 0
+    },
+    {
+      "id": "seiko-hab011",
+      "brand": "Seiko",
+      "model": "Astron GPS Solar 145th Anniversary",
+      "model_family": "Astron",
+      "reference": "HAB011",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43.3,
+      "lug_width_mm": 14,
+      "bracelet_type": "integrated",
+      "dial_color": "Purple",
+      "estimated_value": 0
+    },
+    {
       "id": "seiko-sarb017",
       "brand": "Seiko",
       "model": "Mechanical",
@@ -47885,6 +47989,19 @@
       "lug_width_mm": 20,
       "bracelet_type": null,
       "dial_color": "Power Reserve",
+      "estimated_value": 0
+    },
+    {
+      "id": "seiko-hcb006",
+      "brand": "Seiko",
+      "model": "Presage Cocktail Time GMT 145th Anniversary",
+      "model_family": "Presage Cocktail Time",
+      "reference": "HCB006",
+      "watch_type": "GMT",
+      "case_size_mm": 40.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Purple",
       "estimated_value": 0
     },
     {
@@ -48057,6 +48174,19 @@
       "estimated_value": 2204
     },
     {
+      "id": "seiko-hbj005",
+      "brand": "Seiko",
+      "model": "Prospex Speedtimer 145th Anniversary",
+      "model_family": "Prospex Speedtimer",
+      "reference": "HBJ005",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41.4,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Purple",
+      "estimated_value": 0
+    },
+    {
       "id": "seiko-srp773",
       "brand": "Seiko",
       "model": "Prospex Turtle",
@@ -48094,6 +48224,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 871
+    },
+    {
+      "id": "seiko-hfl001",
+      "brand": "Seiko",
+      "model": "Rotocall 145th Anniversary",
+      "model_family": "Rotocall",
+      "reference": "HFL001",
+      "watch_type": "Sport",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 0
     },
     {
       "id": "seiko-sarb033",
@@ -49773,6 +49916,19 @@
       "estimated_value": 3335
     },
     {
+      "id": "tag-heuer-cbn2011-ba0642",
+      "brand": "TAG Heuer",
+      "model": "Carrera Chronograph",
+      "model_family": "Carrera",
+      "reference": "CBN2011.BA0642",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 5302
+    },
+    {
       "id": "tag-heuer-cbn2a10-ba0643",
       "brand": "TAG Heuer",
       "model": "Carrera Chronograph",
@@ -49979,6 +50135,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 1724
+    },
+    {
+      "id": "tag-heuer-caw211p-fc6356",
+      "brand": "TAG Heuer",
+      "model": "Monaco",
+      "model_family": null,
+      "reference": "CAW211P.FC6356",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 6632
     },
     {
       "id": "tag-heuer-cbl2111-ba0644",
@@ -51928,6 +52097,19 @@
       "lug_width_mm": 20,
       "bracelet_type": null,
       "dial_color": "Blue",
+      "estimated_value": 0
+    },
+    {
+      "id": "tudor-m9140g1a0u-0001",
+      "brand": "Tudor",
+      "model": "Northflag GMT",
+      "model_family": "Northflag",
+      "reference": "M9140G1A0U-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 12,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
       "estimated_value": 0
     },
     {

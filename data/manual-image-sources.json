@@ -2,5 +2,19 @@
   "_comment_README": "Manual image URL overrides for npm run images:acquire. Tried BEFORE watchbase/wikimedia. Map catalog_watch_id (lowercase, with brand prefix) to a direct image URL. URL must return an image (PNG/JPG/WebP), not an HTML page. Real-browser sources like rolex.com/tudor.com/etc. work because you copy the resolved CDN URL — Cloudflare doesn't block the image bytes once you have the direct URL. Examples below.",
   "_comment_example_1": "Tudor Black Bay 41 M79540-0004 — image URL right-clicked from tudorwatch.com",
   "_comment_example_2": "Sinn 556 family — your example. We don't currently have 556-0101 in our seed but if you add it, this would land it.",
-  "sinn-556-0101": "https://watchbase.com/images/uploads/sinn/instrument-watches/556-0101.jpg"
+  "sinn-556-0101": "https://watchbase.com/images/uploads/sinn/instrument-watches/556-0101.jpg",
+  "cartier-wssa0018": "https://lexington-watches.com/uploads/library/cartier/wssa0018.webp",
+  "cartier-wssa0029": "https://lexington-watches.com/uploads/library/cartier/wssa0029.webp",
+  "cartier-wssa0032": "https://lexington-watches.com/uploads/library/cartier/wssa0032.webp",
+  "tag-heuer-cbn2011-ba0642": "https://lexington-watches.com/uploads/library/tag-heuer/cbn2011ba0642.webp",
+  "iwc-iw388101": "https://lexington-watches.com/uploads/library/iwc/iw388101.webp",
+  "cartier-wgta0011": "https://lexington-watches.com/uploads/library/cartier/wgta0011.webp",
+  "audemars-piguet-15720st-oo-a027ca-01": "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/watch-760?dpr=off&fmt=png-alpha&size=900%2C0",
+  "tag-heuer-caw211p-fc6356": "https://www.tagheuer.com/on/demandware.static/-/Sites-tagheuer-master/default/dwe9708487/TAG_Heuer_Monaco/CAW211P.FC6356/CAW211P.FC6356_Soldier.png?expansion=true&impolicy=TrimRatioResize&ratioHeight=5&ratioWidth=4&width=1200",
+  "seiko-hbj005": "https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2026/03/10/21/16/HBJ005P1/HBJ005P1.png?mh=1200&mw=1200",
+  "seiko-hcb006": "https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2026/06/16/21/10/HCB006J1/HCB006J1.png?mh=1200&mw=1200",
+  "seiko-hdb003": "https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2026/03/31/21/09/HDB003K1/HDB003K1.png?mh=1200&mw=1200",
+  "seiko-hfl001": "https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2026/03/05/21/15/HFL001P1/HFL001P1.png?mh=1200&mw=1200",
+  "seiko-hab011": "https://www.seikowatches.com/us-en/-/media/Images/Product--Image/All/Seiko/2026/06/23/21/13/HAB011J1/HAB011J1.png?mh=1200&mw=1200",
+  "tudor-m9140g1a0u-0001": "https://cdn.shopify.com/s/files/1/0721/9897/9877/files/tudor-m9140g1a0u-0001_9b2393cf-cbeb-4594-a03f-44f5fef86c58_1200x.png?v=1788274716"
 }

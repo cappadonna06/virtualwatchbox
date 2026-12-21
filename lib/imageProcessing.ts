@@ -12,6 +12,8 @@ export type ProcessOptions = {
   // Quality knobs. Defaults are tuned for the global catalog. The batch
   // script bumps these per-watch based on watch_image_reviews tags when
   // re-processing a flagged row.
+  // Only for reviewed product sources that already have a clean transparent silhouette.
+  preserveSourceAlpha?: boolean
   maskDilationPasses?: number   // ML under-shoot recovery; 0 to disable
   featherSigma?: number         // alpha-edge softening; 0 to disable
 }
@@ -795,6 +797,14 @@ export async function processWatchImageBuffer(
   const sourceWidth = sourceMeta.width ?? 0
   const sourceHeight = sourceMeta.height ?? 0
 
+  if (opts.preserveSourceAlpha) {
+    const alpha = (await sharp(sourceBuffer).stats()).channels[3]
+    if (alpha.min !== 0 || alpha.max <= ALPHA_THRESHOLD) {
+      throw new Error('Preserving source alpha requires a non-empty transparent cutout')
+    }
+    return frameWatchImage(sourceBuffer, sourceWidth, sourceHeight, false, true)
+  }
+
   // 2. Sample edge background BEFORE any removal so the shadow pass downstream
   //    knows what colour was being shadowed onto. After ML, the borders are
   //    transparent and this signal would be lost.
@@ -883,8 +893,17 @@ export async function processWatchImageBuffer(
   // 7. Standard cleanup + framing — unchanged from the prior pipeline.
   working = await removeSmallAlphaComponents(working)
   working = await removeBottomStudioPlatform(working)
-  working = await cropToAlphaBounds(working)
+  return frameWatchImage(working, sourceWidth, sourceHeight, backgroundRemovalApplied)
+}
 
+async function frameWatchImage(
+  input: Buffer,
+  sourceWidth: number,
+  sourceHeight: number,
+  backgroundRemovalApplied: boolean,
+  preserveSourceAlpha = false,
+): Promise<ProcessedImage> {
+  const working = await cropToAlphaBounds(input)
   const trimMeta = await sharp(working).metadata()
   const xPad = Math.max(1, Math.round((trimMeta.width ?? sourceWidth) * 0.05))
   const yPad = Math.max(1, Math.round((trimMeta.height ?? sourceHeight) * 0.05))
@@ -895,7 +914,7 @@ export async function processWatchImageBuffer(
     .toBuffer()
 
   const resized = await sharp(padded).resize({ height: OUTPUT_HEIGHT, withoutEnlargement: false }).png().toBuffer()
-  const pngBuffer = await removeBottomStudioPlatform(resized)
+  const pngBuffer = preserveSourceAlpha ? resized : await removeBottomStudioPlatform(resized)
   const processedMeta = await sharp(pngBuffer).metadata()
   const webpBuffer = await sharp(pngBuffer).webp({ quality: 88 }).toBuffer()
 
