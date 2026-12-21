@@ -22,6 +22,7 @@ import { useCollectionSession } from '@/app/collection/CollectionSessionProvider
 import WatchTray from '@/components/playground/WatchTray'
 import { packToSlotCount } from '@/lib/watchboxOverflow'
 import WatchBox from '@/components/collection/WatchBox'
+import WatchboxConfigControls from '@/components/collection/WatchboxConfigControls'
 import ResponsiveSidebarSheet from '@/components/collection/ResponsiveSidebarSheet'
 import WatchSidebar from '@/components/collection/WatchSidebar'
 import SortDropdown from '@/components/collection/SortDropdown'
@@ -1309,6 +1310,7 @@ function WatchboxView({
             </span>
             <button
               onClick={() => setCustomizerOpen(value => !value)}
+              aria-expanded={customizerOpen}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -1338,6 +1340,7 @@ function WatchboxView({
               top: '100%',
               right: 0,
               zIndex: 20,
+              width: 'min(400px, 100%)',
               marginTop: 4,
               border: '1px solid #EAE5DC',
               borderRadius: 8,
@@ -1345,95 +1348,22 @@ function WatchboxView({
               boxShadow: '0 4px 20px rgba(26,20,16,0.1)',
               overflow: 'hidden',
               opacity: customizerOpen ? 1 : 0,
+              visibility: customizerOpen ? 'visible' : 'hidden',
               transform: customizerOpen ? 'translateY(0) scale(1)' : 'translateY(-4px) scale(0.98)',
               transformOrigin: 'top right',
               pointerEvents: customizerOpen ? 'auto' : 'none',
               transition: 'opacity 0.18s ease, transform 0.18s ease',
             }}
           >
-            <div style={{ padding: '9px 12px', borderBottom: '1px solid #F0EBE3', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', flexShrink: 0, width: 48 }}>
-                Slots
-              </span>
-              <div style={{ display: 'flex', gap: 4 }}>
-                {SLOT_COUNTS.map(slot => (
-                  <button
-                    key={slot.n}
-                    onClick={() => onSlotCountChange(slot.n)}
-                    style={{
-                      fontFamily: 'var(--font-dm-sans)',
-                      fontSize: 12,
-                      fontWeight: 500,
-                      padding: '3px 9px',
-                      borderRadius: 4,
-                      border: box.slotCount === slot.n ? '1px solid #C9A84C' : '1px solid #E0DAD0',
-                      background: box.slotCount === slot.n ? 'rgba(201,168,76,0.06)' : 'transparent',
-                      color: box.slotCount === slot.n ? brand.colors.goldDeep : '#A89880',
-                      cursor: 'pointer',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    {slot.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div style={{ padding: '9px 12px', borderBottom: '1px solid #F0EBE3', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', flexShrink: 0, width: 48 }}>
-                Frame
-              </span>
-              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${FRAMES.length}, 24px)`, gap: 7 }}>
-                {FRAMES.map(frame => (
-                  <div key={frame.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <div
-                      onClick={() => onFrameChange(frame.id)}
-                      title={frame.label}
-                      style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: '50%',
-                        background: frame.swatchColor,
-                        cursor: 'pointer',
-                        border: box.frame === frame.id ? '2px solid #C9A84C' : '2px solid transparent',
-                        boxShadow: '0 1px 4px rgba(0,0,0,0.15)',
-                        transition: 'border-color 0.15s',
-                      }}
-                    />
-                    <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: box.frame === frame.id ? '#1A1410' : '#A89880', fontWeight: box.frame === frame.id ? 700 : 400, textAlign: 'center', marginTop: 6 }}>
-                      {frame.label.split(' ')[0]}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ padding: '9px 12px', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', flexShrink: 0, width: 48 }}>
-                Lining
-              </span>
-              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${LININGS.length}, 24px)`, gap: 7 }}>
-                {LININGS.map(lining => (
-                  <div key={lining.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <div
-                      onClick={() => onLiningChange(lining.id)}
-                      title={lining.label}
-                      style={{
-                        width: 24,
-                        height: 24,
-                        borderRadius: '50%',
-                        background: lining.color,
-                        cursor: 'pointer',
-                        border: box.lining === lining.id ? '2px solid #C9A84C' : lining.id === 'cream' ? '2px solid #e0dbd0' : '2px solid transparent',
-                        boxShadow: '0 1px 4px rgba(0,0,0,0.15)',
-                        transition: 'border-color 0.15s',
-                      }}
-                    />
-                    <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: box.lining === lining.id ? '#1A1410' : '#A89880', fontWeight: box.lining === lining.id ? 700 : 400, textAlign: 'center', marginTop: 6 }}>
-                      {lining.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <WatchboxConfigControls
+              compact
+              frameId={box.frame}
+              liningId={box.lining}
+              slotCount={box.slotCount}
+              onFrameChange={onFrameChange}
+              onLiningChange={onLiningChange}
+              onSlotCountChange={onSlotCountChange}
+            />
           </div>
         </div>
       </div>
@@ -1484,6 +1414,8 @@ function WatchboxView({
             borderRadius: '20px 20px 0 0',
             display: 'flex',
             flexDirection: 'column',
+            maxHeight: 'calc(100dvh - 16px)',
+            overflowY: 'auto',
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'center', padding: '12px 0 0' }}>
@@ -1515,61 +1447,15 @@ function WatchboxView({
               </div>
             </div>
           </div>
-          <div style={{ padding: '0 20px 32px', background: '#FFFFFF', flexShrink: 0 }}>
-            <div style={{ padding: '14px 0', borderBottom: '1px solid #F0EBE3' }}>
-              <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', marginBottom: 10 }}>
-                Slots
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                {SLOT_COUNTS.map(slot => (
-                  <button
-                    key={slot.n}
-                    onClick={() => onSlotCountChange(slot.n)}
-                    style={{
-                      flex: 1,
-                      fontFamily: 'var(--font-dm-sans)',
-                      fontSize: 14,
-                      fontWeight: 500,
-                      padding: '8px 0',
-                      borderRadius: 6,
-                      border: box.slotCount === slot.n ? '1px solid #C9A84C' : '1px solid #E0DAD0',
-                      background: box.slotCount === slot.n ? 'rgba(201,168,76,0.06)' : 'transparent',
-                      color: box.slotCount === slot.n ? brand.colors.goldDeep : '#A89880',
-                      cursor: 'pointer',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    {slot.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div style={{ padding: '14px 0', borderBottom: '1px solid #F0EBE3' }}>
-              <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', marginBottom: 10 }}>
-                Frame · <span style={{ color: '#1A1410', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: 12 }}>{fr.label}</span>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${FRAMES.length}, minmax(0, 1fr))`, gap: 4 }}>
-                {FRAMES.map(frame => (
-                  <div key={frame.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, cursor: 'pointer' }} onClick={() => onFrameChange(frame.id)}>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: frame.swatchColor, border: box.frame === frame.id ? '2.5px solid #C9A84C' : '2.5px solid transparent', outline: box.frame === frame.id ? '1.5px solid rgba(201,168,76,0.3)' : '1.5px solid transparent', outlineOffset: 2, boxShadow: '0 1px 4px rgba(0,0,0,0.18)', transition: 'border-color 0.15s, outline-color 0.15s' }} />
-                    <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: box.frame === frame.id ? '#1A1410' : '#A89880', textAlign: 'center', letterSpacing: '0.02em', transition: 'color 0.15s' }}>{frame.label.split(' ')[0]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ padding: '14px 0 0' }}>
-              <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', marginBottom: 10 }}>
-                Lining · <span style={{ color: '#1A1410', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: 12 }}>{ln.label}</span>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${LININGS.length}, minmax(0, 1fr))`, gap: 4 }}>
-                {LININGS.map(lining => (
-                  <div key={lining.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5, cursor: 'pointer' }} onClick={() => onLiningChange(lining.id)}>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: lining.color, border: box.lining === lining.id ? '2.5px solid #C9A84C' : lining.id === 'cream' ? '2.5px solid #e0dbd0' : '2.5px solid transparent', outline: box.lining === lining.id ? '1.5px solid rgba(201,168,76,0.3)' : '1.5px solid transparent', outlineOffset: 2, boxShadow: '0 1px 4px rgba(0,0,0,0.18)', transition: 'border-color 0.15s, outline-color 0.15s' }} />
-                    <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: box.lining === lining.id ? '#1A1410' : '#A89880', textAlign: 'center', letterSpacing: '0.02em', transition: 'color 0.15s' }}>{lining.label.split(' ')[0]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div style={{ padding: '0 20px 32px', background: brand.colors.white, flexShrink: 0 }}>
+            <WatchboxConfigControls
+              frameId={box.frame}
+              liningId={box.lining}
+              slotCount={box.slotCount}
+              onFrameChange={onFrameChange}
+              onLiningChange={onLiningChange}
+              onSlotCountChange={onSlotCountChange}
+            />
           </div>
         </div>
       )}
