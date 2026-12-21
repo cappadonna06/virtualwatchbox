@@ -166,7 +166,7 @@
     { "brand": "Bell & Ross", "reference": "BR05A-BL-ST/SST", "nicknames": ["BR 05"] },
 
     { "brand": "Heuer", "reference": "1153",             "nicknames": ["Monaco"] },
-    { "brand": "TAG Heuer", "reference": "CAW211P.FC6356", "nicknames": ["Monaco"] },
+    { "brand": "TAG Heuer", "reference": "CAW211P.FC6356", "nicknames": ["Monaco", "Steve McQueen"] },
     { "brand": "Heuer", "reference": "2447",             "nicknames": ["Carrera"] },
     { "brand": "Heuer", "reference": "1153B",            "nicknames": ["Monaco", "Steve McQueen"] },
 
@@ -201,6 +201,14 @@
     { "brand": "Grand Seiko", "reference": "SBGH271",    "nicknames": ["Mt. Iwate"] },
     { "brand": "Grand Seiko", "reference": "SBGA413",    "nicknames": ["Cherry Blossom", "Sakura"] },
     { "brand": "Grand Seiko", "reference": "SBGH267",    "nicknames": ["Hi-Beat Iwate"] },
+
+    { "brand": "Seiko", "reference": "HBC006",          "nicknames": ["Edo Purple"] },
+    { "brand": "Seiko", "reference": "HBJ005",          "nicknames": ["Edo Purple"] },
+    { "brand": "Seiko", "reference": "HAB011",          "nicknames": ["Edo Purple"] },
+    { "brand": "Seiko", "reference": "HCB006",          "nicknames": ["Edo Purple"] },
+    { "brand": "Seiko", "reference": "HDB003",          "nicknames": ["Edo Purple"] },
+    { "brand": "Seiko", "reference": "HFL001",          "nicknames": ["Edo Purple", "Rotocall"] },
+    { "brand": "Tudor", "reference": "M9140G1A0U-0001", "nicknames": ["North Flag"] },
 
     { "brand": "Seiko", "reference": "SKX007J1",         "nicknames": ["SKX007"] },
     { "brand": "Seiko", "reference": "SPB143",           "nicknames": ["62MAS Reissue"] },

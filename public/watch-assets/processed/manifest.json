@@ -2211,6 +2211,17 @@
     "backgroundRemovalApplied": true
   },
   {
+    "watchId": "audemars-piguet-15720st-oo-a027ca-01",
+    "rawFilename": "audemars-piguet-15720st-oo-a027ca-01.png",
+    "pngPath": "/watch-assets/processed/audemars-piguet-15720st-oo-a027ca-01.png",
+    "webpPath": "/watch-assets/processed/webp/audemars-piguet-15720st-oo-a027ca-01.webp",
+    "sourceWidth": 900,
+    "sourceHeight": 1200,
+    "processedWidth": 586,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
     "watchId": "audemars-piguet-16202ba-oo-1240ba-01",
     "rawFilename": "audemars-piguet-16202ba-oo-1240ba-01.jpg",
     "pngPath": "/watch-assets/processed/audemars-piguet-16202ba-oo-1240ba-01.png",
@@ -7326,6 +7337,17 @@
     "backgroundRemovalApplied": true
   },
   {
+    "watchId": "cartier-wgta0011",
+    "rawFilename": "cartier-wgta0011.webp",
+    "pngPath": "/watch-assets/processed/cartier-wgta0011.png",
+    "webpPath": "/watch-assets/processed/webp/cartier-wgta0011.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 400,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
     "watchId": "cartier-wgta0091",
     "rawFilename": "cartier-wgta0091.jpg",
     "pngPath": "/watch-assets/processed/cartier-wgta0091.png",
@@ -7377,6 +7399,39 @@
     "sourceWidth": 637,
     "sourceHeight": 1024,
     "processedWidth": 560,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "cartier-wssa0018",
+    "rawFilename": "cartier-wssa0018.webp",
+    "pngPath": "/watch-assets/processed/cartier-wssa0018.png",
+    "webpPath": "/watch-assets/processed/webp/cartier-wssa0018.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 508,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "cartier-wssa0029",
+    "rawFilename": "cartier-wssa0029.webp",
+    "pngPath": "/watch-assets/processed/cartier-wssa0029.png",
+    "webpPath": "/watch-assets/processed/webp/cartier-wssa0029.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 538,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "cartier-wssa0032",
+    "rawFilename": "cartier-wssa0032.webp",
+    "pngPath": "/watch-assets/processed/cartier-wssa0032.png",
+    "webpPath": "/watch-assets/processed/webp/cartier-wssa0032.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 513,
     "processedHeight": 900,
     "backgroundRemovalApplied": true
   },
@@ -9104,6 +9159,17 @@
     "sourceWidth": 945,
     "sourceHeight": 1024,
     "processedWidth": 579,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "iwc-iw388101",
+    "rawFilename": "iwc-iw388101.webp",
+    "pngPath": "/watch-assets/processed/iwc-iw388101.png",
+    "webpPath": "/watch-assets/processed/webp/iwc-iw388101.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 556,
     "processedHeight": 900,
     "backgroundRemovalApplied": true
   },
@@ -33616,6 +33682,61 @@
     "backgroundRemovalApplied": true
   },
   {
+    "watchId": "seiko-hab011",
+    "rawFilename": "seiko-hab011.png",
+    "pngPath": "/watch-assets/processed/seiko-hab011.png",
+    "webpPath": "/watch-assets/processed/webp/seiko-hab011.webp",
+    "sourceWidth": 1102,
+    "sourceHeight": 1102,
+    "processedWidth": 661,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
+    "watchId": "seiko-hbj005",
+    "rawFilename": "seiko-hbj005.png",
+    "pngPath": "/watch-assets/processed/seiko-hbj005.png",
+    "webpPath": "/watch-assets/processed/webp/seiko-hbj005.webp",
+    "sourceWidth": 1102,
+    "sourceHeight": 1102,
+    "processedWidth": 621,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
+    "watchId": "seiko-hcb006",
+    "rawFilename": "seiko-hcb006.png",
+    "pngPath": "/watch-assets/processed/seiko-hcb006.png",
+    "webpPath": "/watch-assets/processed/webp/seiko-hcb006.webp",
+    "sourceWidth": 1102,
+    "sourceHeight": 1102,
+    "processedWidth": 610,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
+    "watchId": "seiko-hdb003",
+    "rawFilename": "seiko-hdb003.png",
+    "pngPath": "/watch-assets/processed/seiko-hdb003.png",
+    "webpPath": "/watch-assets/processed/webp/seiko-hdb003.webp",
+    "sourceWidth": 1102,
+    "sourceHeight": 1102,
+    "processedWidth": 620,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
+    "watchId": "seiko-hfl001",
+    "rawFilename": "seiko-hfl001.png",
+    "pngPath": "/watch-assets/processed/seiko-hfl001.png",
+    "webpPath": "/watch-assets/processed/webp/seiko-hfl001.webp",
+    "sourceWidth": 1102,
+    "sourceHeight": 1102,
+    "processedWidth": 549,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
     "watchId": "seiko-sarb017",
     "rawFilename": "seiko-sarb017.png",
     "pngPath": "/watch-assets/processed/seiko-sarb017.png",
@@ -34133,6 +34254,17 @@
     "backgroundRemovalApplied": true
   },
   {
+    "watchId": "tag-heuer-caw211p-fc6356",
+    "rawFilename": "tag-heuer-caw211p-fc6356.png",
+    "pngPath": "/watch-assets/processed/tag-heuer-caw211p-fc6356.png",
+    "webpPath": "/watch-assets/processed/webp/tag-heuer-caw211p-fc6356.webp",
+    "sourceWidth": 1200,
+    "sourceHeight": 1500,
+    "processedWidth": 505,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
+  },
+  {
     "watchId": "tag-heuer-caz101ac-ba0842",
     "rawFilename": "tag-heuer-caz101ac-ba0842.jpg",
     "pngPath": "/watch-assets/processed/tag-heuer-caz101ac-ba0842.png",
@@ -34217,6 +34349,17 @@
     "sourceWidth": 1072,
     "sourceHeight": 1266,
     "processedWidth": 507,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "tag-heuer-cbn2011-ba0642",
+    "rawFilename": "tag-heuer-cbn2011-ba0642.webp",
+    "pngPath": "/watch-assets/processed/tag-heuer-cbn2011-ba0642.png",
+    "webpPath": "/watch-assets/processed/webp/tag-heuer-cbn2011-ba0642.webp",
+    "sourceWidth": 1000,
+    "sourceHeight": 1000,
+    "processedWidth": 513,
     "processedHeight": 900,
     "backgroundRemovalApplied": true
   },
@@ -35363,6 +35506,17 @@
     "processedWidth": 542,
     "processedHeight": 900,
     "backgroundRemovalApplied": true
+  },
+  {
+    "watchId": "tudor-m9140g1a0u-0001",
+    "rawFilename": "tudor-m9140g1a0u-0001.png",
+    "pngPath": "/watch-assets/processed/tudor-m9140g1a0u-0001.png",
+    "webpPath": "/watch-assets/processed/webp/tudor-m9140g1a0u-0001.webp",
+    "sourceWidth": 1200,
+    "sourceHeight": 1200,
+    "processedWidth": 329,
+    "processedHeight": 900,
+    "backgroundRemovalApplied": false
   },
   {
     "watchId": "unimatic-u1-a",

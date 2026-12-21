@@ -45,10 +45,12 @@ When `OPENAI_API_KEY` is set, intake sends a normalized JPEG preview of each inb
 
 Useful flags:
 
+- `npm run images:acquire -- --live --top=100 --dry-run` — prioritize approved catalog references missing primary photos by the current Supabase heat scores. Omit the dry-run flag to acquire raw images.
+
 - `npm run images:intake -- --no-vision` — filename/catalog matching only.
 - `npm run images:apply-intake -- --force` — replaces existing raw files.
 - `npm run images:apply-intake -- --keep-originals` — copies into `raw` and leaves inbox files in place.
-- `npm run images:process -- --trim-background` — stricter Sharp trimming for already-transparent source images.
+- `npm run images:process -- --only=<id1,id2> --preserve-source-alpha --out-suffix=preview` — frame reviewed manufacturer cutouts with their original transparency; bypass segmentation and shadow cleanup. Inspect the source and preview on both light and dark backgrounds before upload.
 - `npm run images:catalog-candidates` — exports approved new-catalog rows for manual catalog insertion.
 
 Optional env:

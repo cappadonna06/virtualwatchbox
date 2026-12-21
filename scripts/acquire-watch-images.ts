@@ -17,6 +17,7 @@
  *
  * Usage:
  *   npm run images:acquire                  # top 500 by heat
+ *   npm run images:acquire -- --live --top=1000  # missing primary photos, ranked by live heat
  *   npm run images:acquire -- --top=1000
  *   npm run images:acquire -- --dry-run
  *   npm run images:acquire -- --sources=wikimedia
@@ -31,7 +32,10 @@
 import fs from 'node:fs/promises'
 import fsSync from 'node:fs'
 import path from 'node:path'
-import { repoRoot, ensureWatchAssetDirs, rawDir } from './watch-image-pipeline'
+import { createClient } from '@supabase/supabase-js'
+import { repoRoot, ensureWatchAssetDirs, rawDir, loadLocalEnv } from './watch-image-pipeline'
+
+loadLocalEnv()
 
 const ARGV = process.argv.slice(2)
 function arg(name: string): string | undefined {
@@ -58,6 +62,7 @@ const DRY_RUN = hasFlag('--dry-run')
 const OVERWRITE = hasFlag('--overwrite')
 const DELAY_MS = Number(process.env.IMAGES_DELAY_MS ?? 800)
 const REF_LIST = arg('--ref-list')
+const LIVE = hasFlag('--live')
 
 const watchbaseCacheDir = path.join(repoRoot, 'data', 'external', 'watchbase-cache')
 const missesCsvPath = path.join(repoRoot, 'data', 'external', '_logs', 'image-acquire-misses.csv')
@@ -298,22 +303,84 @@ async function tryWikimedia(record: WatchRow): Promise<string | null> {
   return null
 }
 
+async function loadLiveWatchRows(): Promise<WatchRow[]> {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY
+  if (!url || !key) throw new Error('--live requires Supabase URL and service role key')
+  const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+
+  const imaged = new Set<string>()
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await supabase.from('watch_images')
+      .select('catalog_watch_id')
+      .eq('variant', 'primary')
+      .order('catalog_watch_id')
+      .range(offset, offset + 999)
+    if (error) throw error
+    for (const row of data) imaged.add(row.catalog_watch_id)
+    if (data.length < 1000) break
+  }
+
+  const scores = new Map<string, { heatScore: number; popularityRank: number }>()
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await supabase.from('catalog_watch_market')
+      .select('catalog_watch_id,heat_score,popularity_rank')
+      .not('heat_score', 'is', null)
+      .order('catalog_watch_id')
+      .range(offset, offset + 999)
+    if (error) throw error
+    for (const row of data) {
+      scores.set(row.catalog_watch_id, {
+        heatScore: row.heat_score,
+        popularityRank: row.popularity_rank ?? 999999,
+      })
+    }
+    if (data.length < 1000) break
+  }
+
+  const pool: WatchRow[] = []
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await supabase.from('catalog_watches')
+      .select('id,brand,model,model_family,reference')
+      .eq('moderation_status', 'approved')
+      .order('id')
+      .range(offset, offset + 999)
+    if (error) throw error
+    for (const row of data) {
+      if (imaged.has(row.id)) continue
+      pool.push({
+        id: row.id,
+        brand: row.brand,
+        model: row.model,
+        modelFamily: row.model_family,
+        reference: row.reference,
+        ...(scores.get(row.id) ?? { heatScore: 0, popularityRank: 999999 }),
+      })
+    }
+    if (data.length < 1000) break
+  }
+  return pool.sort((a, b) => b.heatScore - a.heatScore || a.popularityRank - b.popularityRank || a.id.localeCompare(b.id))
+}
+
 // ─── Main loop ─────────────────────────────────────────────────────────
 
 async function main() {
   ensureWatchAssetDirs()
   await fs.mkdir(path.dirname(missesCsvPath), { recursive: true })
 
-  const enrichedPath = path.resolve(repoRoot, ENRICHED_JSON)
-  if (!fsSync.existsSync(enrichedPath)) {
-    console.error(`Enriched catalog not found at ${enrichedPath}`)
-    console.error('Run `npm run catalog:enrich` first.')
-    process.exit(1)
+  let all: WatchRow[]
+  if (LIVE) {
+    all = await loadLiveWatchRows()
+  } else {
+    const enrichedPath = path.resolve(repoRoot, ENRICHED_JSON)
+    if (!fsSync.existsSync(enrichedPath)) {
+      throw new Error(`Enriched catalog not found at ${enrichedPath}. Use --live to acquire missing photos from Supabase.`)
+    }
+    const enriched = JSON.parse(fsSync.readFileSync(enrichedPath, 'utf8'))
+    all = (enriched.records as WatchRow[])
+      .filter(r => r.brand && r.reference && r.id)
+      .sort((a, b) => (a.popularityRank ?? 999999) - (b.popularityRank ?? 999999))
   }
-  const enriched = JSON.parse(fsSync.readFileSync(enrichedPath, 'utf8'))
-  const all = (enriched.records as WatchRow[])
-    .filter(r => r.brand && r.reference && r.id)
-    .sort((a, b) => (a.popularityRank ?? 999999) - (b.popularityRank ?? 999999))
 
   // --ref-list overrides heat ordering: walk only the ids listed in the CSV
   // (first column = id), in the same heat-sorted order so the most-likely-to-
@@ -337,7 +404,7 @@ async function main() {
     pool = all.filter(r => refIds.has(r.id))
     const missing = refIds.size - pool.length
     console.log(
-      `[images:acquire] --ref-list=${REF_LIST}: ${pool.length} of ${refIds.size} ids matched enriched JSON${missing ? ` (${missing} ids not in enriched data — likely need re-enrich)` : ''}`,
+      `[images:acquire] --ref-list=${REF_LIST}: ${pool.length} of ${refIds.size} ids matched acquisition pool${missing ? ` (${missing} ids unavailable in this acquisition pool)` : ''}`,
     )
   }
 
