@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "Snapshot of the LIVE on-site catalog (Supabase catalog_watches rows that have a watch_images photo). Source of truth is Supabase; regenerate with `npm run catalog:export-live`. Do not hand-edit.",
-    "catalog_total": 40623,
+    "catalog_total": 40626,
     "on_site_total": 4163,
     "with_lug_width": 3843,
     "integrated_bracelet": 607,
