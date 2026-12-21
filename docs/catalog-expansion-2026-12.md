@@ -26,7 +26,7 @@ Eight previously unpictured catalog references were selected using the live Supa
 
 Community interest was established from the [Seiko Edo Purple launch discussion](https://www.reddit.com/r/Watches/comments/1vhz03d/seiko_introduces_six_edo_purple_limited_edition/) and the [Tudor Northflag launch discussion](https://www.reddit.com/r/Watches/comments/1w4e655/tudor_north_flag_what_do_you_think_of_the_new/). The six new references received provisional scores using the existing enthusiast-pick and source-corroboration signals. Market values and global popularity ranks await observed market evidence.
 
-The earlier Seiko HBC006 entry was already imaged. The nickname dictionary now covers all six Edo Purple references. The Santos bracelet metadata and Santos-Dumont XL case width were corrected during intake.
+The earlier Seiko HBC006 entry was already imaged. The nickname dictionary now covers all six Edo Purple references. The Santos bracelet metadata and Santos-Dumont XL case width were corrected during intake. The Tudor Northflag was polished with a closed-bracelet product photo to match the watchbox scale.
 
 ## Next heat priorities
 

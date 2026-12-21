@@ -35514,9 +35514,9 @@
     "webpPath": "/watch-assets/processed/webp/tudor-m9140g1a0u-0001.webp",
     "sourceWidth": 1200,
     "sourceHeight": 1200,
-    "processedWidth": 329,
+    "processedWidth": 525,
     "processedHeight": 900,
-    "backgroundRemovalApplied": false
+    "backgroundRemovalApplied": true
   },
   {
     "watchId": "unimatic-u1-a",
