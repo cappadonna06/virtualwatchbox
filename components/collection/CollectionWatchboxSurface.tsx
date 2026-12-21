@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { FRAMES, LININGS, SLOT_COUNTS, watchboxSlotPadding } from '@/lib/frameConfig'
 import type { ResolvedOwnedWatch } from '@/types/watch'
@@ -9,6 +9,7 @@ import { useCollectionSession } from '@/app/collection/CollectionSessionProvider
 import EditWatchModal from './EditWatchModal'
 import ResponsiveSidebarSheet from './ResponsiveSidebarSheet'
 import WatchBox from './WatchBox'
+import WatchboxConfigControls from './WatchboxConfigControls'
 import WatchSidebar from './WatchSidebar'
 
 const PREVIEW_WIDTH_PADDING = 38
@@ -85,197 +86,6 @@ export function WatchboxPreview({
         </div>
       </div>
     </div>
-  )
-}
-
-function WatchboxConfigControls({
-  frameId,
-  liningId,
-  slotCount,
-  onFrameChange,
-  onLiningChange,
-  onSlotCountChange,
-  compact = false,
-}: {
-  frameId: string
-  liningId: string
-  slotCount: number
-  onFrameChange: (frameId: string) => void
-  onLiningChange: (liningId: string) => void
-  onSlotCountChange: (slotCount: number) => void
-  compact?: boolean
-}) {
-  const frame = FRAMES.find(item => item.id === frameId) ?? FRAMES[0]
-  const lining = LININGS.find(item => item.id === liningId) ?? LININGS[0]
-  const toneBorder = `1px solid ${brand.colors.border}`
-  const labelStyle: CSSProperties = {
-    fontFamily: brand.font.sans,
-    fontSize: 11,
-    fontWeight: 600,
-    letterSpacing: '0.12em',
-    textTransform: 'uppercase',
-    color: brand.colors.muted,
-  }
-
-  return (
-    <>
-      <div
-        style={{
-          padding: compact ? '9px 12px' : '14px 0',
-          borderBottom: toneBorder,
-        }}
-      >
-        <div style={{ ...labelStyle, marginBottom: compact ? 0 : 10, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <span>Slots</span>
-          {!compact && <span style={{ color: brand.colors.ink, fontSize: 12, fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>{slotCount} slots</span>}
-        </div>
-        <div style={{ display: 'flex', gap: compact ? 4 : 8, marginTop: compact ? 0 : undefined }}>
-          {SLOT_COUNTS.map(item => {
-            const isActive = slotCount === item.n
-            return (
-              <button
-                key={item.n}
-                onClick={() => onSlotCountChange(item.n)}
-                style={{
-                  flex: compact ? '0 0 auto' : 1,
-                  fontFamily: brand.font.sans,
-                  fontSize: 12,
-                  fontWeight: 500,
-                  padding: compact ? '3px 9px' : '8px 0',
-                  borderRadius: compact ? brand.radius.btn : brand.radius.sm,
-                  border: isActive ? `1px solid ${brand.colors.gold}` : `1px solid ${brand.colors.borderLight}`,
-                  background: isActive ? 'rgba(201,168,76,0.06)' : 'transparent',
-                  color: isActive ? brand.colors.goldDeep : brand.colors.muted,
-                  cursor: 'pointer',
-                  transition: brand.transition.fast,
-                }}
-              >
-                {item.label}
-              </button>
-            )
-          })}
-        </div>
-      </div>
-
-      <div
-        style={{
-          padding: compact ? '9px 12px' : '14px 0',
-          borderBottom: compact ? toneBorder : `1px solid ${brand.colors.border}`,
-          display: compact ? 'flex' : 'block',
-          alignItems: compact ? 'center' : undefined,
-          gap: compact ? 10 : undefined,
-        }}
-      >
-        <div style={{ ...labelStyle, marginBottom: compact ? 0 : 10, flexShrink: compact ? 0 : undefined, width: compact ? 48 : undefined }}>
-          Frame{compact ? '' : ` · ${frame.label}`}
-        </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: `repeat(${FRAMES.length}, ${compact ? '24px' : 'minmax(0, 1fr)'})`,
-            gap: compact ? 7 : 4,
-            width: compact ? 'auto' : '100%',
-          }}
-        >
-          {FRAMES.map(item => {
-            const isActive = frameId === item.id
-            return (
-              <div key={item.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: compact ? 6 : 5 }}>
-                <div
-                  title={item.label}
-                  onClick={() => onFrameChange(item.id)}
-                  style={{
-                    width: compact ? 24 : 34,
-                    height: compact ? 24 : 34,
-                    borderRadius: '50%',
-                    background: item.swatchColor,
-                    border: isActive ? `2px solid ${brand.colors.gold}` : '2px solid transparent',
-                    outline: isActive ? '1.5px solid rgba(201,168,76,0.3)' : '1.5px solid transparent',
-                    outlineOffset: 2,
-                    boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
-                    cursor: 'pointer',
-                    transition: brand.transition.fast,
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: brand.font.sans,
-                    fontSize: 11,
-                    color: isActive ? brand.colors.ink : brand.colors.muted,
-                    fontWeight: compact && isActive ? 700 : undefined,
-                    textAlign: 'center',
-                    letterSpacing: '0.02em',
-                  }}
-                >
-                  {compact ? item.label.split(' ')[0] : item.label.split(' ')[0]}
-                </span>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      <div
-        style={{
-          padding: compact ? '9px 12px' : '14px 0 0',
-          display: compact ? 'flex' : 'block',
-          alignItems: compact ? 'center' : undefined,
-          gap: compact ? 10 : undefined,
-        }}
-      >
-        <div style={{ ...labelStyle, marginBottom: compact ? 0 : 10, flexShrink: compact ? 0 : undefined, width: compact ? 48 : undefined }}>
-          Lining{compact ? '' : ` · ${lining.label}`}
-        </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: compact ? 'repeat(5, 24px)' : 'repeat(5, 1fr)',
-            gap: compact ? 7 : 4,
-            width: compact ? 'auto' : '100%',
-          }}
-        >
-          {LININGS.map(item => {
-            const isActive = liningId === item.id
-            return (
-              <div key={item.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: compact ? 6 : 5 }}>
-                <div
-                  title={item.label}
-                  onClick={() => onLiningChange(item.id)}
-                  style={{
-                    width: compact ? 24 : 34,
-                    height: compact ? 24 : 34,
-                    borderRadius: '50%',
-                    background: item.color,
-                    border: isActive
-                      ? `2px solid ${brand.colors.gold}`
-                      : item.id === 'cream'
-                      ? `2px solid ${brand.colors.borderLight}`
-                      : '2px solid transparent',
-                    outline: isActive ? '1.5px solid rgba(201,168,76,0.3)' : '1.5px solid transparent',
-                    outlineOffset: 2,
-                    boxShadow: '0 1px 4px rgba(0,0,0,0.18)',
-                    cursor: 'pointer',
-                    transition: brand.transition.fast,
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: brand.font.sans,
-                    fontSize: 11,
-                    color: isActive ? brand.colors.ink : brand.colors.muted,
-                    fontWeight: compact && isActive ? 700 : undefined,
-                    textAlign: 'center',
-                    letterSpacing: '0.02em',
-                  }}
-                >
-                  {item.label}
-                </span>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    </>
   )
 }
 
@@ -457,6 +267,8 @@ export default function CollectionWatchboxSurface({
             borderRadius: '20px 20px 0 0',
             display: 'flex',
             flexDirection: 'column',
+            maxHeight: 'calc(100dvh - 16px)',
+            overflowY: 'auto',
           }}
         >
           <div style={{ padding: '12px 20px 0', flexShrink: 0 }}>
@@ -573,6 +385,7 @@ export default function CollectionWatchboxSurface({
                 </span>
                 <button
                   onClick={() => setCustomizerOpen(open => !open)}
+                  aria-expanded={customizerOpen}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -602,6 +415,7 @@ export default function CollectionWatchboxSurface({
                   top: '100%',
                   right: 0,
                   zIndex: 20,
+                  width: 'min(400px, 100%)',
                   marginTop: 4,
                   border: `1px solid ${brand.colors.border}`,
                   borderRadius: brand.radius.md,
@@ -609,6 +423,7 @@ export default function CollectionWatchboxSurface({
                   boxShadow: brand.shadow.md,
                   overflow: 'hidden',
                   opacity: customizerOpen ? 1 : 0,
+                  visibility: customizerOpen ? 'visible' : 'hidden',
                   transform: customizerOpen ? 'translateY(0) scale(1)' : 'translateY(-4px) scale(0.98)',
                   transformOrigin: 'top right',
                   pointerEvents: customizerOpen ? 'auto' : 'none',
