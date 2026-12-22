@@ -51,29 +51,36 @@ export default function HomeShowcase() {
             <p style={{ fontSize: 12, color: brand.colors.muted, margin: '15px 0 0' }}>Free to start. No account required.</p>
           </div>
           <div className="home-showcase-object" style={{ minWidth: 0, background: brand.colors.paper }}>
-            <div className="home-showcase-box">
-              <WatchBox watches={showcaseWatches} activeSlot={active} onSlotClick={index => setActive(previous => previous === index ? null : index)}
-                frame={finish} lining={finish === 'carbon' ? 'navy' : 'cream'} slotCount={6} readonly mode="playground" />
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 15 }}>
-              <span style={{ fontSize: 12, color: brand.colors.muted }}>Sample collection <span aria-hidden="true">/</span> {finishes.find(frame => frame.id === finish)?.label}</span>
-              <div role="group" aria-label="Preview watchbox finishes" style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
-                {finishes.map(frame => (
-                  <button key={frame.id} type="button" aria-label={`Preview ${frame.label} frame`} aria-pressed={finish === frame.id}
-                    title={frame.label} onClick={() => setFinish(frame.id)} style={{
-                      display: 'grid', placeItems: 'center', width: 36, height: 36, padding: 4, cursor: 'pointer',
-                      border: `1px solid ${finish === frame.id ? brand.colors.ink : 'transparent'}`, borderRadius: '50%', background: 'transparent',
-                    }}>
-                    <span aria-hidden="true" style={{ width: '100%', height: '100%', borderRadius: '50%', background: frame.swatchColor, border: `1px solid ${brand.colors.border}` }} />
-                  </button>
-                ))}
+            <div className="home-showcase-stage">
+              <div className="home-showcase-box">
+                <WatchBox watches={showcaseWatches} activeSlot={active} onSlotClick={index => setActive(previous => previous === index ? null : index)}
+                  frame={finish} lining={finish === 'carbon' ? 'navy' : 'cream'} slotCount={6} readonly mode="playground" />
               </div>
             </div>
-            <div aria-live="polite" style={{ minHeight: 30, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-              {picked ? <>
-                <span style={{ fontSize: 13, fontWeight: 600 }}>{picked.brand} {picked.model} <span style={{ fontWeight: 400, color: brand.colors.muted }}> / {picked.reference}</span></span>
-                <Link href={`/collection/add/${picked.id}?from=home`} style={{ color: brand.colors.primary, fontSize: 13, fontWeight: 500, textUnderlineOffset: 4 }}>View watch →</Link>
-              </> : <span style={{ color: brand.colors.muted, fontSize: 12 }}>Select a watch to explore, or try a different finish.</span>}
+            <div className="home-showcase-controls" style={{ background: brand.colors.primary, color: brand.colors.onDark }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 9, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>Sample watchbox</span>
+                  <span style={{ fontSize: 12, color: brand.colors.onDarkMuted }}>{finishes.find(frame => frame.id === finish)?.label}</span>
+                </div>
+                <div role="group" aria-label="Preview watchbox finishes" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                  {finishes.map(frame => (
+                    <button key={frame.id} type="button" aria-label={`Preview ${frame.label} frame`} aria-pressed={finish === frame.id}
+                      title={frame.label} onClick={() => setFinish(frame.id)} style={{
+                        display: 'grid', placeItems: 'center', width: 34, height: 34, padding: 3, cursor: 'pointer',
+                        border: `1px solid ${finish === frame.id ? brand.colors.onDark : 'transparent'}`, borderRadius: '50%', background: 'transparent',
+                      }}>
+                      <span aria-hidden="true" style={{ width: '100%', height: '100%', borderRadius: '50%', background: frame.swatchColor, border: `1px solid ${brand.colors.onDarkMuted}` }} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div aria-live="polite" style={{ minHeight: 28, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, marginTop: 3 }}>
+                {picked ? <>
+                  <span style={{ fontSize: 13, fontWeight: 550 }}>{picked.brand} {picked.model} <span style={{ fontWeight: 400, color: brand.colors.onDarkMuted }}> / {picked.reference}</span></span>
+                  <Link href={`/collection/add/${picked.id}?from=home`} style={{ color: brand.colors.onDark, fontSize: 13, fontWeight: 500, textUnderlineOffset: 4 }}>View watch →</Link>
+                </> : <span style={{ color: brand.colors.onDarkMuted, fontSize: 12 }}>Select a watch to explore, or try a different finish.</span>}
+              </div>
             </div>
           </div>
         </section>

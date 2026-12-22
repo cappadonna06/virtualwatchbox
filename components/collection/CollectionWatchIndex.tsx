@@ -27,7 +27,7 @@ export default function CollectionWatchIndex({ watches, selectedId, onSelect }: 
               onClick={() => onSelect(watch.id)} style={{
                 display: 'grid', gridTemplateColumns: '40px minmax(0, 1fr) auto', alignItems: 'center', textAlign: 'left', gap: 10,
                 width: '100%', minHeight: 65, padding: '9px 3px', border: 'none', borderBottom: `1px solid ${brand.colors.border}`,
-                background: selected ? brand.colors.paperWarm : 'transparent', color: brand.colors.ink, cursor: 'pointer',
+                background: selected ? brand.colors.primarySoft : 'transparent', color: brand.colors.ink, cursor: 'pointer',
               }}>
               <span aria-hidden="true" style={{ width: 40, height: 48, position: 'relative', display: 'block' }}>
                 <WatchImageOrDial watch={watch} fill sizes="40px" dialSize={34} imageStyle={{ objectFit: 'contain' }} />

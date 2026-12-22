@@ -81,7 +81,7 @@ export default function ViewSwitcher({ activeView, setActiveView, availableViews
               padding: '11px 0 10px',
               minHeight: 42,
               border: 'none',
-              borderBottom: `2px solid ${isActive ? brand.colors.ink : 'transparent'}`,
+              borderBottom: `2px solid ${isActive ? brand.colors.primary : 'transparent'}`,
               cursor: disabled ? 'not-allowed' : 'pointer',
               background: 'transparent',
               color: disabled ? brand.colors.borderLight : isActive ? brand.colors.ink : brand.colors.muted,

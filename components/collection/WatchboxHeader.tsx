@@ -447,7 +447,7 @@ function CompactViewToggle({
               width: 44,
               height: 40,
               border: 'none',
-              borderBottom: `2px solid ${isActive ? brand.colors.ink : 'transparent'}`,
+              borderBottom: `2px solid ${isActive ? brand.colors.primary : 'transparent'}`,
               background: 'transparent',
               color: isActive ? brand.colors.ink : brand.colors.muted,
               display: 'inline-flex',

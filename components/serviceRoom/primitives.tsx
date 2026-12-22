@@ -223,8 +223,8 @@ export function bookingUrl(brandName: string): string {
 // ─── Shared button styles ────────────────────────────────────────────────
 export const btnPrimary: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: sans, fontSize: 12,
-  fontWeight: 500, letterSpacing: '0.06em', padding: '9px 16px', background: brand.colors.ink,
-  color: brand.colors.slot, border: 'none', borderRadius: brand.radius.btn, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
+  fontWeight: 500, letterSpacing: '0.06em', padding: '9px 16px', background: brand.colors.primary,
+  color: brand.colors.onDark, border: 'none', borderRadius: brand.radius.btn, cursor: 'pointer', textDecoration: 'none', whiteSpace: 'nowrap',
 }
 export const btnSecondary: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: sans, fontSize: 12,

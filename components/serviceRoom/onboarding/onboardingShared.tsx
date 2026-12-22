@@ -80,7 +80,7 @@ export function ChecklistItem({ label }: { label: string }) {
 export const ctaPrimary: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
   fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: '0.08em',
-  padding: '15px 30px', background: brand.colors.ink, color: brand.colors.bg,
+  padding: '15px 30px', background: brand.colors.primary, color: brand.colors.onDark,
   border: 'none', borderRadius: 5, cursor: 'pointer', textDecoration: 'none',
 }
 

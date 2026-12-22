@@ -1,26 +1,33 @@
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import { brandIdentity } from '@/lib/brandIdentity'
 
-export function BrandMark({ tone = 'light', size = 34 }: { tone?: 'light' | 'dark'; size?: number }) {
+type Tone = 'light' | 'dark'
+
+export function BrandMark({ tone = 'light', size = 34 }: { tone?: Tone; size?: number }) {
+  const { width, height, path } = brandIdentity.mark
   return (
-    <span aria-hidden="true" style={{
-      display: 'inline-grid', placeItems: 'center', width: size, height: size,
-      fontFamily: brand.font.serif, fontSize: size * 0.5, fontWeight: 400,
-      letterSpacing: '-0.065em', lineHeight: 1,
-      color: tone === 'dark' ? brand.colors.onDark : brand.colors.ink,
-      border: `1px solid ${tone === 'dark' ? brand.colors.onDarkMuted : brand.colors.borderLight}`,
-    }}>VW</span>
+    <svg aria-hidden="true" focusable="false" viewBox={`0 0 ${width} ${height}`} width={size * width / height} height={size}
+      style={{ display: 'block', flexShrink: 0, color: tone === 'dark' ? brand.colors.onDark : brand.colors.primary }}>
+      <path fill="currentColor" d={path} />
+    </svg>
   )
 }
 
-export function BrandLockup({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+export function BrandLogo({ tone = 'light', className, width = 286 }: { tone?: Tone; className?: string; width?: number }) {
+  const { mark, wordmark, lockup } = brandIdentity
   return (
-    <Link href="/" aria-label="Virtual Watchbox home" className="brand-lockup"
-      style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
-      <span className="brand-lockup-word" style={{
-        fontFamily: brand.font.serif, fontWeight: 400, fontSize: 29, letterSpacing: '-0.047em',
-        color: tone === 'dark' ? brand.colors.onDark : brand.colors.ink, lineHeight: 1.05, whiteSpace: 'nowrap',
-      }}>Virtual Watchbox</span>
+    <svg aria-hidden="true" focusable="false" className={className} viewBox={`0 0 ${lockup.width} ${lockup.height}`} width={width} height={width * lockup.height / lockup.width} style={{ maxWidth: '100%', height: 'auto' }}>
+      <path d={mark.path} fill={tone === 'dark' ? brand.colors.onDark : brand.colors.primary} />
+      <path d={wordmark.path} transform={`translate(${lockup.wordmarkX} 0)`} fill={tone === 'dark' ? brand.colors.onDark : brand.colors.ink} />
+    </svg>
+  )
+}
+
+export function BrandLockup({ tone = 'light' }: { tone?: Tone }) {
+  return (
+    <Link href="/" aria-label="Virtual Watchbox home" className="brand-lockup" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none' }}>
+      <BrandLogo tone={tone} className="brand-lockup-art" />
     </Link>
   )
 }

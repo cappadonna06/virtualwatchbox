@@ -10,7 +10,7 @@ const linkStyle: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: brand.text.label,
   fontWeight: 500,
-  color: brand.colors.muted,
+  color: brand.colors.onDarkMuted,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
 }
@@ -24,7 +24,7 @@ export default function Footer() {
       className="site-footer"
       style={{
         width: '100%',
-        borderTop: `1px solid ${brand.colors.border}`,
+        background: brand.colors.primary,
       }}
     >
       <div
@@ -40,7 +40,7 @@ export default function Footer() {
           flexWrap: 'wrap',
         }}
       >
-        <BrandLockup />
+        <BrandLockup tone="dark" />
 
         <div
           className="site-footer__links"
@@ -51,13 +51,13 @@ export default function Footer() {
           <Link href="/terms" style={linkStyle}>Terms</Link>
           <Link href="/settings" style={linkStyle}>Settings</Link>
           {showAdmin && (
-            <Link href="/admin" style={{ ...linkStyle, color: brand.colors.muted }}>
+            <Link href="/admin" style={linkStyle}>
               Admin
             </Link>
           )}
         </div>
 
-        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, color: brand.colors.muted }}>
+        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, color: brand.colors.onDarkMuted }}>
           © 2026 Virtual Watchbox
         </span>
       </div>

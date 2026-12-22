@@ -198,7 +198,7 @@ export default function NavBar() {
   const profileActive = pathname === '/profile' || pathname.startsWith('/profile/')
 
   const desktopLinkStyle = (active: boolean) => ({
-    '--nav-link-color': active ? brand.colors.ink : brand.colors.muted,
+    '--nav-link-color': active ? brand.colors.primary : brand.colors.muted,
     '--nav-link-underline': active ? brand.colors.goldDeep : 'transparent',
     fontFamily: brand.font.sans,
     fontSize: brand.text.bodySm,
@@ -218,7 +218,7 @@ export default function NavBar() {
   })
 
   const mobileRowStyle = (active: boolean, hasBorder: boolean) => ({
-    '--nav-mobile-color': active ? brand.colors.ink : brand.colors.muted,
+    '--nav-mobile-color': active ? brand.colors.primary : brand.colors.muted,
     '--nav-mobile-icon': active ? brand.colors.primary : brand.colors.muted,
     '--nav-mobile-bg': active ? brand.colors.goldWash : 'transparent',
     fontFamily: brand.font.sans,

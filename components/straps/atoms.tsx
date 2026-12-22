@@ -104,7 +104,7 @@ export function PrimaryBtn({ children, onClick, full, disabled, style = {} }: { 
   return (
     <button onClick={onClick} disabled={disabled} style={{
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.ink, color: brand.colors.slot,
+      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.primary, color: brand.colors.onDark,
       border: 'none', borderRadius: brand.radius.btn, cursor: disabled ? 'default' : 'pointer',
       width: full ? '100%' : 'auto', transition: 'opacity 0.15s', ...style,
     }}>

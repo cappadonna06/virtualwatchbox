@@ -12,6 +12,9 @@ Read [PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md) for the current d
 | Preview files | `docs/design-system/claude-v1/preview/` | HTML swatches for colors, type, spacing, components |
 | TypeScript token module | `lib/brand.ts` | Shared token constants for inline styles |
 | Global CSS vars | `app/globals.css` | CSS custom properties for theme hooks |
+| Identity geometry | `lib/brandIdentity.ts` | Outlined serif monogram and wordmark |
+| Brand guide | `app/brand/page.tsx` | Visual identity, downloadable marks, color and typography |
+| Asset generator | `scripts/generate-brand-assets.ts` | Regenerates SVG, PNG and favicon exports with `npm run brand:assets` |
 
 ---
 
@@ -78,7 +81,7 @@ The canonical product dropdown is the shared sort control in `components/collect
 - **Option copy** — use plain domain labels. For collection ordering, the canonical set is `Watchbox`, `Brand`, `Value`, `Type`.
 - **Trigger surface** — white fill, light border, compact 40px height, right-aligned chevron.
 - **Menu surface** — white card, 8px offset below trigger, rounded corners, elevated shadow, compact inner padding.
-- **Selected option** — subtle woodland wash, full outline and check, ink text.
+- **Selected option** — subtle cordovan wash, full outline and check, ink text.
 - **Hover state** — warm slot-toned fill, not browser blue.
 
 This control should feel like jewelry-case hardware, not OS chrome.

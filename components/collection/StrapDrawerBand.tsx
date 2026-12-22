@@ -132,7 +132,7 @@ function Header({ strapCount, comboCount, variant }: { strapCount: number; combo
             href="/collection/straps"
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.ink, color: brand.colors.bg, borderRadius: brand.radius.btn, opacity: hover ? 0.9 : 1, transition: 'opacity 0.15s' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.primary, color: brand.colors.onDark, borderRadius: brand.radius.btn, opacity: hover ? 0.9 : 1, transition: 'opacity 0.15s' }}
           >
             Open the drawer<ArrowRight size={14} />
           </Link>
@@ -152,7 +152,7 @@ function Promo({ variant }: { variant: 'desktop' | 'mobile' }) {
           Track the leathers, rubbers, NATOs, and bracelets you swap between. We&rsquo;ll tell you which of your watches each one fits.
         </p>
       </div>
-      <Link href="/collection/straps" style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.ink, color: brand.colors.bg, borderRadius: brand.radius.btn }}>
+      <Link href="/collection/straps" style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 9, textDecoration: 'none', fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.primary, color: brand.colors.onDark, borderRadius: brand.radius.btn }}>
         + Start your Strap Drawer<ArrowRight size={14} />
       </Link>
     </div>

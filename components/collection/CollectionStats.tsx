@@ -218,7 +218,7 @@ function StatsViewSwitcher({
               padding: '12px 0',
               minHeight: 40,
               border: 'none',
-              borderBottom: `2px solid ${active ? brand.colors.ink : 'transparent'}`,
+              borderBottom: `2px solid ${active ? brand.colors.primary : 'transparent'}`,
               cursor: 'pointer',
               background: 'transparent',
               color: active ? brand.colors.ink : brand.colors.muted,

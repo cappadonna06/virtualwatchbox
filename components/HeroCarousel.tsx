@@ -156,7 +156,7 @@ export default function HeroCarousel() {
   return (
     <section aria-labelledby="home-watch-edit-title" className="home-watch-edit" style={{ borderTop: `1px solid ${brand.colors.border}`, padding: '48px clamp(20px, 4.4vw, 56px)' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
-        <h2 id="home-watch-edit-title" style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, letterSpacing: '-0.035em', margin: 0 }}>Worth a closer look</h2>
+        <h2 id="home-watch-edit-title" style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, letterSpacing: '-0.035em', margin: 0, color: brand.colors.primary }}>The daily watch edit</h2>
         <Link href="/collection/add?dest=explore" style={{ fontSize: 14, color: brand.colors.primary, fontWeight: 500, textUnderlineOffset: 4 }}>Browse the catalog →</Link>
       </div>
       <div className="home-editorial-grid">
@@ -196,7 +196,7 @@ export default function HeroCarousel() {
             <div role="group" aria-label="Select a featured watch" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: 7 }}>
               {selection.map(item => (
                 <button key={item.id} type="button" title={`${item.brand} ${item.model}`} aria-label={`Preview ${item.brand} ${item.model}`} aria-pressed={watch.id === item.id} onClick={() => setActiveId(item.id)}
-                  style={{ position: 'relative', padding: 0, aspectRatio: '4 / 5', border: `1px solid ${watch.id === item.id ? brand.colors.ink : brand.colors.border}`, background: brand.colors.paper, cursor: 'pointer' }}>
+                  style={{ position: 'relative', padding: 0, aspectRatio: '4 / 5', border: `1px solid ${watch.id === item.id ? brand.colors.primary : brand.colors.border}`, background: brand.colors.paper, cursor: 'pointer' }}>
                   {item.img ? <Image src={item.img} alt="" fill sizes="90px" style={{ objectFit: 'contain', padding: '6px' }} /> : <DialSVG {...item.dialConfig} size={36} />}
                 </button>
               ))}
