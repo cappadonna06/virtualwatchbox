@@ -2,8 +2,9 @@ import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import { brand } from '@/lib/brand'
 import { BrandLogo } from '@/components/BrandLockup'
+import { loadShareThumbnail } from '@/lib/watchImages/shareThumbnail'
 
-export const runtime = 'edge'
+export const runtime = 'nodejs'
 
 const W = 1200
 const H = 630
@@ -35,13 +36,6 @@ function fmtUsd(n: number) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
 }
 
-// Satori in next/og (Next 14.2) doesn't reliably decode WebP. The watch asset
-// pipeline emits PNG twins next to every WebP, so rewrite to PNG here.
-function toPng(url: string | null): string | null {
-  if (!url) return null
-  return url.replace(/\/processed\/webp\/([^/?#]+)\.webp(\?.*)?$/i, '/processed/$1.png$2')
-}
-
 export async function GET(
   request: NextRequest,
   { params }: { params: { slug: string } },
@@ -56,7 +50,7 @@ export async function GET(
   const slotsRaw = Number(searchParams.get('slots') ?? 6)
   const slotCount = SLOT_LAYOUTS[slotsRaw] ? slotsRaw : 6
   const layout = SLOT_LAYOUTS[slotCount]
-  const images: (string | null)[] = Array.from({ length: slotCount }, (_, i) => toPng(searchParams.get(`img${i}`)))
+  const images = await Promise.all(Array.from({ length: slotCount }, (_, i) => loadShareThumbnail(searchParams.get(`img${i}`))))
   const showCount = searchParams.get('c') !== '0'
   const showValue = searchParams.get('v') !== '0'
   const showBrands = searchParams.get('b') !== '0'
