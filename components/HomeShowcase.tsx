@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { useCollectionSession } from '@/app/collection/CollectionSessionProvider'
 import { brand } from '@/lib/brand'
+import { useAuth } from '@/lib/auth/AuthProvider'
+import { trackHomeEntry, type HomeEntry } from '@/lib/launchAnalytics'
 import { SAMPLE_BOX_WATCHES as showcaseWatches } from '@/lib/sampleBox'
 import { FRAMES } from '@/lib/frameConfig'
 import WatchBox from '@/components/collection/WatchBox'
@@ -11,17 +13,28 @@ import CollectionSection from '@/components/collection/CollectionSection'
 
 const finishes = ['pale-ash', 'dark-walnut', 'carbon'].flatMap(id => FRAMES.filter(frame => frame.id === id))
 const destinations = [
-  { title: 'My Collection', description: 'Keep what you own', href: '/collection' },
-  { title: 'Playground', description: 'Build a dream box', href: '/playground' },
-  { title: 'Strap Studio', description: 'Try new combinations', href: '/collection/straps/studio' },
-  { title: 'Service Room', description: 'Care for your watches', href: '/service-room' },
-]
+  { title: 'My Collection', description: 'Keep what you own', href: '/collection', entry: 'collection' },
+  { title: 'Playground', description: 'Build a dream box', href: '/playground', entry: 'playground' },
+  { title: 'Strap Studio', description: 'Try new combinations', href: '/collection/straps/studio', entry: 'strap_studio' },
+  { title: 'Service Room', description: 'Care for your watches', href: '/service-room', entry: 'service_room' },
+] satisfies { title: string; description: string; href: string; entry: HomeEntry }[]
 
 export default function HomeShowcase() {
-  const { collectionWatches } = useCollectionSession()
-  const [finish, setFinish] = useState('pale-ash')
+  const { collectionWatches, setWatchboxFinish, dataLoading, migrationPending } = useCollectionSession()
+  const { loading: authLoading } = useAuth()
+  const [selectedFinish, setSelectedFinish] = useState<string | null>(null)
+  const finish = selectedFinish ?? 'pale-ash'
+  const lining = finish === 'carbon' ? 'navy' : 'cream'
   const [active, setActive] = useState<number | null>(null)
   const picked = active === null ? undefined : showcaseWatches[active]
+
+  function buildWatchbox(event: MouseEvent<HTMLAnchorElement>) {
+    trackHomeEntry('build_collection')
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    if (selectedFinish && !authLoading && !dataLoading && !migrationPending && collectionWatches.length === 0) {
+      setWatchboxFinish({ frame: finish, lining })
+    }
+  }
 
   return (
     <>
@@ -36,14 +49,14 @@ export default function HomeShowcase() {
               Build your collection, keep its records and try the watches you’re considering.
             </p>
             <div className="home-showcase-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '9px 20px', alignItems: 'center' }}>
-              <Link href="/collection/add" className="showcase-primary" style={{
+              <Link href="/collection/add" onClick={buildWatchbox} className="showcase-primary" style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', gap: 24,
                 minHeight: 48, padding: '12px 18px', borderRadius: brand.radius.btn,
                 color: brand.colors.onDark, fontSize: 14, fontWeight: 600, textDecoration: 'none',
               }}>
                 Build my watchbox <Arrow />
               </Link>
-              <Link href="/collection/add?dest=explore" className="showcase-secondary" style={{
+              <Link href="/collection/add?dest=explore" onClick={() => trackHomeEntry('explore_catalog')} className="showcase-secondary" style={{
                 color: brand.colors.ink, minHeight: 48, display: 'inline-flex', alignItems: 'center',
                 fontSize: 14, fontWeight: 500, textDecoration: 'underline', textUnderlineOffset: 5,
               }}>Explore watches</Link>
@@ -54,7 +67,7 @@ export default function HomeShowcase() {
             <div className="home-showcase-stage">
               <div className="home-showcase-box">
                 <WatchBox watches={showcaseWatches} activeSlot={active} onSlotClick={index => setActive(previous => previous === index ? null : index)}
-                  frame={finish} lining={finish === 'carbon' ? 'navy' : 'cream'} slotCount={6} readonly mode="playground" />
+                  frame={finish} lining={lining} slotCount={6} readonly mode="playground" />
               </div>
             </div>
             <div className="home-showcase-controls" style={{ background: brand.colors.primary, color: brand.colors.onDark }}>
@@ -66,7 +79,7 @@ export default function HomeShowcase() {
                 <div role="group" aria-label="Preview watchbox finishes" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                   {finishes.map(frame => (
                     <button key={frame.id} type="button" aria-label={`Preview ${frame.label} frame`} aria-pressed={finish === frame.id}
-                      title={frame.label} onClick={() => setFinish(frame.id)} style={{
+                      title={frame.label} onClick={() => setSelectedFinish(frame.id)} style={{
                         display: 'grid', placeItems: 'center', width: 34, height: 34, padding: 3, cursor: 'pointer',
                         border: `1px solid ${finish === frame.id ? brand.colors.onDark : 'transparent'}`, borderRadius: '50%', background: 'transparent',
                       }}>
@@ -78,8 +91,8 @@ export default function HomeShowcase() {
               <div aria-live="polite" style={{ minHeight: 28, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, marginTop: 3 }}>
                 {picked ? <>
                   <span style={{ fontSize: 13, fontWeight: 550 }}>{picked.brand} {picked.model} <span style={{ fontWeight: 400, color: brand.colors.onDarkMuted }}> / {picked.reference}</span></span>
-                  <Link href={`/collection/add/${picked.id}?from=home`} style={{ color: brand.colors.onDark, fontSize: 13, fontWeight: 500, textUnderlineOffset: 4 }}>View watch →</Link>
-                </> : <span style={{ color: brand.colors.onDarkMuted, fontSize: 12 }}>Select a watch to explore, or try a different finish.</span>}
+                  <Link href={`/collection/add/${picked.id}?from=home`} onClick={() => trackHomeEntry('sample_watch')} style={{ color: brand.colors.onDark, fontSize: 13, fontWeight: 500, textUnderlineOffset: 4 }}>View watch →</Link>
+                </> : <span style={{ color: brand.colors.onDarkMuted, fontSize: 12 }}>{selectedFinish ? 'Your chosen finish is ready for your watchbox.' : 'Select a watch to explore, or try a different finish.'}</span>}
               </div>
             </div>
           </div>
@@ -87,7 +100,7 @@ export default function HomeShowcase() {
       )}
       <nav aria-label="Explore Virtual Watchbox" className="home-destinations">
         {destinations.map(destination => (
-          <Link key={destination.href} href={destination.href} className="home-destination" style={{ color: brand.colors.ink, textDecoration: 'none' }}>
+          <Link key={destination.href} href={destination.href} onClick={() => trackHomeEntry(destination.entry)} className="home-destination" style={{ color: brand.colors.ink, textDecoration: 'none' }}>
             <div style={{ minWidth: 0 }}>
               <div style={{ fontFamily: brand.font.serif, fontSize: 23, lineHeight: 1.1, letterSpacing: '-0.025em' }}>{destination.title}</div>
               <div style={{ color: brand.colors.muted, fontSize: 12, marginTop: 5 }}>{destination.description}</div>

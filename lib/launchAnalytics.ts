@@ -12,6 +12,7 @@ const activationEvents = new Set<string>()
 const draftEvents = new Set<string>()
 
 type ActivationEvent = 'first_owned_watch_added' | 'first_three_watch_playground_box'
+export type HomeEntry = 'build_collection' | 'explore_catalog' | 'sample_watch' | 'collection' | 'playground' | 'strap_studio' | 'service_room'
 type ShareEvent = 'playground_share_copied' | 'playground_share_viewed' | 'playground_share_build_clicked'
 export type LaunchAttribution = { campaign?: string; referral?: 'playground_share' }
 
@@ -61,6 +62,12 @@ export function trackLaunchActivation(event: ActivationEvent, attribution: Launc
     }
     track(name, attribution)
   }
+}
+
+export function trackHomeEntry(destination: HomeEntry) {
+  if (typeof window === 'undefined') return
+  const { campaign } = captureLaunchAttribution(window.location.search)
+  track('home_entry_selected', { destination, ...(campaign ? { campaign } : {}) })
 }
 
 export function trackPlaygroundShare(event: ShareEvent) {

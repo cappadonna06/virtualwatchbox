@@ -20,6 +20,10 @@ Use links such as `/playground?utm_source=rwatches&utm_medium=community&utm_camp
 
 The last complete approved trio in the tab is kept in session storage. The `campaign` property carries it in `source/medium/campaign` order as one filterable value, for example `rwatches/community/three_watch_box`. The optional second property is `referral=playground_share` when the recipient used the build CTA in that tab. Internal navigation retains attribution and the mutation captures it before an asynchronous write. Event properties contain only these fixed labels. The Vercel URL filter drops query strings and fragments, reduces dynamic watch and box paths to route templates, and reduces recipient URLs to `/playground/share`.
 
+## Homepage entry paths
+
+`home_entry_selected` records deliberate clicks on the primary collection action, catalog link, sample watch detail link and the four destination links on the homepage. Properties are the fixed `destination` value and, when present, the existing approved `campaign` label. Use the destination counts with existing activation totals and traffic volume to compare which actions attract visitors. These counts represent clicks and can include repeat visits. They do not identify or follow individual collectors.
+
 ## Share integration
 
 Import `trackPlaygroundShare` from `@/lib/launchAnalytics` in the client components that own the actions below. The helper accepts only an event name and reads attribution itself.

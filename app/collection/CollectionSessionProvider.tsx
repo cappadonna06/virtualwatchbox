@@ -228,6 +228,7 @@ interface CollectionSessionContextValue {
   reorderCollectionWatches: (newWatches: ResolvedOwnedWatch[]) => void
   /** Swap the watches at two slots (preserves sparse gaps). No-op if both slots are empty. */
   swapCollectionSlots: (fromSlot: number, toSlot: number) => void
+  setWatchboxFinish: (finish: Partial<Pick<WatchboxConfig, 'frame' | 'lining'>>) => void
   setWatchboxFrame: (frameId: string) => void
   setWatchboxLining: (liningId: string) => void
   setWatchboxSlotCount: (slotCount: number) => void
@@ -2194,22 +2195,23 @@ export function CollectionSessionProvider({ children }: { children: React.ReactN
     })
   }
 
-  function setWatchboxFrame(frameId: string) {
-    if (!FRAMES.some(frame => frame.id === frameId)) return
+  function setWatchboxFinish(finish: Partial<Pick<WatchboxConfig, 'frame' | 'lining'>>) {
+    if (finish.frame !== undefined && !FRAMES.some(frame => frame.id === finish.frame)) return
+    if (finish.lining !== undefined && !LININGS.some(lining => lining.id === finish.lining)) return
     setWatchboxConfig(prev => {
-      const next = { ...prev, frame: frameId }
+      const next = { ...prev, frame: finish.frame ?? prev.frame, lining: finish.lining ?? prev.lining }
+      if (next.frame === prev.frame && next.lining === prev.lining) return prev
       if (user) void trackedSync(syncWatchboxConfig(next, user.id))
       return next
     })
   }
 
+  function setWatchboxFrame(frameId: string) {
+    setWatchboxFinish({ frame: frameId })
+  }
+
   function setWatchboxLining(liningId: string) {
-    if (!LININGS.some(lining => lining.id === liningId)) return
-    setWatchboxConfig(prev => {
-      const next = { ...prev, lining: liningId }
-      if (user) void trackedSync(syncWatchboxConfig(next, user.id))
-      return next
-    })
+    setWatchboxFinish({ lining: liningId })
   }
 
   function setWatchboxSlotCount(slotCount: number) {
@@ -2656,6 +2658,7 @@ export function CollectionSessionProvider({ children }: { children: React.ReactN
     updateCollectionWatch,
     reorderCollectionWatches,
     swapCollectionSlots,
+    setWatchboxFinish,
     setWatchboxFrame,
     setWatchboxLining,
     setWatchboxSlotCount,

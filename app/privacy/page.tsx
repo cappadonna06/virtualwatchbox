@@ -25,7 +25,7 @@ export default function PrivacyPage() {
   return (
     <section style={{ maxWidth: 960, margin: '0 auto', padding: '40px 56px 64px' }}>
       <h1 style={{ fontFamily: brand.font.serif, fontSize: 40, fontWeight: 600, color: brand.colors.ink, margin: 0 }}>Privacy Policy</h1>
-      <p style={{ fontFamily: brand.font.sans, fontSize: 14, lineHeight: 1.7, color: brand.colors.muted, marginTop: 10 }}>Last updated: November 15, 2026</p>
+      <p style={{ fontFamily: brand.font.sans, fontSize: 14, lineHeight: 1.7, color: brand.colors.muted, marginTop: 10 }}>Last updated: December 22, 2026</p>
 
       <div style={{ marginTop: 24, display: 'grid', gap: 20 }}>
         <div>
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
         </div>
 
         <div>
-          <p style={sectionTitleStyle}>Watch Draft analytics</p>
+          <p style={sectionTitleStyle}>Product analytics</p>
+          <p style={{ ...bodyStyle, marginBottom: 12 }}>We use Vercel Web Analytics to understand which homepage actions visitors choose, when they add a first watch or complete a first Playground box, and how shared boxes are used. These event properties use fixed action and campaign labels. We use aggregate counts to improve the collector experience.</p>
           <p style={bodyStyle}>We use Vercel Web Analytics to see which weekly challenges are started and completed and which catalog watches are picked in the first completed lineup. We use these counts to improve the game. The draft events contain the board, week, and public catalog reference for each pick. We use a marker in your browser to avoid counting repeats.</p>
         </div>
 
