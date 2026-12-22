@@ -188,7 +188,7 @@ function StrapChoice({ strap, active, showDesign, onSelect }: {
       onClick={onSelect}
       style={{
         display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', overflow: 'hidden',
-        minWidth: 0, border: `1px solid ${active ? brand.colors.gold : brand.studio.hairlineSoft}`,
+        minWidth: 0, border: `1px solid ${active ? brand.colors.primary : brand.studio.hairlineSoft}`,
         borderRadius: brand.radius.md, padding: 0, background: active ? brand.colors.goldWash : brand.studio.panel,
         boxShadow: active ? brand.shadow.gold : undefined, color: brand.studio.textHi, cursor: 'pointer',
       }}

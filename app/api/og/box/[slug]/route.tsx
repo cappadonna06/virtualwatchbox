@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 
 export const runtime = 'edge'
 
@@ -109,7 +110,7 @@ export async function GET(
                 maxWidth: '100%',
               }}
             >
-              {isPlayground ? 'Dream Box' : 'Virtual Watchbox'}
+              <BrandLogo tone="dark" width={286} />
             </div>
             {isPlayground ? (
               <PlaygroundTitle boxTitle={boxTitle || 'Dream Box'} handle={handle} />
@@ -208,7 +209,7 @@ function CollectionTitle({ handle }: { handle: string }) {
 
           fontSize: size,
           color: COLORS.bgWhite,
-          fontWeight: 300,
+          fontWeight: 400,
           lineHeight: 1.05,
           display: 'flex',
         }}
@@ -245,7 +246,7 @@ function PlaygroundTitle({ boxTitle, handle }: { boxTitle: string; handle: strin
           fontSize: 22,
           fontWeight: 500,
 
-          color: 'rgba(255,255,255,0.6)',
+          color: brand.colors.onDarkMuted,
           marginTop: 18,
           display: 'flex',
         }}
@@ -277,16 +278,15 @@ function BottomMeta({
     fontFamily: 'sans-serif',
     fontSize: 24,
     fontWeight: 500,
-    letterSpacing: '0.24em',
-    textTransform: 'uppercase',
-    color: 'rgba(255,255,255,0.7)',
+    letterSpacing: 0,
+    color: brand.colors.onDarkMuted,
     display: 'flex',
   }
   const big: React.CSSProperties = {
     fontFamily: 'serif',
     fontSize: 64,
     fontWeight: 500,
-    color: '#C9A84C',
+    color: brand.colors.onDark,
     lineHeight: 1,
     letterSpacing: '-0.01em',
     display: 'flex',

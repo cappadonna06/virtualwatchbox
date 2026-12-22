@@ -295,7 +295,7 @@ export default function EditPlaygroundWatchPage() {
                 letterSpacing: 0,
                 padding: '10px 12px',
                 background: '#1A1410',
-                color: '#FAF8F4',
+                color: brand.colors.onDark,
                 border: 'none',
                 borderRadius: 6,
                 cursor: 'pointer',

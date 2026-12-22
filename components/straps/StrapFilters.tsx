@@ -232,7 +232,7 @@ export function FilterBar({
             )}
           </div>
           {chipsStrip || <div style={{ flex: '1 1 0' }} />}
-          <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14, color: brand.colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
             {shown === total ? `${total} straps` : `${shown} of ${total} straps`}
           </span>
           {sortControl}

@@ -104,7 +104,6 @@ function UpgradeCard({
           kickerColor={brand.colors.muted}
           modelItalic={false}
           imageShadow="drop-shadow(0 16px 28px rgba(26,20,16,0.22))"
-          showHalo={false}
           href={`/collection/watch/${from.id}?from=discover`}
           onNavigate={() => logDiscoverEvent({
             eventType: 'click', section: 'upgrade', seedKey, catalogWatchId: from.id, slotIndex,
@@ -156,7 +155,6 @@ function UpgradeCard({
           kickerColor={brand.colors.goldDeep}
           modelItalic
           imageShadow="drop-shadow(0 20px 32px rgba(26,20,16,0.26))"
-          showHalo
           href={`/collection/add/${to.id}?from=discover`}
           onNavigate={() => logDiscoverEvent({
             eventType: 'click', section: 'upgrade', seedKey, catalogWatchId: to.id, slotIndex,
@@ -212,7 +210,6 @@ function UpgradeSide({
   kickerColor,
   modelItalic,
   imageShadow,
-  showHalo,
   href,
   onNavigate,
   showStateControl,
@@ -222,7 +219,6 @@ function UpgradeSide({
   kickerColor: string
   modelItalic: boolean
   imageShadow: string
-  showHalo: boolean
   href: string
   onNavigate: () => void
   showStateControl: boolean
@@ -250,23 +246,6 @@ function UpgradeSide({
             flexShrink: 0,
           }}
         >
-          {showHalo && (
-            <div
-              aria-hidden
-              className="discover-upgrade-halo"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: 320,
-                height: 320,
-                background:
-                  'radial-gradient(ellipse at center, rgba(201,168,76,0.28) 0%, rgba(201,168,76,0.12) 40%, rgba(201,168,76,0) 72%)',
-                pointerEvents: 'none',
-              }}
-            />
-          )}
           <div
             className="discover-upgrade-image-inner"
             style={{

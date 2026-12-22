@@ -12,16 +12,16 @@
   --color-muted:        #626A63;
   --color-muted-dark:   #4D5850;
   --color-faint:        #7A857C;
-  --color-primary:      #652B40;
-  --color-primary-hover:#7D3B54;
-  --color-primary-soft: #F5EDF0;
-  --color-primary-line: #D8BEC9;
-  --color-signal:       #743C48;
-  --color-signal-on-dark:#F0C7D8;
-  --color-gold:         #D2B0BF;
-  --color-gold-deep:    #652B40;
+  --color-primary:      #355448;
+  --color-primary-hover:#46685A;
+  --color-primary-soft: #EDF3EF;
+  --color-primary-line: #BFCFC6;
+  --color-signal:       #355448;
+  --color-signal-on-dark:#BDE0CB;
+  --color-gold:         #B7CDBE;
+  --color-gold-deep:    #355448;
   --color-on-dark:      #FFFFFF;
-  --color-on-dark-soft: #E9D6DF;
+  --color-on-dark-soft: #D9E8DF;
   --color-paper:        #F1F2F1;
   --color-paper-warm:   #E9EDE9;
   --color-hero-dark-1:  #252D28;
@@ -216,7 +216,7 @@ body {
 }
 
 .nav-signin:hover {
-  box-shadow: 0 0 0 1px rgba(101,43,64,0.28), 0 6px 18px rgba(26, 20, 16, 0.12);
+  box-shadow: 0 0 0 1px rgba(53,84,72,0.28), 0 6px 18px rgba(26, 20, 16, 0.12);
 }
 
 .nav-account-item {
@@ -267,7 +267,7 @@ body {
 
 .nav-mobile-row-icon.is-profile-active {
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.34);
+  box-shadow: 0 0 0 1px var(--color-primary-line);
 }
 
 .nav-mobile-row:hover,

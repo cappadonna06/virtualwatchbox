@@ -241,7 +241,7 @@ export default function SortDropdown({
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: isActive ? brand.colors.gold : 'transparent',
+                  color: isActive ? brand.colors.primary : 'transparent',
                   transition: `color ${brand.transition.fast}`,
                   flexShrink: 0,
                 }}

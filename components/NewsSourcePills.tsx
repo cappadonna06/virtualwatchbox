@@ -44,7 +44,7 @@ export default function NewsSourcePills({ active, counts, totalCount, onChange }
               letterSpacing: '0.04em',
               border: `1px solid ${isActive ? brand.colors.goldLine : brand.colors.borderLight}`,
               background: isActive ? brand.colors.goldWash : brand.colors.white,
-              color: isActive ? brand.colors.gold : brand.colors.muted,
+              color: isActive ? brand.colors.primary : brand.colors.muted,
               borderRadius: brand.radius.pill,
               cursor: 'pointer',
               transition: `background ${brand.transition.fast}, color ${brand.transition.fast}, border-color ${brand.transition.fast}`,

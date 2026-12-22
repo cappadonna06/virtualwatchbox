@@ -47,7 +47,7 @@ function BandCard({ strap, watches, overrides, fixedWidth }: {
       <div style={{ aspectRatio: '4 / 5', borderBottom: `1px solid ${brand.colors.borderMid}`, overflow: 'hidden' }}>
         {photo
           ? (
-            <div style={{ width: '100%', height: '100%', background: `radial-gradient(ellipse 120% 80% at 50% 30%, #FFFFFF 0%, #FBF8F2 72%, ${brand.colors.paper} 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '100%', height: '100%', background: brand.colors.paper, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <img src={photo} alt={title} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '12px 4px', transform: hover ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.3s ease' }} />
             </div>
           )
@@ -76,10 +76,10 @@ function OpenerTile({ remaining, total, fixedWidth }: { remaining: number; total
       onMouseLeave={() => setHover(false)}
       style={{
         flex: fixedWidth ? `0 0 ${fixedWidth}px` : '1 1 0', minWidth: 0, maxWidth: fixedWidth ?? 220, textDecoration: 'none',
-        border: `1px solid ${hover ? brand.colors.gold : brand.colors.borderMid}`, borderRadius: brand.radius.md,
+        border: `1px solid ${hover ? brand.colors.primary : brand.colors.borderMid}`, borderRadius: brand.radius.md,
         background: hover ? brand.fit.widthBadge.bg : 'transparent',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 16,
-        boxShadow: hover ? '0 8px 22px rgba(201,168,76,0.14)' : 'none',
+        boxShadow: hover ? brand.shadow.sm : 'none',
         transform: hover ? 'translateY(-3px)' : 'none',
         transition: 'box-shadow 0.2s, transform 0.2s, border-color 0.2s, background 0.2s',
       }}
@@ -112,7 +112,7 @@ function Header({ strapCount, comboCount, variant }: { strapCount: number; combo
           : <p style={{ fontFamily: brand.font.sans, fontSize: 15, color: brand.colors.mutedDark, lineHeight: 1.5, margin: 0, maxWidth: 440 }}>The leathers, rubbers, and bracelets you swap between, and which of your watches each one fits.</p>}
       </div>
       {isMobile ? (
-        <Link href="/collection/straps" style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.ink, textDecoration: 'none', borderBottom: `1.5px solid ${brand.colors.gold}`, paddingBottom: 3 }}>
+        <Link href="/collection/straps" style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.ink, textDecoration: 'none', borderBottom: `1.5px solid ${brand.colors.primary}`, paddingBottom: 3 }}>
           Open<ArrowRight size={12} />
         </Link>
       ) : (

@@ -155,7 +155,7 @@ function CycleDots({ c }: { c: StudioController }) {
                 border: 'none',
                 padding: 0,
                 cursor: 'pointer',
-                background: active ? brand.colors.gold : brand.colors.borderLight,
+                background: active ? brand.colors.primary : brand.colors.borderLight,
                 transition: 'background 0.2s ease, width 0.2s ease, height 0.2s ease',
               }}
             />

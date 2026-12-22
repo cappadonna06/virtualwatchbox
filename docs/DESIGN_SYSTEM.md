@@ -81,7 +81,7 @@ The canonical product dropdown is the shared sort control in `components/collect
 - **Option copy** — use plain domain labels. For collection ordering, the canonical set is `Watchbox`, `Brand`, `Value`, `Type`.
 - **Trigger surface** — white fill, light border, compact 40px height, right-aligned chevron.
 - **Menu surface** — white card, 8px offset below trigger, rounded corners, elevated shadow, compact inner padding.
-- **Selected option** — subtle cordovan wash, full outline and check, ink text.
+- **Selected option** — subtle juniper wash, full outline and check, ink text.
 - **Hover state** — warm slot-toned fill, not browser blue.
 
 This control should feel like jewelry-case hardware, not OS chrome.

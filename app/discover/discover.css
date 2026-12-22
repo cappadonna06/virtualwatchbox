@@ -107,7 +107,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.5) 30%, rgba(201,168,76,0.5) 70%, transparent);
+    background: var(--color-border);
   }
   .discover-upgrade-arrow > div:first-child { /* "STEP UP" kicker */
     margin-bottom: 0 !important;

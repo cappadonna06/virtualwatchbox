@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 }
 
 const palette = [
-  { name: 'Cordovan', color: brand.colors.primary, text: brand.colors.onDark, role: 'Signature, primary action, active states' },
+  { name: 'Juniper', color: brand.colors.primary, text: brand.colors.onDark, role: 'Signature, primary action, active states' },
   { name: 'Graphite', color: brand.colors.ink, text: brand.colors.onDark, role: 'Display type and primary text' },
   { name: 'Gallery white', color: brand.colors.bg, text: brand.colors.ink, role: 'Main canvas' },
   { name: 'Mineral', color: brand.colors.paper, text: brand.colors.ink, role: 'Photography and product stages' },
-  { name: 'Cordovan tint', color: brand.colors.primarySoft, text: brand.colors.primary, role: 'Selection and quiet emphasis' },
+  { name: 'Juniper tint', color: brand.colors.primarySoft, text: brand.colors.primary, role: 'Selection and quiet emphasis' },
   { name: 'Sage mist', color: brand.colors.paperWarm, text: brand.colors.ink, role: 'Supporting surfaces' },
 ]
 
 const assetLinks = [
   { label: 'Primary lockup', href: '/lockup-light.svg', type: 'SVG' },
   { label: 'Reverse lockup', href: '/lockup-dark.svg', type: 'SVG' },
-  { label: 'Cordovan monogram', href: '/mark.svg', type: 'SVG' },
+  { label: 'Juniper monogram', href: '/mark.svg', type: 'SVG' },
   { label: 'Graphite monogram', href: '/mark-ink.svg', type: 'SVG' },
   { label: 'White monogram', href: '/mark-reversed.svg', type: 'SVG' },
   { label: 'App icon', href: '/icon-512.png', type: 'PNG' },
@@ -105,7 +105,7 @@ export default function BrandIdentityPage() {
             <p style={{ fontSize: 12, color: brand.colors.muted, margin: '8px 0 0' }}>Social share image</p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <p style={{ margin: 0, fontSize: 17, fontFamily: brand.font.serif, lineHeight: 1.6 }}>The watches lead. Cordovan identifies the product’s decisive moments: a primary action, a selection, or the control panel beneath a display.</p>
+            <p style={{ margin: 0, fontSize: 17, fontFamily: brand.font.serif, lineHeight: 1.6 }}>The watches lead. Juniper identifies the product’s decisive moments: a primary action, a selection, or the control panel beneath a display.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>
               <Link href="/collection/add" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '12px 18px', borderRadius: brand.radius.btn, color: brand.colors.onDark, background: brand.colors.primary, fontSize: 14, fontWeight: 600, textDecoration: 'none' }}>Add a watch →</Link>
               <Link href="/collection/straps/studio" style={{ color: brand.colors.primary, fontWeight: 550, fontSize: 14, textUnderlineOffset: 4 }}>Open Strap Studio</Link>

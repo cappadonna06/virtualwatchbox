@@ -1,5 +1,7 @@
 'use client'
 
+import { brand } from '@/lib/brand'
+
 import { useState } from 'react'
 
 export interface DraftChange {
@@ -68,7 +70,7 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
               letterSpacing: '0.06em',
               padding: '8px 18px',
               background: '#1A1410',
-              color: '#FAF8F4',
+              color: brand.colors.onDark,
               border: 'none',
               borderRadius: 4,
               cursor: 'pointer',
@@ -184,7 +186,7 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
                   letterSpacing: '0.06em',
                   padding: '10px 0',
                   background: '#1A1410',
-                  color: '#FAF8F4',
+                  color: brand.colors.onDark,
                   border: 'none',
                   borderRadius: 4,
                   cursor: 'pointer',

@@ -10,9 +10,8 @@ function WatchTile({ watch, count, active, isAll, onClick }: { watch?: StrapDraw
     <button onClick={onClick} style={{ flexShrink: 0, width: 168, textAlign: 'left', cursor: 'pointer', background: 'transparent', border: 'none', padding: 0 }}>
       <div style={{
         height: 150, borderRadius: brand.radius.xl, position: 'relative',
-        background: active ? `radial-gradient(ellipse 120% 90% at 50% 30%, #FFFEFB 0%, ${brand.colors.paper} 100%)` : brand.colors.paperWarm,
-        border: active ? `1.5px solid ${brand.colors.gold}` : `1px solid ${brand.colors.borderMid}`,
-        boxShadow: active ? '0 0 0 1px rgba(201,168,76,0.35)' : 'none',
+        background: active ? brand.colors.primarySoft : brand.colors.paper,
+        border: active ? `1.5px solid ${brand.colors.primary}` : `1px solid ${brand.colors.borderMid}`,
         transition: 'border-color 0.16s, box-shadow 0.16s, background 0.16s',
         display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
@@ -28,7 +27,7 @@ function WatchTile({ watch, count, active, isAll, onClick }: { watch?: StrapDraw
             ? <img src={watch.imageUrl} alt={watch.model} style={{ height: '94%', maxWidth: '90%', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(26,20,16,0.2))' }} />
             : <span style={{ fontFamily: brand.font.serif, fontSize: 56, color: brand.colors.borderLight }}>{(watch?.brand || '?').charAt(0)}</span>}
         {active && (
-          <div style={{ position: 'absolute', top: 10, right: 10, width: 20, height: 20, borderRadius: '50%', background: brand.colors.gold, display: 'flex', alignItems: 'center', justifyContent: 'center', color: brand.colors.ink, boxShadow: '0 2px 6px rgba(26,20,16,0.25)' }}>
+          <div style={{ position: 'absolute', top: 10, right: 10, width: 20, height: 20, borderRadius: '50%', background: brand.colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', color: brand.colors.onDark }}>
             <StrapIcon name="check" size={12} sw={2.4} />
           </div>
         )}
@@ -66,7 +65,7 @@ export function WatchFocusBar({
     <section style={{ paddingTop: 4, paddingBottom: 22 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 14 }}>
         <Kicker color={brand.colors.goldDeep}>Fit Finder</Kicker>
-        <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 15, color: brand.colors.muted }}>
+        <span style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted }}>
           {focusId ? 'Showing straps for one watch' : 'Pick a watch to see only what fits it'}
         </span>
       </div>

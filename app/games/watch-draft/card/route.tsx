@@ -4,6 +4,7 @@ import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import sharp from 'sharp'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 import { draftEditionNames, money, weekLabel, type Watch } from '../boards'
 import { fitsDraft, resolveDraft } from '../resolveDraft'
 
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
       color: brand.colors.onDark, padding: '29px 50px', fontFamily: 'DM Sans', fontWeight: 600,
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 13, borderBottom: `1px solid ${brand.colors.onDarkMuted}` }}>
-        <span style={{ fontSize: 18, color: brand.colors.onDark }}>Virtual Watchbox</span>
+        <BrandLogo tone="dark" width={230} />
         <span style={{ fontSize: 20, color: brand.colors.onDarkMuted }}>{`${edition}${week ? ` · Week of ${weekLabel(week)}` : ''}`}</span>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, marginBottom: 17 }}>

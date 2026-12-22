@@ -182,7 +182,7 @@ export default function WatchDossier({ watch }: { watch: ResolvedOwnedWatch }) {
                 return (
                   <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', gap: 14, paddingBottom: last ? 0 : 16 }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <span style={{ width: 13, height: 13, borderRadius: 13, border: `2px solid ${t.resets ? brand.colors.gold : brand.colors.borderLight}`, background: t.resets ? brand.colors.gold : brand.colors.white, marginTop: 3, flexShrink: 0 }} />
+                      <span style={{ width: 13, height: 13, borderRadius: 13, border: `2px solid ${t.resets ? brand.colors.primary : brand.colors.borderLight}`, background: t.resets ? brand.colors.primary : brand.colors.white, marginTop: 3, flexShrink: 0 }} />
                       {!last && <span style={{ width: 1.5, flex: 1, background: brand.colors.border, marginTop: 4 }} />}
                     </div>
                     <div>

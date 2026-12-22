@@ -390,7 +390,7 @@ function CropStage({
           step={0.01}
           value={zoom}
           onChange={e => onZoomChange(Number(e.target.value))}
-          style={{ flex: 1, accentColor: brand.colors.gold }}
+          style={{ flex: 1, accentColor: brand.colors.primary }}
           aria-label="Zoom"
         />
       </div>

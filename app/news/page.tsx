@@ -431,7 +431,7 @@ function ContextBanner({
           key={b}
           style={{
             padding: '3px 10px',
-            background: 'rgba(201,168,76,0.18)',
+            background: brand.colors.primarySoft,
             color: brand.colors.goldDeep,
             borderRadius: brand.radius.pill,
             fontSize: 11,

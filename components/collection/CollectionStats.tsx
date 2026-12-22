@@ -83,7 +83,7 @@ function DialSwatch({ hex, light, size = 22 }: { hex: string; light?: boolean; s
 const SUCCESS_GREEN = '#2D6A2D'
 const SUCCESS_BG = '#E8F4E8'
 const LOSS_RED = '#8A2020'
-const GOLD_TINT_BG = 'rgba(201,168,76,0.10)'
+const GOLD_TINT_BG = brand.colors.primarySoft
 const GOLD_TINT_TEXT = '#8A6A10'
 
 function matchDialColor(raw: string): string | null {
@@ -689,7 +689,7 @@ function GraphicalView({ watches, isMobile }: { watches: Props['watches']; isMob
                     style={{
                       width: `${(value / max) * 100}%`,
                       height: '100%',
-                      background: 'linear-gradient(90deg, #C9A84C 0%, #B89535 100%)',
+                      background: brand.colors.primary,
                       borderRadius: 3,
                       transition: 'width 0.4s ease',
                     }}

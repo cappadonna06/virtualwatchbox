@@ -37,7 +37,7 @@ export function PartnerBand() {
               border: `1px solid ${brand.colors.border}`, borderRadius: brand.radius.xl, textDecoration: 'none',
               transition: `border-color ${brand.transition.fast}, box-shadow ${brand.transition.fast}`,
             }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = brand.colors.gold; e.currentTarget.style.boxShadow = brand.shadow.md }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = brand.colors.primary; e.currentTarget.style.boxShadow = brand.shadow.md }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = brand.colors.border; e.currentTarget.style.boxShadow = 'none' }}
           >
             <Meta style={{ color: brand.colors.goldDeep }}>{p.tag}</Meta>

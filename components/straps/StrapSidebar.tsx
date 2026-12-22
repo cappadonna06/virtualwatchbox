@@ -105,7 +105,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
         <div style={{ margin: '18px -22px 0', borderBottom: `1px solid ${brand.colors.border}` }}>
           {photo
             ? (
-              <div style={{ background: `radial-gradient(ellipse 120% 80% at 50% 30%, #FFFFFF 0%, #FBF8F2 72%, ${brand.colors.paper} 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', height: 280 }}>
+              <div style={{ background: brand.colors.paper, display: 'flex', alignItems: 'center', justifyContent: 'center', height: 280 }}>
                 <img src={photo} alt={title} style={{ height: '100%', objectFit: 'contain', padding: '20px 0' }} />
               </div>
             )
@@ -119,7 +119,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             {strap.color}{strap.subMaterial ? ` · ${strap.subMaterial} ${materialLabel(strap.material).toLowerCase()}` : ` ${materialLabel(strap.material).toLowerCase()}`}
           </div>
           {strap.notes && (
-            <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14.5, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14 }}>{strap.notes}</div>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14 }}>{strap.notes}</div>
           )}
         </div>
 
@@ -169,7 +169,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, color: brand.colors.goldDeep }}>{fits.length}</span>
           </div>
           {fits.length === 0
-            ? <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14, color: brand.colors.muted, padding: '8px 0 4px' }}>None of your current watches match this strap.</div>
+            ? <div style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, padding: '8px 0 4px' }}>None of your current watches match this strap.</div>
             : fits.map(w => (
               <WatchRow key={w.id} strap={strap} watch={w} overrides={overrides} state={effectiveCompatibility(strap, w, overrides)} onSetOverride={onSetOverride} onRemoveOverride={onRemoveOverride} onOpenWatch={onOpenWatch} />
             ))}

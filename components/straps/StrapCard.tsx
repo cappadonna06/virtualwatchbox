@@ -40,14 +40,12 @@ export function StrapCard({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        background: brand.colors.slot,
-        border: active ? '1.5px solid rgba(201,168,76,0.85)' : `1px solid ${brand.colors.borderMid}`,
-        borderRadius: brand.radius.lg, overflow: 'hidden', cursor: 'pointer',
-        boxShadow: active
-          ? '0 0 0 1px rgba(201,168,76,0.4), 0 8px 28px rgba(201,168,76,0.14)'
-          : hover ? '0 8px 24px rgba(26,20,16,0.10)' : brand.shadow.xs,
-        transform: hover && !active ? 'translateY(-3px)' : active ? 'translateY(-2px)' : 'none',
-        transition: 'box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease',
+        background: brand.colors.white,
+        border: active ? `1px solid ${brand.colors.primary}` : `1px solid ${brand.colors.borderMid}`,
+        borderRadius: brand.radius.sm, overflow: 'hidden', cursor: 'pointer',
+        outline: active ? `1px solid ${brand.colors.primary}` : 'none',
+
+        transition: 'border-color 0.2s ease',
         display: 'flex', flexDirection: 'column',
       }}
     >
@@ -56,7 +54,7 @@ export function StrapCard({
           ? (
             <div style={{
               width: '100%', height: '100%',
-              background: `radial-gradient(ellipse 120% 80% at 50% 30%, #FFFFFF 0%, #FBF8F2 72%, ${brand.colors.paper} 100%)`,
+              background: brand.colors.paper,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <img src={photo} alt={title} style={{
@@ -83,14 +81,14 @@ export function StrapCard({
         <div style={{ marginTop: 'auto', paddingTop: 11, borderTop: `1px solid ${brand.colors.border}`, display: 'flex', alignItems: 'center', gap: 7 }}>
           {focusWatch && focusState ? (
             <>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: focusState === 'fits' ? brand.fit.fits.dot : focusState === 'unknown' ? brand.colors.gold : brand.colors.borderLight }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: focusState === 'fits' ? brand.fit.fits.dot : focusState === 'unknown' ? brand.fit.unknown.dot : brand.colors.borderLight }} />
               <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, color: focusState === 'fits' ? brand.colors.inkSoft : brand.colors.muted, letterSpacing: '0.02em' }}>
                 {fitBasis(strap, focusWatch, overrides)}
               </span>
             </>
           ) : (
             <>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: fitCount > 0 ? brand.colors.gold : brand.colors.borderLight }} />
+              <span style={{ width: 6, height: 6, borderRadius: '50%', flexShrink: 0, background: fitCount > 0 ? brand.colors.primary : brand.colors.borderLight }} />
               <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: fitCount > 0 ? 500 : 400, color: fitCount > 0 ? brand.colors.inkSoft : brand.colors.muted, letterSpacing: '0.02em' }}>
                 {fitCount > 0 ? `Fits ${fitCount} of your watches` : 'No matching watches yet'}
               </span>
@@ -131,7 +129,7 @@ export function EmptyDrawer({ onAdd }: { onAdd: () => void }) {
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
       <div style={{
         maxWidth: 460, width: '100%', textAlign: 'center',
-        background: brand.colors.slot, border: `1px solid ${brand.colors.borderMid}`, borderRadius: brand.radius.xl,
+        background: brand.colors.white, border: `1px solid ${brand.colors.borderMid}`, borderRadius: brand.radius.xl,
         padding: '52px 40px', boxShadow: brand.shadow.xs,
       }}>
         <div style={{

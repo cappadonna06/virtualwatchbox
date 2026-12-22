@@ -337,7 +337,7 @@ export default function WatchTray({
                     cursor: 'grab',
                     background: brand.colors.bg,
                     border: isArmed
-                      ? `1px solid ${brand.colors.gold}`
+                      ? `1px solid ${brand.colors.primary}`
                       : `1px solid ${brand.colors.borderMid}`,
                     borderRadius: brand.radius.md,
                     padding: isDesktop ? 9 : 6,

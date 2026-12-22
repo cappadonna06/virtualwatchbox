@@ -64,7 +64,7 @@ function Tab({
         fontWeight: 500,
         lineHeight: 1.1,
         color: active ? brand.colors.ink : disabled ? brand.colors.borderLight : brand.colors.muted,
-        borderBottom: `2px solid ${active ? brand.colors.gold : 'transparent'}`,
+        borderBottom: `2px solid ${active ? brand.colors.primary : 'transparent'}`,
         marginBottom: -1,
         transition: `color ${brand.transition.base}, border-color ${brand.transition.base}`,
       }}

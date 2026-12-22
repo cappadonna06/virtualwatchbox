@@ -419,15 +419,15 @@ export default function WatchBox({
       },
       onHoverStyle: (ghostEl, hit) => {
         // Dim + flip ghost border red when hovering trash so the trash zone
-        // underneath stays visible. Restore gold for everything else.
+        // underneath stays visible. Restore the selection accent for everything else.
         if (hit && hit.kind === 'trash') {
           ghostEl.style.opacity = '0.55'
           ghostEl.style.borderColor = 'rgba(183,50,42,0.95)'
           ghostEl.style.boxShadow = '0 0 0 1px rgba(183,50,42,0.45), 0 12px 32px rgba(183,50,42,0.28)'
         } else {
           ghostEl.style.opacity = '0.92'
-          ghostEl.style.borderColor = 'rgba(201,168,76,0.9)'
-          ghostEl.style.boxShadow = '0 0 0 1px rgba(201,168,76,0.4), 0 12px 32px rgba(201,168,76,0.25)'
+          ghostEl.style.borderColor = brand.colors.primary
+          ghostEl.style.boxShadow = brand.shadow.xl
         }
       },
       onDrop: hit => {
@@ -522,7 +522,8 @@ export default function WatchBox({
   const useHighContrastSlotText = isDarkColor(ln.slotBg) || isDarkColor(ln.color)
   const emptyPrimaryColor = useHighContrastSlotText ? brand.colors.gold : brand.colors.muted
   const overflowPrimaryColor = useHighContrastSlotText ? brand.colors.gold : brand.colors.ink
-  const overflowSecondaryColor = useHighContrastSlotText ? 'rgba(201,168,76,0.82)' : brand.colors.muted
+  const overflowSecondaryColor = useHighContrastSlotText ? brand.colors.onDarkMuted : brand.colors.muted
+  const slotSelectionColor = useHighContrastSlotText ? brand.colors.gold : brand.colors.primary
   // Empty box + ghosts supplied → render the "sample box" showcase. Self-gating
   // on watches.length so adding/dropping a watch auto-reverts to normal slots.
   const showcase = !readonly && watches.length === 0 && (ghostWatches?.length ?? 0) > 0
@@ -688,7 +689,7 @@ export default function WatchBox({
                         cursor: readonly ? 'default' : 'pointer',
                         isolation: 'isolate',
                         background: showDropAffordance
-                          ? 'rgba(201,168,76,0.10)'
+                          ? brand.colors.primarySoft
                           : showcase && isFirstSlot
                           ? brand.colors.white
                           : lightShowcase
@@ -696,14 +697,14 @@ export default function WatchBox({
                           : ln.slotBg,
                         backgroundClip: 'padding-box',
                         border: showDropAffordance
-                          ? '2px dashed rgba(201,168,76,0.95)'
+                          ? `2px dashed ${slotSelectionColor}`
                           : showcase && isFirstSlot
-                          ? `1.5px dashed ${addSlotHover ? brand.colors.gold : brand.colors.goldDeep}`
+                          ? `1.5px dashed ${addSlotHover ? brand.colors.primaryHover : brand.colors.primary}`
                           : '1.5px solid transparent',
                         boxShadow: showDropAffordance
-                          ? 'inset 0 0 0 2px rgba(255,252,247,0.4), 0 0 0 2px rgba(201,168,76,0.55), 0 6px 22px rgba(201,168,76,0.28)'
+                          ? brand.shadow.md
                           : showcase && isFirstSlot && addSlotHover && !reduceMotion
-                          ? '0 0 0 3px rgba(201,168,76,0.18), 0 10px 28px rgba(201,168,76,0.16)'
+                          ? brand.shadow.md
                           : undefined,
                         transform: showDropAffordance
                           ? 'scale(1.04)'
@@ -837,9 +838,9 @@ export default function WatchBox({
                         width: '100%',
                         height: '100%',
                         borderRadius: 3,
-                        border: isActive ? '1.5px solid rgba(201,168,76,0.8)' : '1.5px solid transparent',
+                        border: isActive ? `1.5px solid ${slotSelectionColor}` : '1.5px solid transparent',
                         boxShadow: isActive
-                          ? 'inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px rgba(201,168,76,0.4), 0 3px 14px rgba(201,168,76,0.16)'
+                          ? `inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px ${slotSelectionColor}`
                           : 'inset 0 1px 4px rgba(0,0,0,0.12)',
                         background: ln.slotBg,
                         backgroundClip: 'padding-box',
@@ -886,8 +887,7 @@ export default function WatchBox({
                             width: 4,
                             height: 4,
                             borderRadius: '50%',
-                            background: brand.colors.gold,
-                            boxShadow: '0 0 6px rgba(201,168,76,0.8)',
+                            background: slotSelectionColor,
                             zIndex: 2,
                           }}
                         />
@@ -949,7 +949,7 @@ export default function WatchBox({
                     setDraggedIndex(i)
                     const el = e.currentTarget as HTMLElement
                     const clone = el.cloneNode(true) as HTMLDivElement
-                    clone.style.cssText += `;position:absolute;top:-9999px;left:-9999px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;border:1.5px solid rgba(201,168,76,0.8);box-shadow:0 0 0 1px rgba(201,168,76,0.4),0 8px 24px rgba(201,168,76,0.2);opacity:1;border-radius:3px;pointer-events:none`
+                    clone.style.cssText += `;position:absolute;top:-9999px;left:-9999px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;border:1.5px solid ${slotSelectionColor};box-shadow:${brand.shadow.xl};opacity:1;border-radius:3px;pointer-events:none`
                     document.body.appendChild(clone)
                     ghostRef.current = clone
                     e.dataTransfer.setDragImage(clone, e.nativeEvent.offsetX, e.nativeEvent.offsetY)
@@ -1059,7 +1059,7 @@ export default function WatchBox({
                               width: 3,
                               height: 3,
                               borderRadius: '50%',
-                              background: 'rgba(201,168,76,0.7)',
+                              background: slotSelectionColor,
                               boxShadow: '0 0 4px rgba(26,20,16,0.12)',
                             }}
                           />
@@ -1080,16 +1080,16 @@ export default function WatchBox({
                       backgroundClip: 'padding-box',
                       cursor: onSlotClick ? 'pointer' : 'default',
                       border: isExternalDragTarget
-                        ? '2px solid rgba(201,168,76,0.95)'
+                        ? `2px solid ${slotSelectionColor}`
                         : (isActive || isDragTarget || isDestInPreview)
-                        ? '1.5px solid rgba(201,168,76,0.8)'
+                        ? `1.5px solid ${slotSelectionColor}`
                         : isSourceInPreview
-                        ? '1.5px dashed rgba(201,168,76,0.6)'
+                        ? `1.5px dashed ${slotSelectionColor}`
                         : '1.5px solid transparent',
                       boxShadow: isExternalDragTarget
-                        ? 'inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 2px rgba(201,168,76,0.55), 0 6px 22px rgba(201,168,76,0.28)'
+                        ? `inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px ${slotSelectionColor}, ${brand.shadow.md}`
                         : (isActive || isDragTarget || isDestInPreview)
-                        ? 'inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px rgba(201,168,76,0.4), 0 3px 14px rgba(201,168,76,0.16)'
+                        ? `inset 0 1px 4px rgba(0,0,0,0.12), 0 0 0 1px ${slotSelectionColor}`
                         : 'inset 0 1px 4px rgba(0,0,0,0.12)',
                       transform: isExternalDragTarget ? 'scale(1.04)' : 'scale(1)',
                       transition: 'border-color 0.2s, box-shadow 0.2s, transform 0.2s',
@@ -1130,8 +1130,7 @@ export default function WatchBox({
                           width: 4,
                           height: 4,
                           borderRadius: '50%',
-                          background: brand.colors.gold,
-                          boxShadow: '0 0 6px rgba(201,168,76,0.8)',
+                          background: slotSelectionColor,
                           zIndex: 2,
                         }}
                       />

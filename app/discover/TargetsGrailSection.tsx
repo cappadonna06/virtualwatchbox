@@ -130,20 +130,6 @@ function GrailCard({ watch }: { watch: CatalogWatch }) {
           justifyContent: 'center',
         }}
       >
-        <div
-          aria-hidden
-          style={{
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '92%',
-            height: '92%',
-            background:
-              'radial-gradient(ellipse at center, rgba(201,168,76,0.30) 0%, rgba(201,168,76,0.12) 42%, rgba(201,168,76,0) 72%)',
-            pointerEvents: 'none',
-          }}
-        />
         <div style={{ position: 'relative', width: '82%', height: '82%', zIndex: 1 }}>
           <WatchImageOrDial
             watch={watch}

@@ -251,7 +251,7 @@ export function StrapModal({
                     const selected = templateId === t.id
                     return (
                       <button key={t.id} type="button" onClick={() => pickTemplate(t)} title={strapTemplateLabel(t)} style={{ flexShrink: 0, width: 78, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
-                        <div style={{ width: 78, height: 96, borderRadius: brand.radius.md, overflow: 'hidden', border: `1.5px solid ${selected ? brand.colors.gold : brand.colors.borderMid}`, background: brand.colors.white, boxShadow: selected ? brand.shadow.gold : 'none' }}>
+                        <div style={{ width: 78, height: 96, borderRadius: brand.radius.md, overflow: 'hidden', border: `1.5px solid ${selected ? brand.colors.primary : brand.colors.borderMid}`, background: brand.colors.white, boxShadow: selected ? brand.shadow.gold : 'none' }}>
                           {t.imageUrl
                             ? <img src={t.imageUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: 4 }} />
                             : <StrapPhotoFallback height={96} />}
@@ -301,7 +301,7 @@ export function StrapModal({
             }}>
               <span style={{ color: brand.colors.muted, display: 'flex', transform: showDetails ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}><StrapIcon name="chevDown" size={15} /></span>
               <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.inkSoft }}>Details</span>
-              <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 13, color: brand.colors.muted }}>optional</span>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.muted }}>optional</span>
             </button>
 
             {showDetails && (
@@ -344,7 +344,7 @@ export function StrapModal({
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '14px 24px', borderTop: `1px solid ${brand.colors.border}`, flexShrink: 0, background: brand.colors.slot }}>
-          <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 13, color: canSave ? brand.colors.muted : brand.colors.borderLight }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 13, color: canSave ? brand.colors.muted : brand.colors.borderLight }}>
             {saving ? 'Saving…' : canSave ? 'Ready to save' : 'Material, color and lug width required'}
           </span>
           <div style={{ display: 'flex', gap: 10 }}>

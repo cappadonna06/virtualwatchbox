@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 
 interface ShareWatch {
   id: string
@@ -96,7 +97,7 @@ export default function ShareBoxModal({
     setTimeout(() => setCopied(false), 1800)
   }
 
-  const text = encodeURIComponent(`My Virtual Watchbox — ${watches.length} watches.`)
+  const text = encodeURIComponent(`My Virtual Watchbox · ${watches.length} watches.`)
   const enc = encodeURIComponent(effectiveShareUrl)
 
   return (
@@ -393,8 +394,8 @@ function ToggleChip({
           width: 14,
           height: 14,
           borderRadius: 3,
-          border: `1px solid ${active ? brand.colors.gold : brand.colors.borderLight}`,
-          background: active ? brand.colors.gold : 'transparent',
+          border: `1px solid ${active ? brand.colors.primary : brand.colors.borderLight}`,
+          background: active ? brand.colors.primary : 'transparent',
           color: brand.colors.white,
         }}
       >
@@ -583,7 +584,7 @@ function OGPreview({
     fontSize: 24,
     fontWeight: 500,
     letterSpacing: 0,
-    color: 'rgba(255,255,255,0.7)',
+    color: brand.colors.onDarkMuted,
   }
 
   return (
@@ -594,8 +595,8 @@ function OGPreview({
         aspectRatio: `${OG_W} / ${OG_H}`,
         borderRadius: 10,
         overflow: 'hidden',
-        background: 'linear-gradient(160deg, #1e1b16 0%, #2a2420 100%)',
-        border: '1px solid #2A2520',
+        background: brand.colors.primary,
+        border: `1px solid ${brand.colors.primary}`,
         containerType: 'inline-size',
       }}
     >
@@ -613,15 +614,6 @@ function OGPreview({
           display: 'flex',
         }}
       >
-        <div
-          aria-hidden
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'radial-gradient(ellipse 60% 55% at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 70%)',
-          }}
-        />
-
         {/* Left column */}
         <div
           style={{
@@ -649,14 +641,13 @@ function OGPreview({
                 maxWidth: '100%',
               }}
             >
-              {isPlayground ? 'Dream Box' : 'Virtual Watchbox'}
+              <BrandLogo tone="dark" width={286} />
             </div>
             {isPlayground ? (
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <div
                   style={{
                     fontFamily: brand.font.serif,
-                    fontStyle: 'italic',
                     fontSize: titleSize,
                     color: brand.colors.bg,
                     fontWeight: 400,
@@ -672,7 +663,7 @@ function OGPreview({
                     fontSize: 22,
                     fontWeight: 500,
                     letterSpacing: 0,
-                    color: 'rgba(255,255,255,0.6)',
+                    color: brand.colors.onDarkMuted,
                     marginTop: 18,
                   }}
                 >
@@ -696,10 +687,9 @@ function OGPreview({
                 <div
                   style={{
                     fontFamily: brand.font.serif,
-                    fontStyle: 'italic',
                     fontSize: titleSize,
                     color: brand.colors.bg,
-                    fontWeight: 300,
+                    fontWeight: 400,
                     lineHeight: 1.05,
                   }}
                 >

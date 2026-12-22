@@ -113,7 +113,7 @@ function Toggle({ on, onChange, label, disabled }: { on: boolean; onChange: () =
         border: 'none',
         padding: 0,
         cursor: disabled ? 'not-allowed' : 'pointer',
-        background: on ? brand.colors.gold : brand.colors.border,
+        background: on ? brand.colors.primary : brand.colors.border,
         transition: `background ${brand.transition.base}, opacity ${brand.transition.base}`,
         flexShrink: 0,
         opacity: disabled ? 0.4 : 1,

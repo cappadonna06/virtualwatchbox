@@ -283,7 +283,7 @@ function SummaryStrip({ watches, now, isMobile }: { watches: ServiceWatch[]; now
       meta: attention.length ? 'overdue or due soon' : 'all on track',
       accent: attention.length ? brand.serviceStatus.due.fg : brand.serviceStatus.ok.fg,
     },
-    { label: 'Lifetime upkeep', value: formatCost(totalCents), meta: 'across all records', accent: brand.colors.gold },
+    { label: 'Lifetime upkeep', value: formatCost(totalCents), meta: 'across all records', accent: brand.colors.primary },
   ]
 
   return (

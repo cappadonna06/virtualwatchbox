@@ -251,7 +251,7 @@ function ServiceHistory({ sw, onEdit }: { sw: ServiceWatch; onEdit: (r: WatchSer
               onMouseEnter={e => { e.currentTarget.style.background = brand.colors.bg }}
               onMouseLeave={e => { e.currentTarget.style.background = 'none' }}
             >
-              <span style={{ width: 16, textAlign: 'center', flexShrink: 0, fontSize: 13, color: t.resets ? brand.colors.gold : brand.colors.muted }}>{t.glyph}</span>
+              <span style={{ width: 16, textAlign: 'center', flexShrink: 0, fontSize: 13, color: t.resets ? brand.colors.primary : brand.colors.muted }}>{t.glyph}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontFamily: sans, fontSize: 14, fontWeight: 600, color: brand.colors.ink, lineHeight: 1.2 }}>{t.label}</div>
                 <div style={{ fontFamily: sans, fontSize: 12, color: brand.colors.muted, marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

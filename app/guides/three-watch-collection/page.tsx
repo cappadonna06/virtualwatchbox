@@ -84,12 +84,11 @@ export default function ThreeWatchCollectionGuide() {
     <article style={{ maxWidth: 1160, margin: '0 auto', padding: 'clamp(16px, 4vw, 48px)' }}>
       <header style={{
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'clamp(24px, 4vw, 56px)',
-        padding: 'clamp(22px, 5vw, 64px)', background: `linear-gradient(140deg, ${brand.colors.heroDark1}, ${brand.colors.heroDark2})`,
+        padding: 'clamp(22px, 5vw, 64px)', background: brand.colors.primary,
       }}>
         <div style={{ flex: '1 1 300px' }}>
-          <p style={{ ...masthead.eyebrow, color: brand.colors.gold, margin: '0 0 12px' }}>The three-watch challenge</p>
           <h1 style={{ ...masthead.titleOnDark, fontSize: brand.text.hero, lineHeight: 0.98 }}>
-            Three watches.<br /><em style={{ color: brand.colors.gold }}>$5,000.</em>
+            Three watches.<br />Under $5,000.
           </h1>
           <p style={{ ...masthead.subtitleOnDark, fontSize: brand.text.lead, maxWidth: '32ch', margin: '18px 0 24px' }}>
             One for every day, one for a night out, and one for the weekend. What makes your box?
@@ -122,13 +121,13 @@ export default function ThreeWatchCollectionGuide() {
           gap: 'clamp(16px, 2vw, 24px)', marginTop: 20,
         }}>
           {lineup.map(watch => (
-            <section key={watch.id} style={{ background: brand.colors.slot, border: `1px solid ${brand.colors.border}` }}>
+            <section key={watch.id} style={{ background: brand.colors.white, borderBottom: `1px solid ${brand.colors.border}` }}>
               <div style={{ position: 'relative', aspectRatio: '3 / 2', background: brand.colors.paper }}>
                 <WatchPhoto watch={watch} />
               </div>
               <div style={{ padding: 'clamp(16px, 2.5vw, 24px)' }}>
-                <p style={{ ...masthead.eyebrow, color: brand.colors.goldDeep, margin: '0 0 8px' }}>{watch.role}</p>
                 <h3 style={{ ...masthead.title, fontSize: brand.text.h3 }}>{watch.name}</h3>
+                <p style={{ fontSize: 13, color: brand.colors.primary, margin: '8px 0 0' }}>{watch.role}</p>
                 <p style={{ ...masthead.subtitle, fontSize: brand.text.bodySm, margin: '8px 0 12px' }}>
                   Ref. {watch.reference} · <strong>{currency.format(watch.price)}</strong>
                 </p>

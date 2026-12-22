@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import sharp from 'sharp'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 import { draftName } from '@/lib/watchDraftChallenge'
 import { FRAMES, LININGS, SLOT_COUNTS } from '@/lib/frameConfig'
 import { decodePlaygroundShare, formatPlaygroundShareTotal } from '@/lib/playgroundShare'
@@ -57,11 +58,11 @@ export async function GET(request: NextRequest) {
     return new ImageResponse(
       <div style={{
         width: WIDTH, height: HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '48px 46px', gap: 22, background: `linear-gradient(155deg, ${brand.colors.heroDark1}, ${brand.colors.heroDark2})`,
+        padding: '48px 46px', gap: 22, background: brand.colors.primary,
         color: brand.colors.onDark,
       }}>
         <div style={{ display: 'flex', width: 350, flexDirection: 'column', flexShrink: 0 }}>
-          <div style={{ color: brand.colors.gold, fontSize: 22, marginBottom: 25 }}>Virtual Watchbox</div>
+          <div style={{ display: 'flex', marginBottom: 25 }}><BrandLogo tone="dark" width={286} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', fontSize: 59, lineHeight: 1.03 }}>
             {share.challenge ? <span>{draftName(share.challenge)}</span> : <><span>Shared</span><span>Playground Box</span></>}
           </div>

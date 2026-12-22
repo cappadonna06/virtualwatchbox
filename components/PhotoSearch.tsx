@@ -566,7 +566,7 @@ function ConciergeLoading({
               marginTop: '-17.5%',
               borderRadius: '50%',
               border: `1.5px solid ${brand.colors.gold}`,
-              boxShadow: '0 0 0 9999px rgba(26,20,16,0.18), inset 0 0 24px rgba(201,168,76,0.18)',
+              boxShadow: `0 0 0 9999px rgba(26,20,16,0.18), inset 0 0 0 1px ${brand.colors.primaryLine}`,
               pointerEvents: 'none',
               animation: stage === 0
                 ? 'vw-loupe-traverse 4s ease-in-out infinite'
