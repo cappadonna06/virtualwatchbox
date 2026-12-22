@@ -1,11 +1,11 @@
 {
   "_meta": {
     "note": "Snapshot of the LIVE on-site catalog (Supabase catalog_watches rows that have a watch_images photo). Source of truth is Supabase; regenerate with `npm run catalog:export-live`. Do not hand-edit.",
-    "catalog_total": 40632,
-    "on_site_total": 4177,
-    "with_lug_width": 3850,
-    "integrated_bracelet": 611,
-    "lug_resolved_pct": 98.4
+    "catalog_total": 40643,
+    "on_site_total": 4513,
+    "with_lug_width": 4027,
+    "integrated_bracelet": 636,
+    "lug_resolved_pct": 95.3
   },
   "watches": [
     {
@@ -763,6 +763,19 @@
       "estimated_value": 31092
     },
     {
+      "id": "a-lange-and-sohne-232-026-aka-232026",
+      "brand": "A. Lange & Söhne",
+      "model": "Richard Lange",
+      "model_family": null,
+      "reference": "232.026",
+      "watch_type": "Sport",
+      "case_size_mm": 40.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 30563
+    },
+    {
       "id": "a-lange-and-sohne-232-032",
       "brand": "A. Lange & Söhne",
       "model": "Richard Lange",
@@ -1439,6 +1452,19 @@
       "estimated_value": 31471
     },
     {
+      "id": "audemars-piguet-15210st-oo-a056kb-01",
+      "brand": "Audemars Piguet",
+      "model": "CODE 11.59",
+      "model_family": "CODE 11.59",
+      "reference": "15210ST.OO.A056KB.01",
+      "watch_type": "Sport",
+      "case_size_mm": 41,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Green",
+      "estimated_value": 31000
+    },
+    {
       "id": "audemars-piguet-26393bc-oo-a002cr-01",
       "brand": "Audemars Piguet",
       "model": "CODE 11.59",
@@ -1738,6 +1764,32 @@
       "estimated_value": 10250
     },
     {
+      "id": "audemars-piguet-15093or-oo-a002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Jules Audemars",
+      "model_family": "Jules Audemars",
+      "reference": "15093OR.OO.A002CR.01",
+      "watch_type": "Sport",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 9841
+    },
+    {
+      "id": "audemars-piguet-15171bc-zz-a002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Jules Audemars",
+      "model_family": "Jules Audemars",
+      "reference": "15171BC.ZZ.A002CR.01",
+      "watch_type": "Sport",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 13987
+    },
+    {
       "id": "audemars-piguet-15180bc-oo-a002cr-01",
       "brand": "Audemars Piguet",
       "model": "Jules Audemars",
@@ -1749,6 +1801,19 @@
       "bracelet_type": "strap",
       "dial_color": "Silver",
       "estimated_value": 18378
+    },
+    {
+      "id": "audemars-piguet-15180or-oo-a002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Jules Audemars",
+      "model_family": "Jules Audemars",
+      "reference": "15180OR.OO.A002CR.01",
+      "watch_type": "Sport",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 13950
     },
     {
       "id": "audemars-piguet-15180or-oo-a088cr-01",
@@ -1775,6 +1840,32 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 17160
+    },
+    {
+      "id": "audemars-piguet-25955or-oo-d002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Jules Audemars",
+      "model_family": "Jules Audemars",
+      "reference": "25955OR.OO.D002CR.01",
+      "watch_type": "Sport",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 9750
+    },
+    {
+      "id": "audemars-piguet-26003bc-oo-d002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Jules Audemars",
+      "model_family": "Jules Audemars",
+      "reference": "26003BC.OO.D002CR.01",
+      "watch_type": "Sport",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 36050
     },
     {
       "id": "audemars-piguet-26010bc-oo-d002cr-01",
@@ -2100,6 +2191,32 @@
       "bracelet_type": "strap",
       "dial_color": "Silver",
       "estimated_value": 9359
+    },
+    {
+      "id": "audemars-piguet-14790st-oo-0789st-07",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "14790ST.OO.0789ST.07",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 22363
+    },
+    {
+      "id": "audemars-piguet-14790st-oo-0789st-08",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "14790ST.OO.0789ST.08",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 30683
     },
     {
       "id": "audemars-piguet-14790st-oo-0789st-09",
@@ -2557,6 +2674,19 @@
       "estimated_value": 35262
     },
     {
+      "id": "audemars-piguet-15450or-oo-d088cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15450OR.OO.D088CR.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 35329
+    },
+    {
       "id": "audemars-piguet-15450sr-oo-1256sr-01",
       "brand": "Audemars Piguet",
       "model": "Royal Oak",
@@ -2581,6 +2711,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Grey",
       "estimated_value": 43375
+    },
+    {
+      "id": "audemars-piguet-15451ba-zz-1256ba-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15451BA.ZZ.1256BA.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 95133
     },
     {
       "id": "audemars-piguet-15451or-yy-1256or-01",
@@ -2674,6 +2817,19 @@
       "estimated_value": 146087
     },
     {
+      "id": "audemars-piguet-15452or-zz-d003cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15452OR.ZZ.D003CR.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 54750
+    },
+    {
       "id": "audemars-piguet-15454ba-gg-1259ba-02",
       "brand": "Audemars Piguet",
       "model": "Royal Oak",
@@ -2687,6 +2843,19 @@
       "estimated_value": 116516
     },
     {
+      "id": "audemars-piguet-15454bc-gg-1259bc-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15454BC.GG.1259BC.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Silver",
+      "estimated_value": 85062
+    },
+    {
       "id": "audemars-piguet-15454bc-gg-1259bc-03",
       "brand": "Audemars Piguet",
       "model": "Royal Oak",
@@ -2698,6 +2867,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Black",
       "estimated_value": 90702
+    },
+    {
+      "id": "audemars-piguet-15454or-gg-1259or-03",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15454OR.GG.1259OR.03",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 37,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Pink",
+      "estimated_value": 132700
     },
     {
       "id": "audemars-piguet-15466bc-gg-1259bc-01",
@@ -2763,6 +2945,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Skeleton",
       "estimated_value": 357000
+    },
+    {
+      "id": "audemars-piguet-15502or-zz-1222or-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "15502OR.ZZ.1222OR.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 41,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Orange",
+      "estimated_value": 308152
     },
     {
       "id": "audemars-piguet-15510bc-oo-1320bc-02",
@@ -3246,6 +3441,19 @@
       "estimated_value": 135428
     },
     {
+      "id": "audemars-piguet-25820st-oo-0944st-04",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "25820ST.OO.0944ST.04",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 220366
+    },
+    {
       "id": "audemars-piguet-25820st-oo-0944st-05",
       "brand": "Audemars Piguet",
       "model": "Royal Oak",
@@ -3285,6 +3493,19 @@
       "estimated_value": 50664
     },
     {
+      "id": "audemars-piguet-25960bc-oo-1185bc-02",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "25960BC.OO.1185BC.02",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Salmon",
+      "estimated_value": 192646
+    },
+    {
       "id": "audemars-piguet-25960or-oo-1185or-02",
       "brand": "Audemars Piguet",
       "model": "Royal Oak",
@@ -3322,6 +3543,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Black",
       "estimated_value": 154000
+    },
+    {
+      "id": "audemars-piguet-25977st-oo-1205st-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "25977ST.OO.1205ST.01",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 165268
     },
     {
       "id": "audemars-piguet-25977st-oo-1205st-02",
@@ -3387,6 +3621,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Skeleton",
       "estimated_value": 774564
+    },
+    {
+      "id": "audemars-piguet-26120ba-oo-d088cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "26120BA.OO.D088CR.01",
+      "watch_type": "GMT",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 48395
     },
     {
       "id": "audemars-piguet-26120or-oo-d088cr-01",
@@ -3504,6 +3751,32 @@
       "bracelet_type": "integrated",
       "dial_color": "Blue",
       "estimated_value": 216502
+    },
+    {
+      "id": "audemars-piguet-26239or-oo-1220or-01-aka-26239or-00-1220or-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "26239OR.OO.1220OR.01",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 144995
+    },
+    {
+      "id": "audemars-piguet-26239or-oo-1220or-02-aka-26239or-00-1220or-02",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak",
+      "model_family": "Royal Oak",
+      "reference": "26239OR.OO.1220OR.02",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Brown",
+      "estimated_value": 128495
     },
     {
       "id": "audemars-piguet-26239or-oo-d315cr-01",
@@ -5898,6 +6171,32 @@
       "estimated_value": 93866
     },
     {
+      "id": "audemars-piguet-26067or-zz-d002cr-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak Offshore",
+      "model_family": "Royal Oak Offshore",
+      "reference": "26067OR.ZZ.D002CR.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Paved",
+      "estimated_value": 81799
+    },
+    {
+      "id": "audemars-piguet-26071ik-oo-d002ca-01",
+      "brand": "Audemars Piguet",
+      "model": "Royal Oak Offshore",
+      "model_family": "Royal Oak Offshore",
+      "reference": "26071IK.OO.D002CA.01",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 57270
+    },
+    {
       "id": "audemars-piguet-26078po-oo-d018cr-01",
       "brand": "Audemars Piguet",
       "model": "Royal Oak Offshore",
@@ -7562,6 +7861,19 @@
       "estimated_value": 8268
     },
     {
+      "id": "blancpain-5000-1110-k52a",
+      "brand": "Blancpain",
+      "model": "Fifty Fathoms",
+      "model_family": "Fifty Fathoms",
+      "reference": "5000-1110-K52A",
+      "watch_type": "Diver",
+      "case_size_mm": 43,
+      "lug_width_mm": 23,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 8874
+    },
+    {
       "id": "blancpain-5015-1130-52a",
       "brand": "Blancpain",
       "model": "Fifty Fathoms",
@@ -7586,6 +7898,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 13450
+    },
+    {
+      "id": "blancpain-5015-12b30-b52a",
+      "brand": "Blancpain",
+      "model": "Fifty Fathoms",
+      "model_family": "Fifty Fathoms",
+      "reference": "5015-12B30-B52A",
+      "watch_type": "Diver",
+      "case_size_mm": 45,
+      "lug_width_mm": 23,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 13125
     },
     {
       "id": "blancpain-5015-12b40-o52a",
@@ -7614,6 +7939,19 @@
       "estimated_value": 23412
     },
     {
+      "id": "blancpain-5015a-3630-63b",
+      "brand": "Blancpain",
+      "model": "Fifty Fathoms",
+      "model_family": "Fifty Fathoms",
+      "reference": "5015A-3630-63B",
+      "watch_type": "Diver",
+      "case_size_mm": 45,
+      "lug_width_mm": 23,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 24220
+    },
+    {
       "id": "blancpain-5050-12b30-b52a",
       "brand": "Blancpain",
       "model": "Fifty Fathoms",
@@ -7638,6 +7976,32 @@
       "bracelet_type": "strap",
       "dial_color": "Grey",
       "estimated_value": 11400
+    },
+    {
+      "id": "blancpain-5066f-1140-52b",
+      "brand": "Blancpain",
+      "model": "Fifty Fathoms",
+      "model_family": "Fifty Fathoms",
+      "reference": "5066F-1140-52B",
+      "watch_type": "Diver",
+      "case_size_mm": 45,
+      "lug_width_mm": 23,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 20933
+    },
+    {
+      "id": "blancpain-5071-1110-b52a",
+      "brand": "Blancpain",
+      "model": "Fifty Fathoms",
+      "model_family": "Fifty Fathoms",
+      "reference": "5071-1110-B52A",
+      "watch_type": "Diver",
+      "case_size_mm": 43,
+      "lug_width_mm": 23,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 20300
     },
     {
       "id": "blancpain-5100-1140-o52a",
@@ -7692,6 +8056,45 @@
       "estimated_value": 11580
     },
     {
+      "id": "blancpain-6651-1127-55b",
+      "brand": "Blancpain",
+      "model": "Villeret",
+      "model_family": "Villeret",
+      "reference": "6651-1127-55B",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 7734
+    },
+    {
+      "id": "blancpain-6653q-1127-55b",
+      "brand": "Blancpain",
+      "model": "Villeret",
+      "model_family": "Villeret",
+      "reference": "6653Q-1127-55B",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 9890
+    },
+    {
+      "id": "blancpain-6654-1113-55b",
+      "brand": "Blancpain",
+      "model": "Villeret",
+      "model_family": "Villeret",
+      "reference": "6654-1113-55B",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 9337
+    },
+    {
       "id": "blancpain-6654-1127-55b",
       "brand": "Blancpain",
       "model": "Villeret",
@@ -7703,6 +8106,32 @@
       "bracelet_type": "strap",
       "dial_color": "White",
       "estimated_value": 11680
+    },
+    {
+      "id": "blancpain-6654-3642-55b",
+      "brand": "Blancpain",
+      "model": "Villeret",
+      "model_family": "Villeret",
+      "reference": "6654-3642-55B",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 19900
+    },
+    {
+      "id": "blancpain-6662-1127-55b",
+      "brand": "Blancpain",
+      "model": "Villeret",
+      "model_family": "Villeret",
+      "reference": "6662-1127-55B",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 9301
     },
     {
       "id": "blancpain-6669-1127-55b",
@@ -9499,6 +9928,19 @@
       "estimated_value": 11547
     },
     {
+      "id": "cartier-wgta0067",
+      "brand": "Cartier",
+      "model": "Tank",
+      "model_family": "Tank",
+      "reference": "WGTA0067",
+      "watch_type": "Dress",
+      "case_size_mm": 25.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 11000
+    },
+    {
       "id": "cartier-wgta0091",
       "brand": "Cartier",
       "model": "Tank",
@@ -9614,6 +10056,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 3757
+    },
+    {
+      "id": "cartier-wsta0074",
+      "brand": "Cartier",
+      "model": "Tank Française",
+      "model_family": null,
+      "reference": "WSTA0074",
+      "watch_type": "Dress",
+      "case_size_mm": 32,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 4979
     },
     {
       "id": "cartier-wgta0011",
@@ -9809,6 +10264,32 @@
       "bracelet_type": "integrated",
       "dial_color": "Blue",
       "estimated_value": 5072
+    },
+    {
+      "id": "casio-gw-b5600cdf-4",
+      "brand": "Casio",
+      "model": "G-Shock Charles Darwin Foundation Flamingo",
+      "model_family": "G-Shock",
+      "reference": "GW-B5600CDF-4",
+      "watch_type": "Sport",
+      "case_size_mm": 42.8,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Pink",
+      "estimated_value": 0
+    },
+    {
+      "id": "casio-ga-b2100cdf-2a",
+      "brand": "Casio",
+      "model": "G-Shock Charles Darwin Foundation Sea Lion",
+      "model_family": "G-Shock",
+      "reference": "GA-B2100CDF-2A",
+      "watch_type": "Sport",
+      "case_size_mm": 45.4,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Beige",
+      "estimated_value": 0
     },
     {
       "id": "casio-ga-100-1a1",
@@ -10069,6 +10550,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Grey",
       "estimated_value": 11500
+    },
+    {
+      "id": "chopard-168565-3001",
+      "brand": "Chopard",
+      "model": "Classic Racing",
+      "model_family": "Classic Racing",
+      "reference": "168565-3001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4790
     },
     {
       "id": "chopard-168571-3001",
@@ -10773,6 +11267,32 @@
       "estimated_value": 3893
     },
     {
+      "id": "grand-seiko-slgh005",
+      "brand": "Grand Seiko",
+      "model": "Evolution 9 White Birch",
+      "model_family": null,
+      "reference": "SLGH005",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 6675
+    },
+    {
+      "id": "grand-seiko-sbgx261",
+      "brand": "Grand Seiko",
+      "model": "Heritage 9F Quartz",
+      "model_family": null,
+      "reference": "SBGX261",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 2000
+    },
+    {
       "id": "grand-seiko-sbga211",
       "brand": "Grand Seiko",
       "model": "Heritage Snowflake",
@@ -10784,6 +11304,32 @@
       "bracelet_type": null,
       "dial_color": "White",
       "estimated_value": 5285
+    },
+    {
+      "id": "grand-seiko-sbga375",
+      "brand": "Grand Seiko",
+      "model": "Heritage Spring Drive",
+      "model_family": null,
+      "reference": "SBGA375",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 3604
+    },
+    {
+      "id": "grand-seiko-sbga415",
+      "brand": "Grand Seiko",
+      "model": "Heritage Spring Drive",
+      "model_family": null,
+      "reference": "SBGA415",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 5312
     },
     {
       "id": "grand-seiko-sbgh267",
@@ -10888,6 +11434,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 5157
+    },
+    {
+      "id": "grand-seiko-sbgj237",
+      "brand": "Grand Seiko",
+      "model": "Sport GMT",
+      "model_family": null,
+      "reference": "SBGJ237",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 5138
     },
     {
       "id": "grand-seiko-sbga101",
@@ -11956,6 +12515,19 @@
       "estimated_value": 570
     },
     {
+      "id": "hamilton-h70515137",
+      "brand": "Hamilton",
+      "model": "Khaki Field",
+      "model_family": "Khaki Field",
+      "reference": "H70515137",
+      "watch_type": "Field",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 643
+    },
+    {
       "id": "hamilton-h70545540",
       "brand": "Hamilton",
       "model": "Khaki Field",
@@ -12216,6 +12788,19 @@
       "estimated_value": 802
     },
     {
+      "id": "hamilton-h24411732",
+      "brand": "Hamilton",
+      "model": "Ventura",
+      "model_family": null,
+      "reference": "H24411732",
+      "watch_type": "Vintage",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 827
+    },
+    {
       "id": "hamilton-h24585731",
       "brand": "Hamilton",
       "model": "Ventura",
@@ -12372,6 +12957,19 @@
       "estimated_value": 8325
     },
     {
+      "id": "hublot-511-co-1181-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "511.CO.1181.RX",
+      "watch_type": "Dress",
+      "case_size_mm": 45,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11743
+    },
+    {
       "id": "hublot-511-nx-1171-rx",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12411,6 +13009,84 @@
       "estimated_value": 8786
     },
     {
+      "id": "hublot-521-cm-7170-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "521.CM.7170.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 11588
+    },
+    {
+      "id": "hublot-521-co-1181-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "521.CO.1181.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 14584
+    },
+    {
+      "id": "hublot-521-no-1181-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "521.NO.1181.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 14026
+    },
+    {
+      "id": "hublot-521-nx-7071-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "521.NX.7071.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 9374
+    },
+    {
+      "id": "hublot-541-cm-7170-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "541.CM.7170.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 11133
+    },
+    {
+      "id": "hublot-541-co-1181-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "541.CO.1181.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 14032
+    },
+    {
       "id": "hublot-541-no-1181-rx",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12435,6 +13111,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 9903
+    },
+    {
+      "id": "hublot-541-nx-7070-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "541.NX.7070.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 9535
     },
     {
       "id": "hublot-541-nx-7170-rx",
@@ -12463,6 +13152,19 @@
       "estimated_value": 9995
     },
     {
+      "id": "hublot-541-ox-1181-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "541.OX.1181.RX",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 25073
+    },
+    {
       "id": "hublot-542-cm-1171-rx",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12474,6 +13176,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 8882
+    },
+    {
+      "id": "hublot-542-cm-7170-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "542.CM.7170.RX",
+      "watch_type": "Dress",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 8649
     },
     {
       "id": "hublot-542-co-1181-rx",
@@ -12515,6 +13230,19 @@
       "estimated_value": 6786
     },
     {
+      "id": "hublot-542-nx-1270-rx-mdm",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "542.NX.1270.RX.MDM",
+      "watch_type": "Vintage",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8014
+    },
+    {
       "id": "hublot-542-nx-2611-lr",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12554,6 +13282,32 @@
       "estimated_value": 7302
     },
     {
+      "id": "hublot-542-ox-7180-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "542.OX.7180.RX",
+      "watch_type": "Sport",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 20002
+    },
+    {
+      "id": "hublot-547-cx-0170-lr",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "547.CX.0170.LR",
+      "watch_type": "Sport",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Skeleton",
+      "estimated_value": 16022
+    },
+    {
       "id": "hublot-547-nx-0170-lr",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12565,6 +13319,19 @@
       "bracelet_type": "strap",
       "dial_color": "Skeleton",
       "estimated_value": 14215
+    },
+    {
+      "id": "hublot-547-ox-0180-lr",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "547.OX.0180.LR",
+      "watch_type": "Sport",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Skeleton",
+      "estimated_value": 27374
     },
     {
       "id": "hublot-548-nx-1170-nx",
@@ -12619,6 +13386,45 @@
       "estimated_value": 10164
     },
     {
+      "id": "hublot-565-cm-7170-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "565.CM.7170.RX",
+      "watch_type": "Dress",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 8178
+    },
+    {
+      "id": "hublot-565-nx-1470-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "565.NX.1470.RX",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6889
+    },
+    {
+      "id": "hublot-565-nx-7071-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "565.NX.7071.RX",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 7010
+    },
+    {
       "id": "hublot-565-nx-7170-rx",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12632,6 +13438,32 @@
       "estimated_value": 6602
     },
     {
+      "id": "hublot-565-nx-7170-rx-1204",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "565.NX.7170.RX.1204",
+      "watch_type": "Dress",
+      "case_size_mm": 38,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 10524
+    },
+    {
+      "id": "hublot-565-nx-8970-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "565.NX.8970.RX",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Green",
+      "estimated_value": 6671
+    },
+    {
       "id": "hublot-568-cm-1470-cm-1204",
       "brand": "Hublot",
       "model": "Classic Fusion",
@@ -12643,6 +13475,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 13356
+    },
+    {
+      "id": "hublot-581-nx-8970-rx",
+      "brand": "Hublot",
+      "model": "Classic Fusion",
+      "model_family": "Classic Fusion",
+      "reference": "581.NX.8970.RX",
+      "watch_type": "Sport",
+      "case_size_mm": 33,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Green",
+      "estimated_value": 5659
     },
     {
       "id": "iwc-iw328801",
@@ -12721,6 +13566,45 @@
       "bracelet_type": "strap",
       "dial_color": "Green",
       "estimated_value": 5181
+    },
+    {
+      "id": "iwc-iw3298-01-aka-iw329801",
+      "brand": "IWC",
+      "model": "Big Pilot",
+      "model_family": null,
+      "reference": "IW3298-01",
+      "watch_type": "Pilot",
+      "case_size_mm": 43.8,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 10792
+    },
+    {
+      "id": "iwc-iw5030-01-aka-iw503001",
+      "brand": "IWC",
+      "model": "Big Pilot",
+      "model_family": null,
+      "reference": "IW5030-01",
+      "watch_type": "Pilot",
+      "case_size_mm": 46.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 29674
+    },
+    {
+      "id": "iwc-iw5036-05-aka-iw503605",
+      "brand": "IWC",
+      "model": "Big Pilot",
+      "model_family": null,
+      "reference": "IW5036-05",
+      "watch_type": "Pilot",
+      "case_size_mm": 46.2,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 31424
     },
     {
       "id": "iwc-iw501001",
@@ -12918,6 +13802,45 @@
       "estimated_value": 2750
     },
     {
+      "id": "iwc-iw3768-06-aka-iw376806",
+      "brand": "IWC",
+      "model": "GST Aquatimer",
+      "model_family": null,
+      "reference": "IW3768-06",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 7367
+    },
+    {
+      "id": "iwc-iw3795-02-aka-3795-02-iw379502",
+      "brand": "IWC",
+      "model": "GST Aquatimer",
+      "model_family": null,
+      "reference": "IW3795-02",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8684
+    },
+    {
+      "id": "iwc-iw3795-03-aka-3795-03-iw379503",
+      "brand": "IWC",
+      "model": "GST Aquatimer",
+      "model_family": null,
+      "reference": "IW3795-03",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 7669
+    },
+    {
       "id": "iwc-666a",
       "brand": "IWC",
       "model": "Ingenieur",
@@ -13007,6 +13930,84 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 10853
+    },
+    {
+      "id": "iwc-iw3780-01-aka-iw378001",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3780-01",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8056
+    },
+    {
+      "id": "iwc-iw3780-02-aka-iw378002",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3780-02",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 9426
+    },
+    {
+      "id": "iwc-iw3780-03-aka-iw378003",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3780-03",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 8173
+    },
+    {
+      "id": "iwc-iw3780-04-aka-iw378004",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3780-04",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 9455
+    },
+    {
+      "id": "iwc-iw3881-11-aka-iw388111",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3881-11",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8114
+    },
+    {
+      "id": "iwc-iw3955-03-aka-iw395503",
+      "brand": "IWC",
+      "model": "Pilot",
+      "model_family": null,
+      "reference": "IW3955-03",
+      "watch_type": "Pilot",
+      "case_size_mm": 46,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 13800
     },
     {
       "id": "iwc-iw377709",
@@ -13685,6 +14686,97 @@
       "estimated_value": 13571
     },
     {
+      "id": "iwc-iw3565-05-aka-3565-05-iw356505",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW3565-05",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 5940
+    },
+    {
+      "id": "iwc-iw3910-27-aka-iw391027",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW3910-27",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 6585
+    },
+    {
+      "id": "iwc-iw3914-04-aka-iw391404",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW3914-04",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6895
+    },
+    {
+      "id": "iwc-iw3914-05-aka-iw391405",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW3914-05",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Green",
+      "estimated_value": 6331
+    },
+    {
+      "id": "iwc-iw3914-06-aka-iw391406",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW3914-06",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 6550
+    },
+    {
+      "id": "iwc-iw5101-07-aka-5101-07-iw510107",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW5101-07",
+      "watch_type": "Sport",
+      "case_size_mm": 45,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 16755
+    },
+    {
+      "id": "iwc-iw5164-01-aka-iw516401",
+      "brand": "IWC",
+      "model": "Portofino",
+      "model_family": null,
+      "reference": "IW5164-01",
+      "watch_type": "Sport",
+      "case_size_mm": 45,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 13675
+    },
+    {
       "id": "iwc-iw356501",
       "brand": "IWC",
       "model": "Portofino Automatic",
@@ -13891,6 +14983,45 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 27900
+    },
+    {
+      "id": "iwc-iw3442-02-aka-iw344202",
+      "brand": "IWC",
+      "model": "Portugieser",
+      "model_family": null,
+      "reference": "IW3442-02",
+      "watch_type": "Dress",
+      "case_size_mm": 42.3,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 33266
+    },
+    {
+      "id": "iwc-iw3442-03-aka-iw3442-03",
+      "brand": "IWC",
+      "model": "Portugieser",
+      "model_family": null,
+      "reference": "IW3442-03",
+      "watch_type": "Dress",
+      "case_size_mm": 42.3,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 23678
+    },
+    {
+      "id": "iwc-iw3776-02-aka-iw377602",
+      "brand": "IWC",
+      "model": "Portugieser",
+      "model_family": null,
+      "reference": "IW3776-02",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42.3,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 205749
     },
     {
       "id": "iwc-iw503501",
@@ -14491,6 +15622,45 @@
       "estimated_value": 6300
     },
     {
+      "id": "jaeger-lecoultre-1378420-aka-q1378420",
+      "brand": "Jaeger-LeCoultre",
+      "model": "Master Ultra Thin",
+      "model_family": null,
+      "reference": "1378420",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 9408
+    },
+    {
+      "id": "jaeger-lecoultre-q1308470-aka-1308470",
+      "brand": "Jaeger-LeCoultre",
+      "model": "Master Ultra Thin",
+      "model_family": null,
+      "reference": "Q1308470",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 22974
+    },
+    {
+      "id": "jaeger-lecoultre-q1368471-aka-1368471",
+      "brand": "Jaeger-LeCoultre",
+      "model": "Master Ultra Thin",
+      "model_family": null,
+      "reference": "Q1368471",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11617
+    },
+    {
       "id": "jaeger-lecoultre-q1368420",
       "brand": "Jaeger-LeCoultre",
       "model": "Master Ultra Thin Moon",
@@ -14567,6 +15737,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 10038
+    },
+    {
+      "id": "jaeger-lecoultre-q3468110-aka-3468110",
+      "brand": "Jaeger-LeCoultre",
+      "model": "Rendez-Vous",
+      "model_family": null,
+      "reference": "Q3468110",
+      "watch_type": "Dress",
+      "case_size_mm": 29,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 12652
+    },
+    {
+      "id": "jaeger-lecoultre-q3468430-aka-3468430",
+      "brand": "Jaeger-LeCoultre",
+      "model": "Rendez-Vous",
+      "model_family": null,
+      "reference": "Q3468430",
+      "watch_type": "Dress",
+      "case_size_mm": 29,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 14100
     },
     {
       "id": "jaeger-lecoultre-2323425",
@@ -14710,6 +15906,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 2200
+    },
+    {
+      "id": "longines-l3-837-1-22-9",
+      "brand": "Longines",
+      "model": "Conquest Chrono Ski Edition 2027",
+      "model_family": "Conquest",
+      "reference": "L3.837.1.22.9",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 0
     },
     {
       "id": "longines-l2-386-4-72-6",
@@ -15752,6 +16961,32 @@
       "estimated_value": 1642
     },
     {
+      "id": "longines-l2-816-1-93-2-aka-l28161932",
+      "brand": "Longines",
+      "model": "Heritage",
+      "model_family": "Avigation",
+      "reference": "L2.816.1.93.2",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3511
+    },
+    {
+      "id": "longines-l2-816-4-53-2-aka-l2-816-4-53-4-l28164532",
+      "brand": "Longines",
+      "model": "Heritage",
+      "model_family": "Avigation",
+      "reference": "L2.816.4.53.2",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 2873
+    },
+    {
       "id": "longines-l2-836-4-52-2",
       "brand": "Longines",
       "model": "Heritage",
@@ -15815,6 +17050,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 1850
+    },
+    {
+      "id": "longines-l4-795-4-78-2-aka-l47954782",
+      "brand": "Longines",
+      "model": "Heritage",
+      "model_family": "Diğer Koleksiyonlar",
+      "reference": "L4.795.4.78.2",
+      "watch_type": "Sport",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 1713
     },
     {
       "id": "longines-l4-817-4-76-2",
@@ -15906,6 +17154,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 1634
+    },
+    {
+      "id": "longines-l3-742-4-56-6-aka-l37424566",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": null,
+      "reference": "L3.742.4.56.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 1315
+    },
+    {
+      "id": "longines-l3-742-4-96-6-aka-l37424966",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.742.4.96.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 1443
     },
     {
       "id": "longines-l3-780-3-78-6",
@@ -16090,6 +17364,19 @@
       "estimated_value": 1736
     },
     {
+      "id": "longines-l3-781-4-56-9-aka-l37814569",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": null,
+      "reference": "L3.781.4.56.9",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 1777
+    },
+    {
       "id": "longines-l3-781-4-59-6",
       "brand": "Longines",
       "model": "HydroConquest",
@@ -16103,6 +17390,19 @@
       "estimated_value": 2549
     },
     {
+      "id": "longines-l3-781-4-76-6-aka-l37814766",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.781.4.76.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 1719
+    },
+    {
       "id": "longines-l3-781-4-96-6",
       "brand": "Longines",
       "model": "HydroConquest",
@@ -16114,6 +17414,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 1692
+    },
+    {
+      "id": "longines-l3-781-4-96-9-aka-l37814969",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": null,
+      "reference": "L3.781.4.96.9",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 1718
     },
     {
       "id": "longines-l3-782-3-06-7",
@@ -16220,6 +17533,58 @@
       "estimated_value": 2078
     },
     {
+      "id": "longines-l3-782-4-06-6",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": null,
+      "reference": "L3.782.4.06.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Green",
+      "estimated_value": 1777
+    },
+    {
+      "id": "longines-l3-782-4-56-6-aka-l37824566",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.782.4.56.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 1742
+    },
+    {
+      "id": "longines-l3-782-4-96-6-aka-l37824966",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.782.4.96.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 1796
+    },
+    {
+      "id": "longines-l3-784-4-56-9-aka-l37844569",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.784.4.56.9",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 3989
+    },
+    {
       "id": "longines-l3-788-4-06-6",
       "brand": "Longines",
       "model": "HydroConquest",
@@ -16322,6 +17687,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 1800
+    },
+    {
+      "id": "longines-l3-841-4-96-6-aka-l38414966",
+      "brand": "Longines",
+      "model": "HydroConquest",
+      "model_family": "Diving",
+      "reference": "L3.841.4.96.6",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 1375
     },
     {
       "id": "longines-l3-783-4-56-6",
@@ -16896,6 +18274,19 @@
       "estimated_value": 2606
     },
     {
+      "id": "longines-l3-774-4-60-2-aka-l37744602",
+      "brand": "Longines",
+      "model": "Legend Diver",
+      "model_family": null,
+      "reference": "L3.774.4.60.2",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 2405
+    },
+    {
       "id": "longines-l3-774-4-70-2",
       "brand": "Longines",
       "model": "Legend Diver",
@@ -16959,6 +18350,19 @@
       "bracelet_type": null,
       "dial_color": "White",
       "estimated_value": 1394
+    },
+    {
+      "id": "longines-l2-257-4-87-6-aka-l22574876",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": null,
+      "reference": "L2.257.4.87.6",
+      "watch_type": "Sport",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 2178
     },
     {
       "id": "longines-l2-357-4-07-2",
@@ -17208,6 +18612,45 @@
       "estimated_value": 2464
     },
     {
+      "id": "longines-l2-629-4-78-3-aka-l26294783",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": null,
+      "reference": "L2.629.4.78.3",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 2911
+    },
+    {
+      "id": "longines-l2-673-4-78-3-aka-l26734783",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": "Watchmaking Tradition",
+      "reference": "L2.673.4.78.3",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 3200
+    },
+    {
+      "id": "longines-l2-673-4-78-6-aka-l26734786",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": null,
+      "reference": "L2.673.4.78.6",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Beige",
+      "estimated_value": 3267
+    },
+    {
       "id": "longines-l2-759-4-92-6",
       "brand": "Longines",
       "model": "Master Collection",
@@ -17219,6 +18662,32 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 3095
+    },
+    {
+      "id": "longines-l2-773-4-78-3-aka-l27734783",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": "Watchmaking Tradition",
+      "reference": "L2.773.4.78.3",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 3553
+    },
+    {
+      "id": "longines-l2-773-4-78-6-aka-l27734786",
+      "brand": "Longines",
+      "model": "Master Collection",
+      "model_family": "Watchmaking Tradition",
+      "reference": "L2.773.4.78.6",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 3610
     },
     {
       "id": "longines-l2-773-4-92-6",
@@ -18662,6 +20131,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 3725
+    },
+    {
+      "id": "maurice-lacroix-ai6008-ss002-330-1",
+      "brand": "Maurice Lacroix",
+      "model": "Aikon Automatic",
+      "model_family": null,
+      "reference": "AI6008-SS002-330-1",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 1660
     },
     {
       "id": "meistersinger-pm903",
@@ -23043,6 +24525,19 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 4700
+    },
+    {
+      "id": "omega-231-10-42-21-03-004-aka-23110422103004-james-bond-007-spectre",
+      "brand": "Omega",
+      "model": "Aqua Terra",
+      "model_family": null,
+      "reference": "231.10.42.21.03.004",
+      "watch_type": "Sport",
+      "case_size_mm": 41.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 7083
     },
     {
       "id": "omega-231-20-39-21-51-003",
@@ -33848,6 +35343,19 @@
       "estimated_value": 3977
     },
     {
+      "id": "omega-424-13-40-21-03-001-aka-42413402103001",
+      "brand": "Omega",
+      "model": "De Ville",
+      "model_family": null,
+      "reference": "424.13.40.21.03.001",
+      "watch_type": "Sport",
+      "case_size_mm": 39.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 4201
+    },
+    {
       "id": "omega-424-23-40-20-58-002",
       "brand": "Omega",
       "model": "De Ville",
@@ -33859,6 +35367,32 @@
       "bracelet_type": null,
       "dial_color": "Champagne",
       "estimated_value": 5693
+    },
+    {
+      "id": "omega-424-53-40-20-02-001-aka-42453402002001",
+      "brand": "Omega",
+      "model": "De Ville",
+      "model_family": null,
+      "reference": "424.53.40.20.02.001",
+      "watch_type": "Sport",
+      "case_size_mm": 39.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 10250
+    },
+    {
+      "id": "omega-431-63-41-21-13-001-aka-43163412113001",
+      "brand": "Omega",
+      "model": "De Ville",
+      "model_family": null,
+      "reference": "431.63.41.21.13.001",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 10950
     },
     {
       "id": "omega-433-10-41-22-02-001",
@@ -34615,6 +36149,45 @@
       "estimated_value": 3983
     },
     {
+      "id": "omega-220-12-40-20-03-001-aka-22012402003001",
+      "brand": "Omega",
+      "model": "Railmaster",
+      "model_family": null,
+      "reference": "220.12.40.20.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3409
+    },
+    {
+      "id": "omega-220-12-40-20-06-001-aka-22012402006001",
+      "brand": "Omega",
+      "model": "Railmaster",
+      "model_family": null,
+      "reference": "220.12.40.20.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 3608
+    },
+    {
+      "id": "omega-522-32-40-20-01-003-aka-52232402001003",
+      "brand": "Omega",
+      "model": "Seamaster",
+      "model_family": "Seamaster",
+      "reference": "522.32.40.20.01.003",
+      "watch_type": "Sport",
+      "case_size_mm": 43.5,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 5955
+    },
+    {
       "id": "omega-2311-21-00",
       "brand": "Omega",
       "model": "Seamaster 120M",
@@ -34678,6 +36251,32 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 1412
+    },
+    {
+      "id": "omega-233-20-41-21-01-001-aka-23320412101001",
+      "brand": "Omega",
+      "model": "Seamaster 300",
+      "model_family": null,
+      "reference": "233.20.41.21.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 8958
+    },
+    {
+      "id": "omega-233-30-41-21-01-001-aka-23330412101001",
+      "brand": "Omega",
+      "model": "Seamaster 300",
+      "model_family": null,
+      "reference": "233.30.41.21.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 5073
     },
     {
       "id": "omega-234-30-41-21-01-001",
@@ -35122,6 +36721,32 @@
       "estimated_value": 5764
     },
     {
+      "id": "omega-210-20-42-20-01-001-aka-21020422001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": "Seamaster",
+      "reference": "210.20.42.20.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 11400
+    },
+    {
+      "id": "omega-210-20-42-20-03-002-aka-21020422003002",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.20.42.20.03.002",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 11344
+    },
+    {
       "id": "omega-210-22-42-20-01-001",
       "brand": "Omega",
       "model": "Seamaster Diver 300M",
@@ -35146,6 +36771,19 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 6889
+    },
+    {
+      "id": "omega-210-22-44-51-01-001-aka-21022445101001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.22.44.51.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 10746
     },
     {
       "id": "omega-210-30-42-20-01-001",
@@ -35421,6 +37059,58 @@
       "estimated_value": 7553
     },
     {
+      "id": "omega-210-62-42-20-03-001-aka-21062422003001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": "Seamaster",
+      "reference": "210.62.42.20.03.001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 25766
+    },
+    {
+      "id": "omega-210-62-44-20-01-001-aka-21062442001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.62.44.20.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 43.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11971
+    },
+    {
+      "id": "omega-210-62-44-51-01-001-aka-21062445101001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.62.44.51.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 30555
+    },
+    {
+      "id": "omega-210-90-42-20-01-001-aka-21090422001001-james-bond-no-time-to-die-007",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.90.42.20.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 8985
+    },
+    {
       "id": "omega-210-92-42-20-01-001",
       "brand": "Omega",
       "model": "Seamaster Diver 300M",
@@ -35447,6 +37137,123 @@
       "estimated_value": 5233
     },
     {
+      "id": "omega-210-92-44-20-01-001-aka-21092442001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "210.92.44.20.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 43.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8092
+    },
+    {
+      "id": "omega-212-30-41-20-01-001-aka-21230412001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.41.20.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 6413
+    },
+    {
+      "id": "omega-212-30-41-20-01-002-aka-21230412001002",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.41.20.01.002",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3438
+    },
+    {
+      "id": "omega-212-30-41-20-01-003-aka-21230412001003",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.41.20.01.003",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3835
+    },
+    {
+      "id": "omega-212-30-41-20-03-001-aka-21230412003001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.41.20.03.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 4128
+    },
+    {
+      "id": "omega-212-30-41-61-01-001-aka-21230416101001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.41.61.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3122
+    },
+    {
+      "id": "omega-212-30-42-50-01-001-aka-21230425001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.42.50.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4798
+    },
+    {
+      "id": "omega-212-30-44-52-03-001-aka-21230445203001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "212.30.44.52.03.001",
+      "watch_type": "Diver",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 5410
+    },
+    {
+      "id": "omega-213-30-42-40-01-001-aka-21330424001001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "213.30.42.40.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 41.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3625
+    },
+    {
       "id": "omega-2196-20-00",
       "brand": "Omega",
       "model": "Seamaster Diver 300M",
@@ -35471,6 +37278,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 11173
+    },
+    {
+      "id": "omega-2264-50-00-aka-22645000",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "2264.50.00",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 2743
     },
     {
       "id": "omega-2296-80-00",
@@ -35523,6 +37343,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 4495
+    },
+    {
+      "id": "omega-2541-80-00-aka-25418000-james-bond-007-goldeneye",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "2541.80.00",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 2837
     },
     {
       "id": "omega-2551-80-00",
@@ -35655,6 +37488,19 @@
       "estimated_value": 3164
     },
     {
+      "id": "omega-522-30-42-20-03-001-aka-52230422003001",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M",
+      "model_family": null,
+      "reference": "522.30.42.20.03.001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 6077
+    },
+    {
       "id": "omega-210-30-44-51-03-002",
       "brand": "Omega",
       "model": "Seamaster Diver 300M Chronograph",
@@ -35694,6 +37540,19 @@
       "estimated_value": 5233
     },
     {
+      "id": "omega-210-30-42-20-03-004",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M James Bond Edition",
+      "model_family": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.03.004",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 0
+    },
+    {
       "id": "omega-210-22-42-20-01-004",
       "brand": "Omega",
       "model": "Seamaster Diver 300M James Bond Limited Edition",
@@ -35707,6 +37566,32 @@
       "estimated_value": 10848
     },
     {
+      "id": "omega-210-30-42-20-01-023",
+      "brand": "Omega",
+      "model": "Seamaster Diver 300M Spectre Edition",
+      "model_family": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.01.023",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 0
+    },
+    {
+      "id": "omega-215-20-46-51-03-001-aka-21520465103001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.20.46.51.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 18100
+    },
+    {
       "id": "omega-215-30-40-20-01-001",
       "brand": "Omega",
       "model": "Seamaster Planet Ocean",
@@ -35718,6 +37603,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 6619
+    },
+    {
+      "id": "omega-215-30-40-20-03-001-aka-21530402003001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.30.40.20.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39.5,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 6559
     },
     {
       "id": "omega-215-30-40-20-03-002",
@@ -35837,6 +37735,19 @@
       "estimated_value": 13685
     },
     {
+      "id": "omega-215-30-46-51-01-001-aka-21530465101001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.30.46.51.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 8505
+    },
+    {
       "id": "omega-215-30-46-51-01-002",
       "brand": "Omega",
       "model": "Seamaster Planet Ocean",
@@ -35848,6 +37759,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 8836
+    },
+    {
+      "id": "omega-215-30-46-51-03-001-aka-21530465103001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.30.46.51.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 8425
     },
     {
       "id": "omega-215-32-44-21-01-001",
@@ -35902,6 +37826,19 @@
       "estimated_value": 12655
     },
     {
+      "id": "omega-215-32-46-51-01-001-aka-21532465101001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.32.46.51.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 8087
+    },
+    {
       "id": "omega-215-33-40-20-04-001",
       "brand": "Omega",
       "model": "Seamaster Planet Ocean",
@@ -35913,6 +37850,19 @@
       "bracelet_type": "strap",
       "dial_color": "White",
       "estimated_value": 6549
+    },
+    {
+      "id": "omega-215-33-44-21-01-001-aka-21533442101001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.33.44.21.01.001",
+      "watch_type": "GMT",
+      "case_size_mm": 43.5,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6254
     },
     {
       "id": "omega-215-33-44-21-03-001",
@@ -35928,6 +37878,71 @@
       "estimated_value": 6379
     },
     {
+      "id": "omega-215-63-46-22-01-001-aka-21563462201001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.63.46.22.01.001",
+      "watch_type": "GMT",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 15112
+    },
+    {
+      "id": "omega-215-92-46-22-01-001-aka-21592462201001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.92.46.22.01.001",
+      "watch_type": "GMT",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11344
+    },
+    {
+      "id": "omega-215-92-46-22-01-002-aka-21592462201002",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.92.46.22.01.002",
+      "watch_type": "GMT",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 10495
+    },
+    {
+      "id": "omega-215-92-46-22-01-003-aka-21592462201003",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.92.46.22.01.003",
+      "watch_type": "GMT",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11344
+    },
+    {
+      "id": "omega-215-92-46-22-01-004-aka-21592462201004",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": "Seamaster",
+      "reference": "215.92.46.22.01.004",
+      "watch_type": "GMT",
+      "case_size_mm": 46,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11141
+    },
+    {
       "id": "omega-215-92-46-22-03-001",
       "brand": "Omega",
       "model": "Seamaster Planet Ocean",
@@ -35939,6 +37954,19 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 11372
+    },
+    {
+      "id": "omega-215-92-46-51-01-001-aka-21592465101001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "215.92.46.51.01.001",
+      "watch_type": "GMT",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11800
     },
     {
       "id": "omega-215-92-46-51-99-001",
@@ -35954,6 +37982,32 @@
       "estimated_value": 9839
     },
     {
+      "id": "omega-2200-50-00-aka-22005000",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "2200.50.00",
+      "watch_type": "Diver",
+      "case_size_mm": 45,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4047
+    },
+    {
+      "id": "omega-2210-51-00-aka-22105100",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "2210.51.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4635
+    },
+    {
       "id": "omega-222-30-46-20-01-001",
       "brand": "Omega",
       "model": "Seamaster Planet Ocean",
@@ -35965,6 +38019,45 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 5482
+    },
+    {
+      "id": "omega-232-30-42-21-01-001-aka-23230422101001-james-bond-007-skyfall",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "232.30.42.21.01.001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4695
+    },
+    {
+      "id": "omega-232-30-44-22-01-001-aka-23230442201001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "232.30.44.22.01.001",
+      "watch_type": "GMT",
+      "case_size_mm": 43.5,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4832
+    },
+    {
+      "id": "omega-232-30-46-51-01-001-aka-23230465101001",
+      "brand": "Omega",
+      "model": "Seamaster Planet Ocean",
+      "model_family": null,
+      "reference": "232.30.46.51.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6140
     },
     {
       "id": "omega-232-90-44-22-03-001",
@@ -36058,6 +38151,32 @@
       "estimated_value": 12197
     },
     {
+      "id": "omega-331-10-42-51-01-001-aka-33110425101001",
+      "brand": "Omega",
+      "model": "Speedmaster '57",
+      "model_family": null,
+      "reference": "331.10.42.51.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41.5,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 5772
+    },
+    {
+      "id": "omega-331-12-42-51-01-001-aka-33112425101001",
+      "brand": "Omega",
+      "model": "Speedmaster '57",
+      "model_family": null,
+      "reference": "331.12.42.51.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4946
+    },
+    {
       "id": "omega-332-10-41-51-01-001",
       "brand": "Omega",
       "model": "Speedmaster '57",
@@ -36136,6 +38255,58 @@
       "estimated_value": 9286
     },
     {
+      "id": "omega-304-23-44-52-13-001-aka-30423445213001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": "Speedmaster",
+      "reference": "304.23.44.52.13.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 45,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 14194
+    },
+    {
+      "id": "omega-304-93-44-52-03-001-aka-30493445203001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": "Speedmaster",
+      "reference": "304.93.44.52.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 12295
+    },
+    {
+      "id": "omega-304-93-44-52-03-002-aka-30493445203002",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "304.93.44.52.03.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 14440
+    },
+    {
+      "id": "omega-311-93-44-51-99-002-aka-31193445199002",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "311.93.44.51.99.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.2,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 11985
+    },
+    {
       "id": "omega-3113-30-00",
       "brand": "Omega",
       "model": "Speedmaster (Non-Moonwatch)",
@@ -36160,6 +38331,123 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 7780
+    },
+    {
+      "id": "omega-323-30-40-40-06-001-aka-32330404006001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "323.30.40.40.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 3147
+    },
+    {
+      "id": "omega-324-30-38-50-03-002-aka-32430385003002",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": "Speedmaster",
+      "reference": "324.30.38.50.03.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 5175
+    },
+    {
+      "id": "omega-326-30-40-50-01-002-aka-32630405001002",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "326.30.40.50.01.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3457
+    },
+    {
+      "id": "omega-326-30-40-50-03-001-aka-32630405003001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "326.30.40.50.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 3773
+    },
+    {
+      "id": "omega-326-30-40-50-04-001-aka-32630405004001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "326.30.40.50.04.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 3674
+    },
+    {
+      "id": "omega-326-30-40-50-06-001-aka-32630405006001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "326.30.40.50.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 3597
+    },
+    {
+      "id": "omega-327-10-43-50-01-001-aka-32710435001001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "327.10.43.50.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42.4,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 5370
+    },
+    {
+      "id": "omega-329-30-44-51-06-001-aka-32930445106001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "329.30.44.51.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.2,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 8950
+    },
+    {
+      "id": "omega-329-32-44-51-06-001-aka-32932445106001",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "329.32.44.51.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 8827
     },
     {
       "id": "omega-3513-20-00",
@@ -36188,6 +38476,19 @@
       "estimated_value": 2510
     },
     {
+      "id": "omega-3513-50-00-aka-35135000",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "3513.50.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 2611
+    },
+    {
       "id": "omega-3513-53-00",
       "brand": "Omega",
       "model": "Speedmaster (Non-Moonwatch)",
@@ -36212,6 +38513,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 3284
+    },
+    {
+      "id": "omega-3520-53-00-aka-mk40",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "3520.53.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 3864
+    },
+    {
+      "id": "omega-3523-80-00-aka-35238000",
+      "brand": "Omega",
+      "model": "Speedmaster (Non-Moonwatch)",
+      "model_family": null,
+      "reference": "3523.80.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 2894
     },
     {
       "id": "omega-3552-59-00",
@@ -36357,6 +38684,19 @@
       "estimated_value": 10375
     },
     {
+      "id": "omega-321-10-42-50-01-001-aka-32110425001001",
+      "brand": "Omega",
+      "model": "Speedmaster Broad Arrow",
+      "model_family": null,
+      "reference": "321.10.42.50.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4642
+    },
+    {
       "id": "omega-321-90-42-50-13-002",
       "brand": "Omega",
       "model": "Speedmaster Broad Arrow",
@@ -36474,6 +38814,19 @@
       "estimated_value": 8243
     },
     {
+      "id": "omega-329-30-43-51-02-002-aka-32930435102002",
+      "brand": "Omega",
+      "model": "Speedmaster Chronoscope",
+      "model_family": "Speedmaster",
+      "reference": "329.30.43.51.02.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 8078
+    },
+    {
       "id": "omega-329-30-43-51-03-001",
       "brand": "Omega",
       "model": "Speedmaster Chronoscope",
@@ -36500,6 +38853,136 @@
       "estimated_value": 8488
     },
     {
+      "id": "omega-329-32-43-51-03-001-aka-32932435103001",
+      "brand": "Omega",
+      "model": "Speedmaster Chronoscope",
+      "model_family": null,
+      "reference": "329.32.43.51.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 8235
+    },
+    {
+      "id": "omega-329-33-43-51-02-001-aka-32933435102001",
+      "brand": "Omega",
+      "model": "Speedmaster Chronoscope",
+      "model_family": null,
+      "reference": "329.33.43.51.02.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 8425
+    },
+    {
+      "id": "omega-329-92-43-51-10-001-aka-32992435110001",
+      "brand": "Omega",
+      "model": "Speedmaster Chronoscope",
+      "model_family": null,
+      "reference": "329.92.43.51.10.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 14365
+    },
+    {
+      "id": "omega-311-63-44-51-06-001-aka-31163445106001",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.63.44.51.06.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 14707
+    },
+    {
+      "id": "omega-311-92-44-30-01-001-aka-31192443001001",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.30.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Skeleton",
+      "estimated_value": 10892
+    },
+    {
+      "id": "omega-311-92-44-30-01-002-aka-31192443001002-7612586306426",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.30.01.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 10075
+    },
+    {
+      "id": "omega-311-92-44-51-01-003-aka-31192445101003",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.51.01.003",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 9268
+    },
+    {
+      "id": "omega-311-92-44-51-01-004-aka-31192445101004",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.51.01.004",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.2,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11750
+    },
+    {
+      "id": "omega-311-92-44-51-01-005-aka-31192445101005",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.51.01.005",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11425
+    },
+    {
+      "id": "omega-311-92-44-51-01-006-aka-31192445101006",
+      "brand": "Omega",
+      "model": "Speedmaster Dark Side of the Moon",
+      "model_family": null,
+      "reference": "311.92.44.51.01.006",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44.25,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11400
+    },
+    {
       "id": "omega-311-92-44-51-01-007",
       "brand": "Omega",
       "model": "Speedmaster Dark Side of the Moon",
@@ -36511,6 +38994,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 12251
+    },
+    {
+      "id": "omega-311-32-40-30-01-001-aka-31132403001001",
+      "brand": "Omega",
+      "model": "Speedmaster First Omega in Space",
+      "model_family": null,
+      "reference": "311.32.40.30.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 39.7,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6272
     },
     {
       "id": "omega-304-30-44-52-01-001",
@@ -36552,6 +39048,19 @@
       "estimated_value": 10518
     },
     {
+      "id": "omega-310-20-42-50-01-001-aka-31020425001001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "310.20.42.50.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 17300
+    },
+    {
       "id": "omega-310-30-42-50-01-003",
       "brand": "Omega",
       "model": "Speedmaster Moonwatch",
@@ -36591,6 +39100,19 @@
       "estimated_value": 5350
     },
     {
+      "id": "omega-310-60-42-50-01-001-aka-31060425001001-7612586306792",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": "Speedmaster",
+      "reference": "310.60.42.50.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 36398
+    },
+    {
       "id": "omega-310-60-42-50-99-002",
       "brand": "Omega",
       "model": "Speedmaster Moonwatch",
@@ -36617,6 +39139,19 @@
       "estimated_value": 30498
     },
     {
+      "id": "omega-310-63-42-50-01-001-aka-31063425001001-7612586306815",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "310.63.42.50.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 25424
+    },
+    {
       "id": "omega-310-63-42-50-10-001",
       "brand": "Omega",
       "model": "Speedmaster Moonwatch",
@@ -36628,6 +39163,84 @@
       "bracelet_type": "strap",
       "dial_color": "Green",
       "estimated_value": 27172
+    },
+    {
+      "id": "omega-311-10-39-30-01-001-aka-31110393001001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.10.39.30.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 10856
+    },
+    {
+      "id": "omega-311-12-42-30-01-001-aka-speedytuesday-speedy-tuesday-31112423001001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.12.42.30.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 15904
+    },
+    {
+      "id": "omega-311-30-42-30-01-002-aka-31130423001002",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.30.42.30.01.002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 10273
+    },
+    {
+      "id": "omega-311-30-42-30-01-004-aka-31130423001004",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.30.42.30.01.004",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 15500
+    },
+    {
+      "id": "omega-311-32-42-30-04-001-aka-31132423004001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.32.42.30.04.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 21041
+    },
+    {
+      "id": "omega-311-33-40-30-02-001-aka-31133403002001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "311.33.40.30.02.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 10037
     },
     {
       "id": "omega-311-50-39-30-01-001",
@@ -36643,6 +39256,32 @@
       "estimated_value": 97738
     },
     {
+      "id": "omega-3576-50-00-aka-35765000",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "3576.50.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 5911
+    },
+    {
+      "id": "omega-3577-50-00-aka-35775000",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "3577.50.00",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 11401
+    },
+    {
       "id": "omega-3875-20-37",
       "brand": "Omega",
       "model": "Speedmaster Moonwatch",
@@ -36654,6 +39293,32 @@
       "bracelet_type": null,
       "dial_color": "Ivory",
       "estimated_value": 7270
+    },
+    {
+      "id": "omega-522-20-42-30-01-001-aka-52220423001001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "522.20.42.30.01.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 7296
+    },
+    {
+      "id": "omega-522-30-42-30-03-001-aka-52230423003001",
+      "brand": "Omega",
+      "model": "Speedmaster Moonwatch",
+      "model_family": null,
+      "reference": "522.30.42.30.03.001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 8390
     },
     {
       "id": "omega-da-145-0022",
@@ -38086,6 +40751,19 @@
       "estimated_value": 1959
     },
     {
+      "id": "oris-01-754-7798-4038-07-8-20-06",
+      "brand": "Oris",
+      "model": "Big Crown Pointer Date Oxblood",
+      "model_family": "Big Crown",
+      "reference": "01 754 7798 4038-07 8 20 06",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Red",
+      "estimated_value": 0
+    },
+    {
       "id": "oris-01-400-7772-4054-07-5-20-82",
       "brand": "Oris",
       "model": "Divers 65",
@@ -39282,6 +41960,19 @@
       "estimated_value": 39069
     },
     {
+      "id": "patek-philippe-5067a-024",
+      "brand": "Patek Philippe",
+      "model": "Aquanaut",
+      "model_family": "Aquanaut",
+      "reference": "5067A-024",
+      "watch_type": "Diver",
+      "case_size_mm": 35.6,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 42700
+    },
+    {
       "id": "patek-philippe-5068r-010",
       "brand": "Patek Philippe",
       "model": "Aquanaut",
@@ -39607,6 +42298,19 @@
       "estimated_value": 18170
     },
     {
+      "id": "patek-philippe-5127g-001",
+      "brand": "Patek Philippe",
+      "model": "Calatrava",
+      "model_family": "Calatrava",
+      "reference": "5127G-001",
+      "watch_type": "Dress",
+      "case_size_mm": 37,
+      "lug_width_mm": 18,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 28389
+    },
+    {
       "id": "patek-philippe-5153g-001",
       "brand": "Patek Philippe",
       "model": "Calatrava",
@@ -39813,6 +42517,19 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 30495
+    },
+    {
+      "id": "patek-philippe-6000r-001",
+      "brand": "Patek Philippe",
+      "model": "Calatrava",
+      "model_family": "Calatrava",
+      "reference": "6000R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 37,
+      "lug_width_mm": 18,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 27800
     },
     {
       "id": "patek-philippe-6006g-001",
@@ -40062,6 +42779,19 @@
       "estimated_value": 47331
     },
     {
+      "id": "patek-philippe-4937r-001",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "4937R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 37,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 51077
+    },
+    {
       "id": "patek-philippe-4947g-001",
       "brand": "Patek Philippe",
       "model": "Complications",
@@ -40244,6 +42974,19 @@
       "estimated_value": 52958
     },
     {
+      "id": "patek-philippe-5130-1r-011",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "5130/1R-011",
+      "watch_type": "GMT",
+      "case_size_mm": 39.5,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 58681
+    },
+    {
       "id": "patek-philippe-5130g-019",
       "brand": "Patek Philippe",
       "model": "Complications",
@@ -40255,6 +42998,19 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 40845
+    },
+    {
+      "id": "patek-philippe-5130r-018",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "5130R-018",
+      "watch_type": "GMT",
+      "case_size_mm": 39.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 40297
     },
     {
       "id": "patek-philippe-5131-1p-001",
@@ -40294,6 +43050,19 @@
       "bracelet_type": null,
       "dial_color": "Multi-Color",
       "estimated_value": 129625
+    },
+    {
+      "id": "patek-philippe-5131r-011",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "5131R-011",
+      "watch_type": "GMT",
+      "case_size_mm": 39.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Bilgi Yok",
+      "estimated_value": 143668
     },
     {
       "id": "patek-philippe-5146-1g-001",
@@ -40554,6 +43323,19 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 55018
+    },
+    {
+      "id": "patek-philippe-5396-1r-001",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "5396/1R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 64431
     },
     {
       "id": "patek-philippe-5396g-011",
@@ -40959,6 +43741,19 @@
       "estimated_value": 180000
     },
     {
+      "id": "patek-philippe-5961r-010-aka-bull-s-eye",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": null,
+      "reference": "5961R-010",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 179849
+    },
+    {
       "id": "patek-philippe-5975j-001",
       "brand": "Patek Philippe",
       "model": "Complications",
@@ -41050,6 +43845,19 @@
       "estimated_value": 50683
     },
     {
+      "id": "patek-philippe-7130r-012",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "7130R-012",
+      "watch_type": "GMT",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 77670
+    },
+    {
       "id": "patek-philippe-7130r-013",
       "brand": "Patek Philippe",
       "model": "Complications",
@@ -41100,6 +43908,19 @@
       "bracelet_type": "strap",
       "dial_color": "Silver",
       "estimated_value": 68399
+    },
+    {
+      "id": "patek-philippe-7234a-001",
+      "brand": "Patek Philippe",
+      "model": "Complications",
+      "model_family": "Complications",
+      "reference": "7234A-001",
+      "watch_type": "Pilot",
+      "case_size_mm": 37.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 52135
     },
     {
       "id": "patek-philippe-7234g-001",
@@ -41518,6 +44339,19 @@
       "estimated_value": 70000
     },
     {
+      "id": "patek-philippe-5140p-017",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5140P-017",
+      "watch_type": "Dress",
+      "case_size_mm": 37.2,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 73463
+    },
+    {
       "id": "patek-philippe-5140r-001",
       "brand": "Patek Philippe",
       "model": "Grand Complications",
@@ -41596,6 +44430,19 @@
       "estimated_value": 570054
     },
     {
+      "id": "patek-philippe-5204p-010",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5204P-010",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 298516
+    },
+    {
       "id": "patek-philippe-5204p-011",
       "brand": "Patek Philippe",
       "model": "Grand Complications",
@@ -41648,6 +44495,19 @@
       "estimated_value": 881173
     },
     {
+      "id": "patek-philippe-5207p-001",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5207P-001",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Bronze",
+      "estimated_value": 795000
+    },
+    {
       "id": "patek-philippe-5207r-001",
       "brand": "Patek Philippe",
       "model": "Grand Complications",
@@ -41698,6 +44558,19 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 173347
+    },
+    {
+      "id": "patek-philippe-5270g-019",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5270G-019",
+      "watch_type": "Chronograph",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 185255
     },
     {
       "id": "patek-philippe-5270r-001",
@@ -41763,6 +44636,19 @@
       "bracelet_type": "strap",
       "dial_color": "Skeleton",
       "estimated_value": 2058102
+    },
+    {
+      "id": "patek-philippe-5304-301r-001",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5304/301R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Skeleton",
+      "estimated_value": 3350000
     },
     {
       "id": "patek-philippe-5316p-001",
@@ -41999,6 +44885,19 @@
       "estimated_value": 2025527
     },
     {
+      "id": "patek-philippe-5940g-001",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "5940G-001",
+      "watch_type": "Dress",
+      "case_size_mm": 37,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 70687
+    },
+    {
       "id": "patek-philippe-5940g-010",
       "brand": "Patek Philippe",
       "model": "Grand Complications",
@@ -42088,6 +44987,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 407117
+    },
+    {
+      "id": "patek-philippe-6002r-001",
+      "brand": "Patek Philippe",
+      "model": "Grand Complications",
+      "model_family": "Grand Complications",
+      "reference": "6002R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Multi-Color",
+      "estimated_value": 8039414
     },
     {
       "id": "patek-philippe-6102p-001",
@@ -42285,6 +45197,19 @@
       "estimated_value": 338042
     },
     {
+      "id": "patek-philippe-5711-1a-018",
+      "brand": "Patek Philippe",
+      "model": "Nautilus",
+      "model_family": "Nautilus",
+      "reference": "5711/1A-018",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 2856934
+    },
+    {
       "id": "patek-philippe-5711-1r-001",
       "brand": "Patek Philippe",
       "model": "Nautilus",
@@ -42413,6 +45338,32 @@
       "bracelet_type": "integrated",
       "dial_color": "Paved",
       "estimated_value": 666963
+    },
+    {
+      "id": "patek-philippe-5719-1g-001",
+      "brand": "Patek Philippe",
+      "model": "Nautilus",
+      "model_family": "Nautilus",
+      "reference": "5719/1G-001",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Paved",
+      "estimated_value": 620575
+    },
+    {
+      "id": "patek-philippe-5722g-001",
+      "brand": "Patek Philippe",
+      "model": "Nautilus",
+      "model_family": "Nautilus",
+      "reference": "5722G-001",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 200000
     },
     {
       "id": "patek-philippe-5724g-001",
@@ -42714,6 +45665,19 @@
       "estimated_value": 77120
     },
     {
+      "id": "patek-philippe-7018-1a-010",
+      "brand": "Patek Philippe",
+      "model": "Nautilus",
+      "model_family": "Nautilus",
+      "reference": "7018/1A-010",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 33.6,
+      "lug_width_mm": 20,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 75788
+    },
+    {
       "id": "patek-philippe-7018-1a-011",
       "brand": "Patek Philippe",
       "model": "Nautilus",
@@ -42987,6 +45951,19 @@
       "estimated_value": 17798
     },
     {
+      "id": "patek-philippe-4910-1201r-001",
+      "brand": "Patek Philippe",
+      "model": "Twenty~4",
+      "model_family": "Twenty~4",
+      "reference": "4910/1201R-001",
+      "watch_type": "Dress",
+      "case_size_mm": 25.1,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 45603
+    },
+    {
       "id": "patek-philippe-4920g-001",
       "brand": "Patek Philippe",
       "model": "Twenty~4",
@@ -43143,6 +46120,19 @@
       "estimated_value": 19200
     },
     {
+      "id": "piaget-g0a41006",
+      "brand": "Piaget",
+      "model": "Polo",
+      "model_family": "Polo",
+      "reference": "G0A41006",
+      "watch_type": "Chronograph",
+      "case_size_mm": 42,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 13000
+    },
+    {
       "id": "rado-r32105153",
       "brand": "Rado",
       "model": "Captain Cook",
@@ -43271,6 +46261,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 10823
+    },
+    {
+      "id": "rolex-126900-0001-aka-m126900-0001",
+      "brand": "Rolex",
+      "model": "Air-King",
+      "model_family": null,
+      "reference": "126900-0001",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 10597
     },
     {
       "id": "rolex-50509-0016",
@@ -44573,6 +47576,19 @@
       "estimated_value": 11739
     },
     {
+      "id": "rolex-126300-0020-aka-m126300-0020",
+      "brand": "Rolex",
+      "model": "Datejust 41",
+      "model_family": null,
+      "reference": "126300-0020",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Green",
+      "estimated_value": 13204
+    },
+    {
       "id": "rolex-126300-0021",
       "brand": "Rolex",
       "model": "Datejust 41",
@@ -45223,6 +48239,32 @@
       "estimated_value": 17513
     },
     {
+      "id": "rolex-128235-0029-aka-m128235-0029",
+      "brand": "Rolex",
+      "model": "Day-Date 36",
+      "model_family": null,
+      "reference": "128235-0029",
+      "watch_type": "Dress",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 47900
+    },
+    {
+      "id": "rolex-128235-0037-aka-m128235-0037",
+      "brand": "Rolex",
+      "model": "Day-Date 36",
+      "model_family": null,
+      "reference": "128235-0037",
+      "watch_type": "Dress",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 48744
+    },
+    {
       "id": "rolex-128235-0041",
       "brand": "Rolex",
       "model": "Day-Date 36",
@@ -45273,6 +48315,32 @@
       "bracelet_type": null,
       "dial_color": "Silver",
       "estimated_value": 39950
+    },
+    {
+      "id": "rolex-128345rbr-0042-aka-m128345rbr-0042",
+      "brand": "Rolex",
+      "model": "Day-Date 36",
+      "model_family": null,
+      "reference": "128345RBR-0042",
+      "watch_type": "Dress",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Paved",
+      "estimated_value": 108373
+    },
+    {
+      "id": "rolex-128348rbr-0030-aka-m128348rbr-0030",
+      "brand": "Rolex",
+      "model": "Day-Date 36",
+      "model_family": null,
+      "reference": "128348RBR-0030",
+      "watch_type": "Dress",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Paved",
+      "estimated_value": 102132
     },
     {
       "id": "rolex-18038",
@@ -45442,6 +48510,19 @@
       "bracelet_type": null,
       "dial_color": "Brown",
       "estimated_value": 52998
+    },
+    {
+      "id": "rolex-228235-0045-aka-m228235-0045",
+      "brand": "Rolex",
+      "model": "Day-Date 40",
+      "model_family": null,
+      "reference": "228235-0045",
+      "watch_type": "Dress",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 73016
     },
     {
       "id": "rolex-228238-0002",
@@ -45730,6 +48811,32 @@
       "estimated_value": 13500
     },
     {
+      "id": "rolex-116505-0013-aka-m116505-0013",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116505-0013",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Brown",
+      "estimated_value": 64500
+    },
+    {
+      "id": "rolex-116505-0015-aka-m116505-0015",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116505-0015",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 62518
+    },
+    {
       "id": "rolex-116505-0016",
       "brand": "Rolex",
       "model": "Daytona",
@@ -45741,6 +48848,71 @@
       "bracelet_type": null,
       "dial_color": "Pink",
       "estimated_value": 67147
+    },
+    {
+      "id": "rolex-116506-0001-aka-m116506-0001",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116506-0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 129878
+    },
+    {
+      "id": "rolex-116506-0002-aka-m116506-0002",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116506-0002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 145326
+    },
+    {
+      "id": "rolex-116508-0004-aka-m116508-0004",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116508-0004",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 61505
+    },
+    {
+      "id": "rolex-116508-0009-aka-m116508-0009",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116508-0009",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 61956
+    },
+    {
+      "id": "rolex-116508-0013-aka-m116508-0013",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116508-0013",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Green",
+      "estimated_value": 99950
     },
     {
       "id": "rolex-116509-0072",
@@ -45769,6 +48941,32 @@
       "estimated_value": 48404
     },
     {
+      "id": "rolex-116515ln-0017-aka-m116515ln-0017",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116515LN-0017",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 48988
+    },
+    {
+      "id": "rolex-116515ln-0041-aka-m116515ln-0041",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116515LN-0041",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 52368
+    },
+    {
       "id": "rolex-116518ln-0040",
       "brand": "Rolex",
       "model": "Daytona",
@@ -45793,6 +48991,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 44519
+    },
+    {
+      "id": "rolex-116519ln-0027-aka-m116519ln-0027",
+      "brand": "Rolex",
+      "model": "Daytona",
+      "model_family": null,
+      "reference": "116519LN-0027",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 51799
     },
     {
       "id": "rolex-116576tbr",
@@ -45884,6 +49095,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 9282
+    },
+    {
+      "id": "rolex-124270-0001-aka-m124270-0001",
+      "brand": "Rolex",
+      "model": "Explorer",
+      "model_family": null,
+      "reference": "124270-0001",
+      "watch_type": "Field",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 9495
+    },
+    {
+      "id": "rolex-124273-0001-aka-m124273-0001",
+      "brand": "Rolex",
+      "model": "Explorer",
+      "model_family": null,
+      "reference": "124273-0001",
+      "watch_type": "Field",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 13103
     },
     {
       "id": "rolex-214270-0001",
@@ -46003,6 +49240,19 @@
       "estimated_value": 13004
     },
     {
+      "id": "rolex-226570-0001-aka-m226570-0001",
+      "brand": "Rolex",
+      "model": "Explorer II",
+      "model_family": null,
+      "reference": "226570-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 13950
+    },
+    {
       "id": "rolex-226570-0002",
       "brand": "Rolex",
       "model": "Explorer II",
@@ -46120,6 +49370,45 @@
       "estimated_value": 116721
     },
     {
+      "id": "rolex-126710blnr-0002-aka-batgirl",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126710BLNR-0002",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 21318
+    },
+    {
+      "id": "rolex-126710blnr-0003-aka-m126710blnr-0003-batman",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126710BLNR-0003",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 19546
+    },
+    {
+      "id": "rolex-126710blro-0001-aka-m126710blro-0001",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126710BLRO-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 23597
+    },
+    {
       "id": "rolex-126710blro-0002",
       "brand": "Rolex",
       "model": "GMT-Master",
@@ -46131,6 +49420,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 22594
+    },
+    {
+      "id": "rolex-126711chnr-0002-aka-m126711chnr-0002",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126711CHNR-0002",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 24000
+    },
+    {
+      "id": "rolex-126713grnr-0001-aka-m126713grnr-0001",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126713GRNR-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 25268
     },
     {
       "id": "rolex-126715chnr-0001",
@@ -46157,6 +49472,32 @@
       "bracelet_type": null,
       "dial_color": "Green",
       "estimated_value": 22594
+    },
+    {
+      "id": "rolex-126719blro-0003-aka-m126719blro-0003",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126719BLRO-0003",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 45225
+    },
+    {
+      "id": "rolex-126720vtnr-0001-aka-m126720vtnr",
+      "brand": "Rolex",
+      "model": "GMT-Master",
+      "model_family": null,
+      "reference": "126720VTNR-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 24715
     },
     {
       "id": "rolex-16713",
@@ -46534,6 +49875,19 @@
       "bracelet_type": null,
       "dial_color": "Turquoise",
       "estimated_value": 11274
+    },
+    {
+      "id": "rolex-277200-0009-aka-m277200-0001",
+      "brand": "Rolex",
+      "model": "Oyster Perpetual 31",
+      "model_family": null,
+      "reference": "277200-0009",
+      "watch_type": "Dress",
+      "case_size_mm": 31,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Pink",
+      "estimated_value": 10100
     },
     {
       "id": "rolex-114200-0014",
@@ -47030,6 +50384,71 @@
       "estimated_value": 16943
     },
     {
+      "id": "rolex-326235-0005-aka-m326235-0005",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326235-0005",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 52507
+    },
+    {
+      "id": "rolex-326235-0006-aka-m326235-0006",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326235-0006",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Grey",
+      "estimated_value": 58726
+    },
+    {
+      "id": "rolex-326238-0009-aka-m326238-0009",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326238-0009",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 42425
+    },
+    {
+      "id": "rolex-326933-0001-aka-m326933-0001",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326933-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Champagne",
+      "estimated_value": 23256
+    },
+    {
+      "id": "rolex-326933-0005-aka-m326933-0005",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326933-0005",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 24750
+    },
+    {
       "id": "rolex-326934-0001",
       "brand": "Rolex",
       "model": "Sky-Dweller",
@@ -47095,6 +50514,19 @@
       "estimated_value": 22921
     },
     {
+      "id": "rolex-326934-0006-aka-m326934-0006",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "326934-0006",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 25075
+    },
+    {
       "id": "rolex-326935-0003",
       "brand": "Rolex",
       "model": "Sky-Dweller",
@@ -47132,6 +50564,19 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 63159
+    },
+    {
+      "id": "rolex-336235-0002-aka-m336235-0002",
+      "brand": "Rolex",
+      "model": "Sky-Dweller",
+      "model_family": null,
+      "reference": "336235-0002",
+      "watch_type": "GMT",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Brown",
+      "estimated_value": 43373
     },
     {
       "id": "rolex-336934-0001",
@@ -47327,6 +50772,45 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 14652
+    },
+    {
+      "id": "rolex-126613lb-0002-aka-m126613lb-0002",
+      "brand": "Rolex",
+      "model": "Submariner",
+      "model_family": null,
+      "reference": "126613LB-0002",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 20545
+    },
+    {
+      "id": "rolex-126618ln-0002-aka-m126618ln-0002",
+      "brand": "Rolex",
+      "model": "Submariner",
+      "model_family": null,
+      "reference": "126618LN-0002",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 47117
+    },
+    {
+      "id": "rolex-126619lb-0003-aka-m126619lb-0003",
+      "brand": "Rolex",
+      "model": "Submariner",
+      "model_family": null,
+      "reference": "126619LB-0003",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 45130
     },
     {
       "id": "rolex-14060m-0001",
@@ -47706,6 +51190,19 @@
       "estimated_value": 19995
     },
     {
+      "id": "rolex-116680-0002-aka-m116680-0002",
+      "brand": "Rolex",
+      "model": "Yacht-Master",
+      "model_family": null,
+      "reference": "116680-0002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 21950
+    },
+    {
       "id": "rolex-116681-0002",
       "brand": "Rolex",
       "model": "Yacht-Master",
@@ -47719,6 +51216,19 @@
       "estimated_value": 38431
     },
     {
+      "id": "rolex-116688-0002-aka-m116688-0002",
+      "brand": "Rolex",
+      "model": "Yacht-Master",
+      "model_family": null,
+      "reference": "116688-0002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 50588
+    },
+    {
       "id": "rolex-126622-0001",
       "brand": "Rolex",
       "model": "Yacht-Master",
@@ -47730,6 +51240,32 @@
       "bracelet_type": null,
       "dial_color": "Grey",
       "estimated_value": 18304
+    },
+    {
+      "id": "rolex-126655-0005-aka-m126655-0005",
+      "brand": "Rolex",
+      "model": "Yacht-Master",
+      "model_family": null,
+      "reference": "126655-0005",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Paved",
+      "estimated_value": 58640
+    },
+    {
+      "id": "rolex-226659-0002-aka-m226659-0002",
+      "brand": "Rolex",
+      "model": "Yacht-Master",
+      "model_family": null,
+      "reference": "226659-0002",
+      "watch_type": "Sport",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 36272
     },
     {
       "id": "rolex-268622-0002",
@@ -47914,6 +51450,19 @@
       "estimated_value": 0
     },
     {
+      "id": "seiko-hdb016",
+      "brand": "Seiko",
+      "model": "5 Sports SKX GMT U.S. Limited Edition",
+      "model_family": "5 Sports",
+      "reference": "HDB016",
+      "watch_type": "GMT",
+      "case_size_mm": 42.5,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Red",
+      "estimated_value": 0
+    },
+    {
       "id": "seiko-hab011",
       "brand": "Seiko",
       "model": "Astron GPS Solar 145th Anniversary",
@@ -47979,6 +51528,32 @@
       "estimated_value": 800
     },
     {
+      "id": "seiko-hhk001",
+      "brand": "Seiko",
+      "model": "Power Design Project Panda Chronograph",
+      "model_family": "Power Design Project",
+      "reference": "HHK001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 0
+    },
+    {
+      "id": "seiko-hhk002",
+      "brand": "Seiko",
+      "model": "Power Design Project Panda Chronograph",
+      "model_family": "Power Design Project",
+      "reference": "HHK002",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Pink",
+      "estimated_value": 0
+    },
+    {
       "id": "seiko-ssa346",
       "brand": "Seiko",
       "model": "Presage Cocktail Time",
@@ -48016,6 +51591,19 @@
       "bracelet_type": null,
       "dial_color": "Brown",
       "estimated_value": 871
+    },
+    {
+      "id": "seiko-hbc011",
+      "brand": "Seiko",
+      "model": "Prospex 1965 Heritage Diver Fan-selected Limited Edition",
+      "model_family": "Prospex",
+      "reference": "HBC011",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 0
     },
     {
       "id": "seiko-hbc006",
@@ -49175,6 +52763,45 @@
       "estimated_value": 3114
     },
     {
+      "id": "tag-heuer-wbd1320-bb0320",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBD1320.BB0320",
+      "watch_type": "Diver",
+      "case_size_mm": 32,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 2645
+    },
+    {
+      "id": "tag-heuer-wbd1322-bb0320",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBD1322.BB0320",
+      "watch_type": "Diver",
+      "case_size_mm": 32,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 3116
+    },
+    {
+      "id": "tag-heuer-wbd1420-bb0321",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBD1420.BB0321",
+      "watch_type": "Diver",
+      "case_size_mm": 27,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 2249
+    },
+    {
       "id": "tag-heuer-wbp1110-ba0627",
       "brand": "TAG Heuer",
       "model": "Aquaracer",
@@ -49461,6 +53088,32 @@
       "estimated_value": 2850
     },
     {
+      "id": "tag-heuer-wbp2150-ft6210",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBP2150.FT6210",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 4580
+    },
+    {
+      "id": "tag-heuer-wbp2151-ft6199",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBP2151.FT6199",
+      "watch_type": "Diver",
+      "case_size_mm": 40,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4589
+    },
+    {
       "id": "tag-heuer-wbp231b-ba0618",
       "brand": "TAG Heuer",
       "model": "Aquaracer",
@@ -49513,6 +53166,32 @@
       "estimated_value": 3220
     },
     {
+      "id": "tag-heuer-wbp231j-ba0618",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBP231J.BA0618",
+      "watch_type": "Diver",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Pink",
+      "estimated_value": 3588
+    },
+    {
+      "id": "tag-heuer-wbp231k-ba0618",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer",
+      "model_family": "Aquaracer",
+      "reference": "WBP231K.BA0618",
+      "watch_type": "Diver",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Turquoise",
+      "estimated_value": 3738
+    },
+    {
       "id": "tag-heuer-wbp2411-ba0622",
       "brand": "TAG Heuer",
       "model": "Aquaracer",
@@ -49537,6 +53216,32 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 5694
+    },
+    {
+      "id": "tag-heuer-wbp5184-ft6257",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer Professional 300 Sundowner II",
+      "model_family": "Aquaracer",
+      "reference": "WBP5184.FT6257",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 21,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 0
+    },
+    {
+      "id": "tag-heuer-wbp5185-bf0010",
+      "brand": "TAG Heuer",
+      "model": "Aquaracer Professional 300 Sundowner II",
+      "model_family": "Aquaracer",
+      "reference": "WBP5185.BF0010",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": 21,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 0
     },
     {
       "id": "tag-heuer-cbe2110-ba0687",
@@ -49706,6 +53411,19 @@
       "bracelet_type": "strap",
       "dial_color": "Blue",
       "estimated_value": 5578
+    },
+    {
+      "id": "tag-heuer-cbn2a1h-fc6512",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "CBN2A1H.FC6512",
+      "watch_type": "Chronograph",
+      "case_size_mm": 44,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6486
     },
     {
       "id": "tag-heuer-cv201ap-fc6429",
@@ -49890,6 +53608,58 @@
       "estimated_value": 2910
     },
     {
+      "id": "tag-heuer-wbn2310-ba0001",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2310.BA0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 3019
+    },
+    {
+      "id": "tag-heuer-wbn2311-ba0001",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2311.BA0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3048
+    },
+    {
+      "id": "tag-heuer-wbn2312-ba0001",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2312.BA0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Green",
+      "estimated_value": 3169
+    },
+    {
+      "id": "tag-heuer-wbn2313-ba0001",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2313.BA0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 36,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Pink",
+      "estimated_value": 3093
+    },
+    {
       "id": "tag-heuer-wbn2410-ba0621",
       "brand": "TAG Heuer",
       "model": "Carrera",
@@ -49903,6 +53673,19 @@
       "estimated_value": 2444
     },
     {
+      "id": "tag-heuer-wbn2411-ba0621",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2411.BA0621",
+      "watch_type": "Chronograph",
+      "case_size_mm": 29,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 2322
+    },
+    {
       "id": "tag-heuer-wbn2412-ba0621",
       "brand": "TAG Heuer",
       "model": "Carrera",
@@ -49914,6 +53697,45 @@
       "bracelet_type": "strap",
       "dial_color": "White",
       "estimated_value": 3335
+    },
+    {
+      "id": "tag-heuer-wbn2413-ba0621",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2413.BA0621",
+      "watch_type": "Chronograph",
+      "case_size_mm": 29,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3335
+    },
+    {
+      "id": "tag-heuer-wbn2414-ba0621",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2414.BA0621",
+      "watch_type": "Chronograph",
+      "case_size_mm": 29,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 5320
+    },
+    {
+      "id": "tag-heuer-wbn2450-bd0569",
+      "brand": "TAG Heuer",
+      "model": "Carrera",
+      "model_family": "Carrera",
+      "reference": "WBN2450.BD0569",
+      "watch_type": "Chronograph",
+      "case_size_mm": 29,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 5374
     },
     {
       "id": "tag-heuer-cbn2011-ba0642",
@@ -49992,6 +53814,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 2093
+    },
+    {
+      "id": "tag-heuer-caz101ak-ba0842",
+      "brand": "TAG Heuer",
+      "model": "Formula 1",
+      "model_family": "Formula 1",
+      "reference": "CAZ101AK.BA0842",
+      "watch_type": "Chronograph",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 1978
     },
     {
       "id": "tag-heuer-caz101e-ba0842",
@@ -50085,6 +53920,19 @@
       "estimated_value": 1291
     },
     {
+      "id": "tag-heuer-waz1112-ba0875-aka-waz1112ba0875-waz1112",
+      "brand": "TAG Heuer",
+      "model": "Formula 1",
+      "model_family": "Formula 1",
+      "reference": "WAZ1112.BA0875",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 1350
+    },
+    {
       "id": "tag-heuer-waz1118-ba0875",
       "brand": "TAG Heuer",
       "model": "Formula 1",
@@ -50098,6 +53946,32 @@
       "estimated_value": 1419
     },
     {
+      "id": "tag-heuer-waz111a-ba0875-aka-waz111aba0875-waz111a",
+      "brand": "TAG Heuer",
+      "model": "Formula 1",
+      "model_family": null,
+      "reference": "WAZ111A.BA0875",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 1572
+    },
+    {
+      "id": "tag-heuer-waz1120-bb0879-aka-waz1120bb0879-waz1120",
+      "brand": "TAG Heuer",
+      "model": "Formula 1",
+      "model_family": null,
+      "reference": "WAZ1120.BB0879",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 2128
+    },
+    {
       "id": "tag-heuer-waz2011-ba0842",
       "brand": "TAG Heuer",
       "model": "Formula 1",
@@ -50109,6 +53983,19 @@
       "bracelet_type": null,
       "dial_color": "Grey",
       "estimated_value": 1954
+    },
+    {
+      "id": "tag-heuer-waz2011-ba0843",
+      "brand": "TAG Heuer",
+      "model": "Formula 1",
+      "model_family": "Formula 1",
+      "reference": "WAZ2011.BA0843",
+      "watch_type": "Sport",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Grey",
+      "estimated_value": 2173
     },
     {
       "id": "tag-heuer-caz1011-ba0842",
@@ -50135,6 +54022,71 @@
       "bracelet_type": null,
       "dial_color": "Blue",
       "estimated_value": 1724
+    },
+    {
+      "id": "tag-heuer-wbc1310-ba0600",
+      "brand": "TAG Heuer",
+      "model": "Link",
+      "model_family": "Link",
+      "reference": "WBC1310.BA0600",
+      "watch_type": "Sport",
+      "case_size_mm": 32,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 1721
+    },
+    {
+      "id": "tag-heuer-wbc1312-ba0600",
+      "brand": "TAG Heuer",
+      "model": "Link",
+      "model_family": "Link",
+      "reference": "WBC1312.BA0600",
+      "watch_type": "Sport",
+      "case_size_mm": 32,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "White",
+      "estimated_value": 2142
+    },
+    {
+      "id": "tag-heuer-wbc1313-ba0600",
+      "brand": "TAG Heuer",
+      "model": "Link",
+      "model_family": "Link",
+      "reference": "WBC1313.BA0600",
+      "watch_type": "Sport",
+      "case_size_mm": 32,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 2366
+    },
+    {
+      "id": "tag-heuer-wbc2110-ba0603",
+      "brand": "TAG Heuer",
+      "model": "Link",
+      "model_family": "Link",
+      "reference": "WBC2110.BA0603",
+      "watch_type": "Sport",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 2473
+    },
+    {
+      "id": "tag-heuer-wbc2112-ba0603",
+      "brand": "TAG Heuer",
+      "model": "Link",
+      "model_family": "Link",
+      "reference": "WBC2112.BA0603",
+      "watch_type": "Sport",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 3051
     },
     {
       "id": "tag-heuer-caw211p-fc6356",
@@ -50358,6 +54310,19 @@
       "estimated_value": 803
     },
     {
+      "id": "tissot-t127-407-11-091-01-aka-t1274071109101",
+      "brand": "Tissot",
+      "model": "Gentleman",
+      "model_family": "T-Classic Collection",
+      "reference": "T127.407.11.091.01",
+      "watch_type": "Sport",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Green",
+      "estimated_value": 725
+    },
+    {
       "id": "tissot-t127-407-16-041-01",
       "brand": "Tissot",
       "model": "Gentleman",
@@ -50447,6 +54412,19 @@
       "bracelet_type": "strap",
       "dial_color": "Silver",
       "estimated_value": 650
+    },
+    {
+      "id": "tissot-t006-407-11-033-00-aka-t0064071103300",
+      "brand": "Tissot",
+      "model": "Le Locle",
+      "model_family": "T-Classic Collection",
+      "reference": "T006.407.11.033.00",
+      "watch_type": "Dress",
+      "case_size_mm": 39.3,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 585
     },
     {
       "id": "tissot-t137-010-11-056-00",
@@ -50551,6 +54529,19 @@
       "bracelet_type": "integrated",
       "dial_color": "Green",
       "estimated_value": 562
+    },
+    {
+      "id": "tissot-t137-407-21-031-00",
+      "brand": "Tissot",
+      "model": "PRX",
+      "model_family": "PRX",
+      "reference": "T137.407.21.031.00",
+      "watch_type": "Integrated Bracelet",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Silver",
+      "estimated_value": 573
     },
     {
       "id": "tissot-t137-210-11-331-00",
@@ -50733,6 +54724,19 @@
       "bracelet_type": null,
       "dial_color": "Ice Blue",
       "estimated_value": 335
+    },
+    {
+      "id": "tissot-t120-407-17-041-00-aka-t1204071704100",
+      "brand": "Tissot",
+      "model": "Seastar",
+      "model_family": "T-Sport Collection",
+      "reference": "T120.407.17.041.00",
+      "watch_type": "Diver",
+      "case_size_mm": 43,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 650
     },
     {
       "id": "tissot-t120-407-11-041-03",
@@ -51333,6 +55337,19 @@
       "estimated_value": 3468
     },
     {
+      "id": "tudor-79230n-0008-aka-m79230n-0008-79230n0008",
+      "brand": "Tudor",
+      "model": "Black Bay",
+      "model_family": null,
+      "reference": "79230N-0008",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 3980
+    },
+    {
       "id": "tudor-79230r-0001",
       "brand": "Tudor",
       "model": "Black Bay",
@@ -51398,6 +55415,19 @@
       "estimated_value": 3450
     },
     {
+      "id": "tudor-79730-0003-aka-m79730-0003-797300003",
+      "brand": "Tudor",
+      "model": "Black Bay",
+      "model_family": null,
+      "reference": "79730-0003",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 3845
+    },
+    {
       "id": "tudor-79733n-0003",
       "brand": "Tudor",
       "model": "Black Bay",
@@ -51448,6 +55478,19 @@
       "bracelet_type": "strap",
       "dial_color": "Champagne",
       "estimated_value": 4601
+    },
+    {
+      "id": "tudor-79733n-0008-aka-m79733n-0008-79733n0008",
+      "brand": "Tudor",
+      "model": "Black Bay",
+      "model_family": null,
+      "reference": "79733N-0008",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": 22,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 5845
     },
     {
       "id": "tudor-m79580-0006",
@@ -51632,6 +55675,45 @@
       "estimated_value": 3495
     },
     {
+      "id": "tudor-79030b-0001-aka-m79030b-0001-79030b0001-m79030b0001-bb58-black-bay-58",
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "model_family": null,
+      "reference": "79030B-0001",
+      "watch_type": "Diver",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "bracelet",
+      "dial_color": "Blue",
+      "estimated_value": 3650
+    },
+    {
+      "id": "tudor-79030b-0002-aka-m79030b-0002-79030b-0002-79030b0002-bb58-black-bay-58",
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "model_family": null,
+      "reference": "79030B-0002",
+      "watch_type": "Diver",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3508
+    },
+    {
+      "id": "tudor-79030b-0003-aka-m79030b-0003-m79030b0003-79030b0003-bb58-black-bay-58",
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "model_family": null,
+      "reference": "79030B-0003",
+      "watch_type": "Diver",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Blue",
+      "estimated_value": 3429
+    },
+    {
       "id": "tudor-79030n",
       "brand": "Tudor",
       "model": "Black Bay 58",
@@ -51643,6 +55725,32 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 3600
+    },
+    {
+      "id": "tudor-79030n-0002-aka-m79030n-0002-79030n0002",
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "model_family": null,
+      "reference": "79030N-0002",
+      "watch_type": "Diver",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4395
+    },
+    {
+      "id": "tudor-79030n-0003-aka-79030n0003-bb58-black-bay-58-m79030n-0003",
+      "brand": "Tudor",
+      "model": "Black Bay 58",
+      "model_family": null,
+      "reference": "79030N-0003",
+      "watch_type": "Diver",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 3865
     },
     {
       "id": "tudor-m79030n-0001",
@@ -51749,6 +55857,45 @@
       "estimated_value": 5985
     },
     {
+      "id": "tudor-79350-0002-aka-m79350-0002-793500002",
+      "brand": "Tudor",
+      "model": "Black Bay Chronograph",
+      "model_family": null,
+      "reference": "79350-0002",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 4186
+    },
+    {
+      "id": "tudor-79360n-0001-aka-m79360n-0001",
+      "brand": "Tudor",
+      "model": "Black Bay Chronograph",
+      "model_family": null,
+      "reference": "79360N-0001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 5328
+    },
+    {
+      "id": "tudor-79363n-0003-aka-m79363n-0003",
+      "brand": "Tudor",
+      "model": "Black Bay Chronograph",
+      "model_family": null,
+      "reference": "79363N-0003",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 6441
+    },
+    {
       "id": "tudor-79733n",
       "brand": "Tudor",
       "model": "Black Bay GMT",
@@ -51760,6 +55907,19 @@
       "bracelet_type": "strap",
       "dial_color": "Black",
       "estimated_value": 4485
+    },
+    {
+      "id": "tudor-79833mn-0001-aka-m79833mn-0001",
+      "brand": "Tudor",
+      "model": "Black Bay GMT",
+      "model_family": null,
+      "reference": "79833MN-0001",
+      "watch_type": "GMT",
+      "case_size_mm": 41,
+      "lug_width_mm": 22,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 6154
     },
     {
       "id": "tudor-m79830rb",
@@ -51903,6 +56063,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 3048
+    },
+    {
+      "id": "tudor-79543-0001-aka-m79543-0001",
+      "brand": "Tudor",
+      "model": "Black Bay One",
+      "model_family": null,
+      "reference": "79543-0001",
+      "watch_type": "Diver",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 3536
     },
     {
       "id": "tudor-m79470-0001",
@@ -52100,6 +56273,19 @@
       "estimated_value": 0
     },
     {
+      "id": "tudor-91210n-0001-aka-m91210n-0001",
+      "brand": "Tudor",
+      "model": "North Flag",
+      "model_family": null,
+      "reference": "91210N-0001",
+      "watch_type": "Chronograph",
+      "case_size_mm": 40,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 4632
+    },
+    {
       "id": "tudor-m9140g1a0u-0001",
       "brand": "Tudor",
       "model": "Northflag GMT",
@@ -52137,6 +56323,19 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 4595
+    },
+    {
+      "id": "tudor-25610tnl-0001-aka-25610tnl-0001-25610tnl0001",
+      "brand": "Tudor",
+      "model": "Pelagos",
+      "model_family": null,
+      "reference": "25610TNL-0001",
+      "watch_type": "Diver",
+      "case_size_mm": 42,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Black",
+      "estimated_value": 4774
     },
     {
       "id": "tudor-m25407n-0001",
@@ -52230,6 +56429,19 @@
       "estimated_value": 2199
     },
     {
+      "id": "tudor-79950-0002-aka-m79950-0002",
+      "brand": "Tudor",
+      "model": "Ranger",
+      "model_family": null,
+      "reference": "79950-0002",
+      "watch_type": "Field",
+      "case_size_mm": 39,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Black",
+      "estimated_value": 3790
+    },
+    {
       "id": "tudor-m79950-0001",
       "brand": "Tudor",
       "model": "Ranger",
@@ -52254,6 +56466,110 @@
       "bracelet_type": null,
       "dial_color": "Black",
       "estimated_value": 2991
+    },
+    {
+      "id": "tudor-28500-0005-aka-m28500-0005",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28500-0005",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 2531
+    },
+    {
+      "id": "tudor-28500-0006-aka-m28500-0006",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28500-0006",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Blue",
+      "estimated_value": 3074
+    },
+    {
+      "id": "tudor-28503-0003-aka-m28503-0003",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28503-0003",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Champagne",
+      "estimated_value": 3439
+    },
+    {
+      "id": "tudor-28503-0004-aka-m28503-0004",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28503-0004",
+      "watch_type": "Sport",
+      "case_size_mm": 38,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 3578
+    },
+    {
+      "id": "tudor-28603-0002-aka-m28603-0002",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28603-0002",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Silver",
+      "estimated_value": 3794
+    },
+    {
+      "id": "tudor-28603-0003-aka-m28603-0003",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28603-0003",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 4025
+    },
+    {
+      "id": "tudor-28603-0004-aka-m28603-0004",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28603-0004",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Champagne",
+      "estimated_value": 4002
+    },
+    {
+      "id": "tudor-28603-0005-aka-m28603-0005",
+      "brand": "Tudor",
+      "model": "Royal",
+      "model_family": null,
+      "reference": "28603-0005",
+      "watch_type": "Dress",
+      "case_size_mm": 41,
+      "lug_width_mm": null,
+      "bracelet_type": "integrated",
+      "dial_color": "Black",
+      "estimated_value": 4601
     },
     {
       "id": "tudor-m28300-0005",
@@ -52854,6 +57170,19 @@
       "estimated_value": 2684
     },
     {
+      "id": "vacheron-constantin-4605f-110a-b495",
+      "brand": "Vacheron Constantin",
+      "model": "Égérie",
+      "model_family": "Égérie",
+      "reference": "4605F/110A-B495",
+      "watch_type": "Sport",
+      "case_size_mm": 35,
+      "lug_width_mm": null,
+      "bracelet_type": "bracelet",
+      "dial_color": "Silver",
+      "estimated_value": 22630
+    },
+    {
       "id": "vacheron-constantin-4600e-000a-b487",
       "brand": "Vacheron Constantin",
       "model": "Fiftysix",
@@ -53034,6 +57363,19 @@
       "bracelet_type": "strap",
       "dial_color": "Silver",
       "estimated_value": 15476
+    },
+    {
+      "id": "vacheron-constantin-5000h-000a-b582",
+      "brand": "Vacheron Constantin",
+      "model": "Historiques",
+      "model_family": "Historiques",
+      "reference": "5000H/000A-B582",
+      "watch_type": "Chronograph",
+      "case_size_mm": 38.5,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "Silver",
+      "estimated_value": 39873
     },
     {
       "id": "vacheron-constantin-5000h-000r-b059",
@@ -53660,6 +58002,19 @@
       "estimated_value": 22700
     },
     {
+      "id": "vacheron-constantin-4115u-000r-b907",
+      "brand": "Vacheron Constantin",
+      "model": "Patrimony",
+      "model_family": "Patrimony",
+      "reference": "4115U/000R-B907",
+      "watch_type": "Dress",
+      "case_size_mm": 36.5,
+      "lug_width_mm": 20,
+      "bracelet_type": "strap",
+      "dial_color": "Pink",
+      "estimated_value": 37955
+    },
+    {
       "id": "vacheron-constantin-43175-000r-9687",
       "brand": "Vacheron Constantin",
       "model": "Patrimony",
@@ -54009,6 +58364,19 @@
       "bracelet_type": null,
       "dial_color": "Grey",
       "estimated_value": 21916
+    },
+    {
+      "id": "vacheron-constantin-83570-000g-9916",
+      "brand": "Vacheron Constantin",
+      "model": "Traditionnelle",
+      "model_family": "Traditionnelle",
+      "reference": "83570/000G-9916",
+      "watch_type": "Dress",
+      "case_size_mm": 36,
+      "lug_width_mm": null,
+      "bracelet_type": "strap",
+      "dial_color": "White",
+      "estimated_value": 37900
     },
     {
       "id": "vacheron-constantin-85290-000r-9969",
