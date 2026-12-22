@@ -38,7 +38,7 @@ export function Kicker({
   return (
     <div style={{
       fontFamily: brand.font.sans, fontSize: size, fontWeight: 600,
-      letterSpacing: '0.16em', textTransform: 'uppercase', color, ...style,
+      letterSpacing: 0, color, ...style,
     }}>
       {children}
     </div>
@@ -104,8 +104,7 @@ export function PrimaryBtn({ children, onClick, full, disabled, style = {} }: { 
   return (
     <button onClick={onClick} disabled={disabled} style={{
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.1em',
-      textTransform: 'uppercase', padding: '11px 20px', background: brand.colors.ink, color: brand.colors.slot,
+      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '11px 20px', background: brand.colors.primary, color: brand.colors.onDark,
       border: 'none', borderRadius: brand.radius.btn, cursor: disabled ? 'default' : 'pointer',
       width: full ? '100%' : 'auto', transition: 'opacity 0.15s', ...style,
     }}>
@@ -118,8 +117,7 @@ export function GhostBtn({ children, onClick, full, style = {} }: { children: Re
   return (
     <button onClick={onClick} style={{
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
-      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.1em',
-      textTransform: 'uppercase', padding: '10px 18px', background: 'transparent', color: brand.colors.ink,
+      fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, padding: '10px 18px', background: 'transparent', color: brand.colors.ink,
       border: `1px solid ${brand.colors.borderLight}`, borderRadius: brand.radius.btn, cursor: 'pointer',
       width: full ? '100%' : 'auto', ...style,
     }}>

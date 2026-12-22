@@ -97,7 +97,7 @@ export default function GrailRemoveConfirmation({ open, watch, onCancel, onConfi
             />
           </div>
           <div>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 4 }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 4 }}>
               {watch.brand}
             </div>
             <div style={{ fontFamily: brand.font.serif, fontSize: 22, fontWeight: 400, lineHeight: 1.08, color: brand.colors.ink, marginBottom: 4 }}>
@@ -130,8 +130,7 @@ export default function GrailRemoveConfirmation({ open, watch, onCancel, onConfi
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
             }}
           >
             Cancel
@@ -149,8 +148,7 @@ export default function GrailRemoveConfirmation({ open, watch, onCancel, onConfi
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
             }}
           >
             Remove

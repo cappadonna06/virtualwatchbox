@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { BrandLockup } from '@/components/BrandLockup'
 import { brand } from '@/lib/brand'
 import { useAuth } from '@/lib/auth/AuthProvider'
 import { isAdminEmail } from '@/lib/auth/admin'
@@ -8,10 +9,8 @@ import { isAdminEmail } from '@/lib/auth/admin'
 const linkStyle: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: brand.text.label,
-  fontWeight: 600,
-  letterSpacing: '0.1em',
-  textTransform: 'uppercase',
-  color: brand.colors.goldDeep,
+  fontWeight: 500,
+  color: brand.colors.onDarkMuted,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
 }
@@ -25,7 +24,7 @@ export default function Footer() {
       className="site-footer"
       style={{
         width: '100%',
-        borderTop: `1px solid ${brand.colors.border}`,
+        background: brand.colors.primary,
       }}
     >
       <div
@@ -41,9 +40,7 @@ export default function Footer() {
           flexWrap: 'wrap',
         }}
       >
-        <span style={{ fontFamily: brand.font.serif, fontSize: brand.text.cardTitle, fontWeight: 500, color: brand.colors.ink }}>
-          Virtual Watchbox
-        </span>
+        <BrandLockup tone="dark" />
 
         <div
           className="site-footer__links"
@@ -54,14 +51,14 @@ export default function Footer() {
           <Link href="/terms" style={linkStyle}>Terms</Link>
           <Link href="/settings" style={linkStyle}>Settings</Link>
           {showAdmin && (
-            <Link href="/admin" style={{ ...linkStyle, color: brand.colors.muted }}>
+            <Link href="/admin" style={linkStyle}>
               Admin
             </Link>
           )}
         </div>
 
-        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted }}>
-          © 2026 · virtualwatchbox.com
+        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, color: brand.colors.onDarkMuted }}>
+          © 2026 Virtual Watchbox
         </span>
       </div>
     </footer>

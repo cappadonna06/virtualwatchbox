@@ -34,7 +34,7 @@ function GalleryCard({ sw, now, onPick, onLog, active }: { sw: ServiceWatch; now
 
   return (
     <div onClick={() => onPick(sw)} style={{
-      background: brand.colors.white, border: `1px solid ${active ? brand.colors.gold : brand.colors.border}`,
+      background: brand.colors.white, border: `1px solid ${active ? brand.colors.primary : brand.colors.border}`,
       borderRadius: 14, overflow: 'hidden', cursor: 'pointer', display: 'flex', flexDirection: 'column',
       boxShadow: active ? brand.shadow.gold : brand.shadow.xs,
       transition: `box-shadow ${brand.transition.base}, border-color ${brand.transition.base}, transform ${brand.transition.base}`,

@@ -481,7 +481,7 @@ function ConciergeChip() {
       boxShadow: '0 4px 14px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.15)',
       backdropFilter: 'blur(4px)',
     }}>
-      <span style={{ color: brand.colors.gold, fontSize: 11, lineHeight: 1 }}>✦</span>
+      <span style={{ color: brand.colors.goldDeep, fontSize: 11, lineHeight: 1 }}>✦</span>
       <span style={{
         fontFamily: brand.font.serif,
         fontSize: 12,
@@ -566,7 +566,7 @@ function ConciergeLoading({
               marginTop: '-17.5%',
               borderRadius: '50%',
               border: `1.5px solid ${brand.colors.gold}`,
-              boxShadow: '0 0 0 9999px rgba(26,20,16,0.18), inset 0 0 24px rgba(201,168,76,0.18)',
+              boxShadow: `0 0 0 9999px rgba(26,20,16,0.18), inset 0 0 0 1px ${brand.colors.primaryLine}`,
               pointerEvents: 'none',
               animation: stage === 0
                 ? 'vw-loupe-traverse 4s ease-in-out infinite'
@@ -890,7 +890,7 @@ function NextBestMatches({
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
         <span style={{ height: 1, background: brand.colors.borderLight, flex: 1 }} />
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ color: brand.colors.gold, fontSize: 12, lineHeight: 1 }}>✦</span>
+          <span style={{ color: brand.colors.goldDeep, fontSize: 12, lineHeight: 1 }}>✦</span>
           <span style={{
             fontFamily: brand.font.sans,
             fontSize: 12,
@@ -1177,7 +1177,7 @@ function DiscoveredWatchCard({
           marginBottom: 12,
           border: `1px solid ${brand.colors.goldLine}`,
         }}>
-          <span style={{ color: brand.colors.gold, fontSize: 11, lineHeight: 1 }}>✦</span>
+          <span style={{ color: brand.colors.goldDeep, fontSize: 11, lineHeight: 1 }}>✦</span>
           Discovered by Concierge
         </div>
         <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 4 }}>
@@ -1421,7 +1421,7 @@ function NotAWatchPanel({
           border: `1px solid ${brand.colors.goldLine}`,
           marginBottom: 12,
         }}>
-          <span style={{ color: brand.colors.gold, fontSize: 11, lineHeight: 1 }}>✦</span>
+          <span style={{ color: brand.colors.goldDeep, fontSize: 11, lineHeight: 1 }}>✦</span>
           Watchbox Concierge
         </div>
         <div style={{
@@ -1528,7 +1528,7 @@ function NotAWatchPanel({
 function TipRow({ text }: { text: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-      <span style={{ color: brand.colors.gold, fontSize: 11, lineHeight: 1.5, flexShrink: 0 }}>·</span>
+      <span style={{ color: brand.colors.goldDeep, fontSize: 11, lineHeight: 1.5, flexShrink: 0 }}>·</span>
       <span style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.ink, lineHeight: 1.5 }}>
         {text}
       </span>

@@ -10,9 +10,8 @@ function WatchTile({ watch, count, active, isAll, onClick }: { watch?: StrapDraw
     <button onClick={onClick} style={{ flexShrink: 0, width: 168, textAlign: 'left', cursor: 'pointer', background: 'transparent', border: 'none', padding: 0 }}>
       <div style={{
         height: 150, borderRadius: brand.radius.xl, position: 'relative',
-        background: active ? `radial-gradient(ellipse 120% 90% at 50% 30%, #FFFEFB 0%, ${brand.colors.paper} 100%)` : brand.colors.paperWarm,
-        border: active ? `1.5px solid ${brand.colors.gold}` : `1px solid ${brand.colors.borderMid}`,
-        boxShadow: active ? '0 0 0 1px rgba(201,168,76,0.35)' : 'none',
+        background: active ? brand.colors.primarySoft : brand.colors.paper,
+        border: active ? `1.5px solid ${brand.colors.primary}` : `1px solid ${brand.colors.borderMid}`,
         transition: 'border-color 0.16s, box-shadow 0.16s, background 0.16s',
         display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
       }}>
@@ -28,13 +27,13 @@ function WatchTile({ watch, count, active, isAll, onClick }: { watch?: StrapDraw
             ? <img src={watch.imageUrl} alt={watch.model} style={{ height: '94%', maxWidth: '90%', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(26,20,16,0.2))' }} />
             : <span style={{ fontFamily: brand.font.serif, fontSize: 56, color: brand.colors.borderLight }}>{(watch?.brand || '?').charAt(0)}</span>}
         {active && (
-          <div style={{ position: 'absolute', top: 10, right: 10, width: 20, height: 20, borderRadius: '50%', background: brand.colors.gold, display: 'flex', alignItems: 'center', justifyContent: 'center', color: brand.colors.ink, boxShadow: '0 2px 6px rgba(26,20,16,0.25)' }}>
+          <div style={{ position: 'absolute', top: 10, right: 10, width: 20, height: 20, borderRadius: '50%', background: brand.colors.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', color: brand.colors.onDark }}>
             <StrapIcon name="check" size={12} sw={2.4} />
           </div>
         )}
       </div>
       <div style={{ padding: '11px 2px 0' }}>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.13em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {isAll ? 'Everything' : watch?.brand}
         </div>
         <div style={{ fontFamily: brand.font.serif, fontSize: 17, color: active ? brand.colors.ink : brand.colors.inkSoft, lineHeight: 1.1, marginBottom: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -66,7 +65,7 @@ export function WatchFocusBar({
     <section style={{ paddingTop: 4, paddingBottom: 22 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 14 }}>
         <Kicker color={brand.colors.goldDeep}>Fit Finder</Kicker>
-        <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 15, color: brand.colors.muted }}>
+        <span style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted }}>
           {focusId ? 'Showing straps for one watch' : 'Pick a watch to see only what fits it'}
         </span>
       </div>
@@ -96,17 +95,17 @@ export function FocusBanner({ watch, count, onClear }: { watch: StrapDrawerWatch
           : <span style={{ fontFamily: brand.font.serif, fontSize: 24, color: 'rgba(250,248,244,0.6)' }}>{watch.brand.charAt(0)}</span>}
       </div>
       <div style={{ flex: 1, minWidth: 160 }}>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.gold, marginBottom: 3 }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 3 }}>
           {watch.braceletType === 'integrated' ? 'Integrated bracelet' : `${watch.lugWidthMm} mm lugs`}
         </div>
         <div style={{ fontFamily: brand.font.serif, fontSize: 18, color: brand.colors.slot, lineHeight: 1.1 }}>
           {count > 0
-            ? <>{count} strap{count === 1 ? '' : 's'} fit your <em style={{ fontStyle: 'italic' }}>{watch.model}</em></>
-            : <>Nothing fits your <em style={{ fontStyle: 'italic' }}>{watch.model}</em> yet</>}
+            ? <>{count} strap{count === 1 ? '' : 's'} fit your {watch.model}</>
+            : <>Nothing fits your {watch.model} yet</>}
         </div>
       </div>
       <button onClick={onClear} style={{
-        fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase',
+        fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: 0,
         color: brand.colors.slot, background: 'transparent', border: '1px solid rgba(250,248,244,0.3)', borderRadius: brand.radius.btn,
         padding: '8px 14px', cursor: 'pointer', flexShrink: 0,
       }}>Clear</button>

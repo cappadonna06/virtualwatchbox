@@ -1,3 +1,5 @@
+import { brand } from '@/lib/brand'
+
 export const PLAYGROUND_WATCH_MIME = 'application/vnd.virtualwatchbox.watchid'
 export const PLAYGROUND_DRAG_PAYLOAD_KEY = '__playgroundDragWatchId__'
 
@@ -42,7 +44,7 @@ export function startGhostDrag(options: GhostDragOptions): () => void {
   const w = options.ghostWidth ?? sourceEl.offsetWidth
   const h = options.ghostHeight ?? sourceEl.offsetHeight
   const clone = sourceEl.cloneNode(true) as HTMLDivElement
-  clone.style.cssText += `;position:fixed;pointer-events:none;z-index:9999;width:${w}px;height:${h}px;border:1.5px solid rgba(201,168,76,0.9);box-shadow:0 0 0 1px rgba(201,168,76,0.4),0 12px 32px rgba(201,168,76,0.25);border-radius:6px;opacity:0.92;transform:scale(1.04);left:${clientX - w / 2}px;top:${clientY - h * 1.15}px;background:#FFFCF7`
+  clone.style.cssText += `;position:fixed;pointer-events:none;z-index:9999;width:${w}px;height:${h}px;border:1.5px solid ${brand.colors.primary};box-shadow:${brand.shadow.xl};border-radius:6px;opacity:0.92;transform:scale(1.04);left:${clientX - w / 2}px;top:${clientY - h * 1.15}px;background:${brand.colors.white}`
   document.body.appendChild(clone)
 
   type Cached = { rects: { rect: DOMRect; index: number }[]; pad: number; kind: DropZoneKind }

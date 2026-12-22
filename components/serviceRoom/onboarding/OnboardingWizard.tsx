@@ -161,7 +161,7 @@ export function OnboardingWizard({
           <div style={{ padding: isMobile ? '18px 20px 0' : '22px 26px 0', flexShrink: 0 }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14 }}>
               <div>
-                <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep }}>{head.eyebrow}</div>
+                <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep }}>{head.eyebrow}</div>
                 <h3 style={{ fontFamily: serif, fontSize: isMobile ? 26 : 28, fontWeight: 400, color: brand.colors.ink, margin: '4px 0 0', lineHeight: 1.1 }}>{head.title}</h3>
                 <p style={{ fontFamily: sans, fontSize: 13.5, color: brand.colors.muted, margin: '6px 0 0' }}>{head.sub}</p>
               </div>

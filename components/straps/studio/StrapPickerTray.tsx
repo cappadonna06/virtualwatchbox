@@ -31,9 +31,7 @@ export default function StrapPickerTray({ c, isMobile }: { c: StudioController; 
       width: '100%',
       minWidth: 0,
       background: brand.studio.panel,
-      border: `1px solid ${brand.studio.hairlineSoft}`,
-      borderRadius: brand.radius.xl,
-      boxShadow: brand.shadow.sm,
+      borderTop: `1px solid ${brand.studio.hairlineSoft}`,
       padding: isMobile ? '14px 12px' : '16px 20px',
       display: 'flex',
       flexDirection: 'column',
@@ -69,7 +67,7 @@ export default function StrapPickerTray({ c, isMobile }: { c: StudioController; 
                 style={{
                   padding: isMobile ? '7px 8px 9px' : '7px 14px 9px',
                   border: 0,
-                  borderBottom: `2px solid ${c.activeCategory === category ? brand.colors.gold : 'transparent'}`,
+                  borderBottom: `2px solid ${c.activeCategory === category ? brand.colors.primary : 'transparent'}`,
                   background: 'transparent',
                   color: c.activeCategory === category ? brand.colors.goldDeep : brand.studio.textLow,
                   font: `500 13px ${brand.font.sans}`,
@@ -190,7 +188,7 @@ function StrapChoice({ strap, active, showDesign, onSelect }: {
       onClick={onSelect}
       style={{
         display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', overflow: 'hidden',
-        minWidth: 0, border: `1px solid ${active ? brand.colors.gold : brand.studio.hairlineSoft}`,
+        minWidth: 0, border: `1px solid ${active ? brand.colors.primary : brand.studio.hairlineSoft}`,
         borderRadius: brand.radius.md, padding: 0, background: active ? brand.colors.goldWash : brand.studio.panel,
         boxShadow: active ? brand.shadow.gold : undefined, color: brand.studio.textHi, cursor: 'pointer',
       }}

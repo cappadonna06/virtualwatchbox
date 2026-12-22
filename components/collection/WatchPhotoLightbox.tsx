@@ -163,8 +163,7 @@ export default function WatchPhotoLightbox({ photos, startId, ownedWatchId, onCl
           marginBottom: 12,
           fontFamily: brand.font.sans,
           fontSize: 11,
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
         }}
       >
         <span>{activeIndex + 1} of {photos.length}</span>
@@ -218,7 +217,7 @@ export default function WatchPhotoLightbox({ photos, startId, ownedWatchId, onCl
             <div style={{ fontFamily: brand.font.serif, fontSize: 20, color: brand.colors.ink, textAlign: 'center' }}>
               {active.caption?.trim() || 'Document'}
             </div>
-            <span style={{ fontFamily: brand.font.sans, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <span style={{ fontFamily: brand.font.sans, fontSize: 11, letterSpacing: 0, color: brand.colors.muted }}>
               {active.mimeType === 'application/pdf' ? 'PDF document' : (active.mimeType ?? 'Document')}
             </span>
             <a
@@ -288,7 +287,7 @@ export default function WatchPhotoLightbox({ photos, startId, ownedWatchId, onCl
                 background: 'rgba(255,255,255,0.08)',
                 border: `1px solid rgba(255,255,255,0.2)`,
                 borderRadius: brand.radius.sm,
-                color: '#FAF8F4',
+                color: brand.colors.onDark,
                 fontFamily: brand.font.serif,
                 fontSize: 16,
                 padding: '6px 12px',
@@ -387,7 +386,7 @@ export default function WatchPhotoLightbox({ photos, startId, ownedWatchId, onCl
                   {PHOTO_TYPE_GROUPS.map((group, gi) => (
                     <div key={group.label}>
                       {gi > 0 && <div style={{ height: 1, background: brand.colors.border, margin: '5px 0' }} />}
-                      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, padding: '6px 14px 2px' }}>{group.label}</div>
+                      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, padding: '6px 14px 2px' }}>{group.label}</div>
                       {group.types.map(t => {
                         const selected = active.photoType === t
                         return (
@@ -452,7 +451,7 @@ function navButtonStyle(side: 'left' | 'right'): React.CSSProperties {
     height: 44,
     borderRadius: '50%',
     background: 'rgba(0,0,0,0.45)',
-    color: '#FAF8F4',
+    color: brand.colors.onDark,
     border: '1px solid rgba(255,255,255,0.2)',
     fontSize: 24,
     cursor: 'pointer',

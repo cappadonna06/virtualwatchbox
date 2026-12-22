@@ -23,8 +23,6 @@ export default function NewsCard({ item, variant, sponsored = false }: Props) {
   const headlineSize = isFull ? 17 : 15
   const headlineClamp = 2
 
-  const accentBorder = hovered ? `2px solid ${brand.colors.gold}` : '2px solid transparent'
-
   const visibleTags = isFull ? buildVisibleTags(item.tags) : []
 
   const publishedTs = Date.parse(item.publishedAt)
@@ -45,9 +43,8 @@ export default function NewsCard({ item, variant, sponsored = false }: Props) {
         display: 'flex',
         gap: 14,
         padding: isFull ? '14px 14px 14px 14px' : '0 0 14px 0',
-        borderBottom: isFull ? 'none' : `1px solid ${brand.colors.border}`,
-        borderLeft: isFull ? accentBorder : 'none',
-        borderRadius: isFull ? brand.radius.md : 0,
+        borderBottom: `1px solid ${brand.colors.border}`,
+        borderRadius: 0,
         background: isFull && hovered ? brand.colors.slot : 'transparent',
         textDecoration: 'none',
         color: 'inherit',

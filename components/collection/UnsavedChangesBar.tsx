@@ -1,5 +1,7 @@
 'use client'
 
+import { brand } from '@/lib/brand'
+
 import { useState } from 'react'
 
 export interface DraftChange {
@@ -32,8 +34,8 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
           left: 0,
           right: 0,
           zIndex: 90,
-          background: '#FFFFFF',
-          borderTop: '1px solid #E8E2D8',
+          background: brand.colors.white,
+          borderTop: `1px solid ${brand.colors.border}`,
           boxShadow: '0 -4px 20px rgba(26,20,16,0.08)',
           padding: '14px 56px',
           display: 'flex',
@@ -44,9 +46,9 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
       >
         <span
           style={{
-            fontFamily: 'var(--font-dm-sans)',
+            fontFamily: 'var(--font-ui)',
             fontSize: 13,
-            color: '#1A1410',
+            color: brand.colors.ink,
             flex: 1,
             minWidth: 200,
           }}
@@ -62,13 +64,13 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
           <button
             onClick={() => setConfirmOpen(true)}
             style={{
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
               fontWeight: 500,
               letterSpacing: '0.06em',
               padding: '8px 18px',
-              background: '#1A1410',
-              color: '#FAF8F4',
+              background: brand.colors.primary,
+              color: brand.colors.onDark,
               border: 'none',
               borderRadius: 4,
               cursor: 'pointer',
@@ -82,14 +84,14 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
           <button
             disabled
             style={{
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
               fontWeight: 500,
               letterSpacing: '0.06em',
               padding: '8px 18px',
               background: 'transparent',
-              color: '#C8BFAF',
-              border: '1px solid #E0DAD0',
+              color: brand.colors.muted,
+              border: `1px solid ${brand.colors.borderMid}`,
               borderRadius: 4,
               cursor: 'not-allowed',
               opacity: 0.5,
@@ -102,14 +104,14 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
           <button
             onClick={onDiscard}
             style={{
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
               fontWeight: 500,
               letterSpacing: '0.06em',
               padding: '8px 18px',
               background: 'transparent',
-              color: '#A89880',
-              border: '1px solid #E0DAD0',
+              color: brand.colors.muted,
+              border: `1px solid ${brand.colors.borderMid}`,
               borderRadius: 4,
               cursor: 'pointer',
             }}
@@ -139,8 +141,8 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
               left: '50%',
               transform: 'translate(-50%, -50%)',
               zIndex: 301,
-              background: '#FFFFFF',
-              border: '1px solid #E8E2D8',
+              background: brand.colors.white,
+              border: `1px solid ${brand.colors.border}`,
               borderRadius: 12,
               padding: '32px 36px',
               width: 380,
@@ -150,10 +152,10 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
           >
             <h2
               style={{
-                fontFamily: 'var(--font-cormorant)',
+                fontFamily: 'var(--font-display)',
                 fontSize: 26,
                 fontWeight: 400,
-                color: '#1A1410',
+                color: brand.colors.ink,
                 margin: '0 0 8px',
               }}
             >
@@ -161,9 +163,9 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
             </h2>
             <p
               style={{
-                fontFamily: 'var(--font-dm-sans)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 13,
-                color: '#A89880',
+                color: brand.colors.muted,
                 margin: '0 0 24px',
                 lineHeight: 1.5,
               }}
@@ -178,13 +180,13 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
                 }}
                 style={{
                   flex: 1,
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 11,
                   fontWeight: 500,
                   letterSpacing: '0.06em',
                   padding: '10px 0',
-                  background: '#1A1410',
-                  color: '#FAF8F4',
+                  background: brand.colors.primary,
+                  color: brand.colors.onDark,
                   border: 'none',
                   borderRadius: 4,
                   cursor: 'pointer',
@@ -196,14 +198,14 @@ export default function UnsavedChangesBar({ pendingChanges, onSave, onDiscard }:
                 onClick={() => setConfirmOpen(false)}
                 style={{
                   flex: 1,
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 11,
                   fontWeight: 500,
                   letterSpacing: '0.06em',
                   padding: '10px 0',
                   background: 'transparent',
-                  color: '#1A1410',
-                  border: '1px solid #D4CBBF',
+                  color: brand.colors.ink,
+                  border: `1px solid ${brand.colors.borderLight}`,
                   borderRadius: 4,
                   cursor: 'pointer',
                 }}

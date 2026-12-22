@@ -232,11 +232,9 @@ export default function NewsHeroCard({ item }: { item: NewsItem }) {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
                   borderRadius: brand.radius.pill,
-                  background: t.kind === 'brand' ? 'rgba(201,168,76,0.28)' : 'rgba(255,255,255,0.16)',
-                  color: t.kind === 'brand' ? '#F2D891' : 'rgba(255,255,255,0.92)',
+                  background: t.kind === 'brand' ? brand.colors.primary : 'rgba(255,255,255,0.16)',
+                  color: brand.colors.onDark,
                   backdropFilter: 'blur(6px)',
                   WebkitBackdropFilter: 'blur(6px)',
                 }}

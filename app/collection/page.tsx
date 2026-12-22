@@ -138,16 +138,15 @@ export default function CollectionPage() {
   return (
     <div
       className="collection-page-section"
-      style={{ padding: '0 0 120px', borderTop: `1px solid ${brand.colors.border}` }}
+      style={{ padding: '0 0 100px' }}
     >
-      <div style={{ padding: isMobile ? '24px 16px 0' : '56px 56px 0' }}>
+      <div style={{ padding: isMobile ? '24px 16px 0' : '36px 56px 0' }}>
         {isMobile ? (
           <WatchboxHeader
             title="My Collection"
-            subtitle="Your collection, wherever you go."
             summary={
               collectionWatches.length === 0
-                ? 'A virtual home for what you wear, what you want, and what’s next.'
+                ? undefined
                 : (
                   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <span style={{ whiteSpace: 'nowrap' }}>
@@ -155,17 +154,9 @@ export default function CollectionPage() {
                     </span>
                     <Link
                       href="/collection/straps"
-                      style={{
-                        marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 8,
-                        padding: '7px 7px 7px 13px', borderRadius: brand.radius.pill, textDecoration: 'none',
-                        background: brand.fit.widthBadge.bg, border: `1px solid ${brand.colors.goldLine}`,
-                        boxShadow: '0 1px 3px rgba(201,168,76,0.18)', flexShrink: 0,
-                      }}
+                      style={{ marginLeft: 'auto', color: brand.colors.primary, fontSize: 13, fontWeight: 550, textUnderlineOffset: 4, whiteSpace: 'nowrap' }}
                     >
-                      <span style={{ fontFamily: brand.font.sans, fontSize: 15, fontWeight: 700, color: brand.fit.unknown.text, letterSpacing: '0.01em', whiteSpace: 'nowrap' }}>{straps.length} straps</span>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, borderRadius: '50%', background: brand.colors.gold, color: brand.colors.ink }} aria-hidden="true">
-                        <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 5l5 5-5 5" /></svg>
-                      </span>
+                      {straps.length} {straps.length === 1 ? 'strap' : 'straps'} →
                     </Link>
                   </span>
                 )
@@ -216,7 +207,8 @@ export default function CollectionPage() {
                 gap: 12,
                 marginBottom: 20,
                 flexWrap: 'wrap',
-                paddingRight: isMobile ? 0 : 332,
+                borderBottom: `1px solid ${brand.colors.border}`,
+                padding: '4px 0',
               }}
             >
               <ViewSwitcher
@@ -239,15 +231,14 @@ export default function CollectionPage() {
                   alignItems: 'center',
                   gap: 7,
                   fontFamily: brand.font.sans,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 500,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  padding: '7px 14px',
+                  letterSpacing: 0,
+                  padding: '9px 0',
+                  minHeight: 40,
                   background: brand.colors.white,
                   color: brand.colors.muted,
-                  border: `1px solid ${brand.colors.border}`,
-                  borderRadius: brand.radius.sm,
+                  border: 'none',
                   cursor: 'pointer',
                 }}
               >
@@ -256,7 +247,7 @@ export default function CollectionPage() {
                   <line x1="10.5" y1="2.5" x2="6" y2="7" />
                   <path d="M10.5 8.5v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5a1 1 0 0 1 1-1H6" />
                 </svg>
-                Share Box
+                Share box
               </button>
               </div>
             </div>
@@ -384,7 +375,7 @@ export default function CollectionPage() {
               padding: 18,
             }}
           >
-            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
               Remove Watch
             </div>
             <div style={{ fontFamily: brand.font.serif, fontSize: 28, color: brand.colors.ink, lineHeight: 1.1, marginBottom: 8 }}>
@@ -400,8 +391,7 @@ export default function CollectionPage() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: 'transparent',
                   color: brand.colors.ink,
@@ -418,8 +408,7 @@ export default function CollectionPage() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: brand.colors.ink,
                   color: brand.colors.bg,
@@ -472,9 +461,9 @@ function CardsView({
 }) {
   return (
     <>
-      <div className="collection-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 32, alignItems: 'start' }}>
+      <div className="collection-grid" style={{ display: 'grid', gridTemplateColumns: activeWatch ? 'minmax(0, 1fr) 300px' : 'minmax(0, 1fr)', gap: 32, alignItems: 'start' }}>
         <div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18 }}>
+          <div className="collection-gallery-cards">
             {watches.map((watch, index) => (
               <div key={watch.id}>
                 <WatchCard
@@ -488,12 +477,12 @@ function CardsView({
         </div>
 
         <ResponsiveSidebarSheet active={Boolean(activeWatch)} onClose={onCloseSidebar}>
-          <WatchSidebar
+          {activeWatch && <WatchSidebar
             watch={activeWatch}
             sticky={false}
             onRequestDelete={watch => onRequestDelete(watch as ResolvedOwnedWatch)}
             onRequestEdit={watch => onRequestEdit(watch as ResolvedOwnedWatch)}
-          />
+          />}
         </ResponsiveSidebarSheet>
       </div>
     </>

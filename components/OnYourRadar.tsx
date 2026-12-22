@@ -37,11 +37,8 @@ export default function OnYourRadar() {
     <div className="radar-section" style={{ padding: '56px 56px 60px', borderTop: `1px solid ${brand.colors.borderMid}` }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 24 }}>
         <div>
-          <div style={{ fontFamily: brand.font.sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
-            Followed · {followedWatches.length} {followedWatches.length === 1 ? 'watch' : 'watches'}
-          </div>
           <h2 style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, lineHeight: 1.08, letterSpacing: '-0.005em', color: brand.colors.ink }}>
-            On Your <em style={{ fontStyle: 'italic' }}>Radar.</em>
+            Followed watches
           </h2>
         </div>
         <button
@@ -50,8 +47,6 @@ export default function OnYourRadar() {
             fontFamily: brand.font.sans,
             fontSize: brand.text.label,
             fontWeight: 600,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
             cursor: 'pointer',
             color: brand.colors.goldDeep,
             background: 'none',
@@ -82,28 +77,25 @@ export default function OnYourRadar() {
               scrollSnapAlign: 'start',
               flex: '0 0 226px',
               background: brand.colors.white,
-              border: `1px solid ${brand.colors.border}`,
-              borderRadius: 14,
+              borderBottom: `1px solid ${brand.colors.border}`,
               overflow: 'hidden',
               cursor: 'pointer',
               transition: cardTransition,
             }}
             onMouseEnter={event => {
               event.currentTarget.style.borderColor = brand.colors.borderLight
-              event.currentTarget.style.boxShadow = '0 10px 28px rgba(26,20,16,0.10)'
-              if (!prefersReducedMotion) event.currentTarget.style.transform = 'translateY(-3px)'
+
             }}
             onMouseLeave={event => {
               event.currentTarget.style.borderColor = brand.colors.border
-              event.currentTarget.style.boxShadow = 'none'
-              event.currentTarget.style.transform = 'translateY(0)'
+
             }}
           >
             <div
               style={{
                 position: 'relative',
                 aspectRatio: '1 / 1',
-                background: 'linear-gradient(160deg, #FBF8F3, #F1EADF)',
+                background: brand.colors.paper,
                 display: 'grid',
                 placeItems: 'center',
                 padding: 18,
@@ -124,7 +116,7 @@ export default function OnYourRadar() {
               />
             </div>
             <div style={{ padding: '16px 16px 18px' }}>
-              <div style={{ fontFamily: brand.font.sans, fontSize: brand.text.labelSm, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.muted }}>
+              <div style={{ fontFamily: brand.font.sans, fontSize: brand.text.labelSm, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                 {watch.brand}
               </div>
               <div style={{ fontFamily: brand.font.serif, fontSize: brand.text.cardTitle, lineHeight: 1.12, color: brand.colors.ink, margin: '5px 0 4px' }}>
@@ -137,7 +129,7 @@ export default function OnYourRadar() {
                 <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.price, fontWeight: 600, color: brand.colors.goldDeep, fontVariantNumeric: 'tabular-nums' }}>
                   {fmt(watch.estimatedValue)}
                 </span>
-                <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.labelSm, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.faint }}>
+                <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.labelSm, letterSpacing: 0, color: brand.colors.faint }}>
                   Market
                 </span>
               </div>

@@ -140,7 +140,7 @@ export default function ServiceRoomPage() {
   const Layout = { agenda: HubAgenda, ledger: HubLedger, gallery: HubGallery }[layout]
 
   const subtitle = screen === 'empty'
-    ? 'Service dates, papers, and lifetime upkeep, kept in one place.'
+    ? 'Track service dates and the cost of maintaining your watches.'
     : screen === 'convert'
       ? `${watches.length} ${watches.length === 1 ? 'piece' : 'pieces'} in the box. None have a schedule yet.`
       : 'Every service, document, and cost for your collection.'
@@ -151,7 +151,6 @@ export default function ServiceRoomPage() {
         {/* header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, marginBottom: 26, flexWrap: 'wrap' }}>
           <div>
-            <div style={{ ...masthead.eyebrow, marginBottom: 10 }}>Maintenance &amp; provenance</div>
             <h1 style={masthead.title}>
               The Service Room
             </h1>
@@ -187,7 +186,7 @@ export default function ServiceRoomPage() {
                 <span style={{ flex: 1, fontFamily: sans, fontSize: 13.5, color: brand.colors.ink }}>
                   <b style={{ fontWeight: 600 }}>{needsSchedule} {needsSchedule === 1 ? 'piece' : 'pieces'}</b> {needsSchedule === 1 ? "doesn't" : "don't"} have a service schedule yet — running on an estimate.
                 </span>
-                <span style={{ fontFamily: sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.goldDeep, display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>
                   Set up <span aria-hidden>→</span>
                 </span>
               </button>
@@ -284,7 +283,7 @@ function SummaryStrip({ watches, now, isMobile }: { watches: ServiceWatch[]; now
       meta: attention.length ? 'overdue or due soon' : 'all on track',
       accent: attention.length ? brand.serviceStatus.due.fg : brand.serviceStatus.ok.fg,
     },
-    { label: 'Lifetime upkeep', value: formatCost(totalCents), meta: 'across all records', accent: brand.colors.gold },
+    { label: 'Lifetime upkeep', value: formatCost(totalCents), meta: 'across all records', accent: brand.colors.primary },
   ]
 
   return (

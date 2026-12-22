@@ -7,46 +7,6 @@ import { usePrefersReducedMotion } from '@/components/collection/useResponsiveSt
 import { formatRelativeDate } from '@/lib/relativeDate'
 import type { NewsItem } from '@/types/news'
 
-// Fallback when /api/news is unreachable so the homepage never looks broken.
-const FALLBACK_ARTICLES: NewsItem[] = [
-  {
-    id: 'fb-1',
-    source: 'Hodinkee',
-    title: 'The New Rolex Submariner: Every Change, Explained',
-    excerpt: "Every update to Rolex's most iconic sports watch, and what it means for collectors.",
-    url: 'https://hodinkee.com',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(),
-    tags: { brands: ['Rolex'], references: ['Submariner'], categories: ['new-release'] },
-  },
-  {
-    id: 'fb-2',
-    source: 'Fratello',
-    title: "Why the Royal Oak's Value Story Is Far From Over",
-    excerpt: 'Market corrections notwithstanding, the AP Royal Oak remains one of the most resilient references.',
-    url: 'https://fratellowatches.com',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 4).toISOString(),
-    tags: { brands: ['Audemars Piguet'], references: ['Royal Oak'], categories: ['market'] },
-  },
-  {
-    id: 'fb-3',
-    source: 'Monochrome',
-    title: 'Patek Philippe Nautilus: A Complete Reference Guide',
-    excerpt: 'From the original 3700 to the final 5711. Every Nautilus reference has its own story.',
-    url: 'https://monochrome-watches.com',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 6).toISOString(),
-    tags: { brands: ['Patek Philippe'], references: ['Nautilus', '5711'], categories: ['history'] },
-  },
-  {
-    id: 'fb-4',
-    source: 'Worn & Wound',
-    title: 'Five Underrated GMTs Under $2,000',
-    excerpt: 'The travel watch is having a moment. Five under-the-radar picks you can actually buy.',
-    url: 'https://wornandwound.com',
-    publishedAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 8).toISOString(),
-    tags: { brands: [], references: ['GMT-Master'], categories: ['review'] },
-  },
-]
-
 export default function FeaturesSection() {
   const [articles, setArticles] = useState<NewsItem[] | null>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -62,13 +22,12 @@ export default function FeaturesSection() {
       })
       .then((data) => {
         if (!alive) return
-        setArticles(Array.isArray(data) && data.length ? data : FALLBACK_ARTICLES)
+        setArticles(Array.isArray(data) && data.length ? data : [])
       })
       .catch((err) => {
         if (!alive) return
         if ((err as { name?: string }).name === 'AbortError') return
-        console.warn('[features] news fetch failed, using fallback', err)
-        setArticles(FALLBACK_ARTICLES)
+        setArticles([])
       })
 
     return () => {
@@ -100,31 +59,18 @@ export default function FeaturesSection() {
         }
       `}</style>
       <header style={{ marginBottom: 44 }}>
-        <div
-          style={{
-            fontFamily: brand.font.sans,
-            fontSize: brand.text.label,
-            fontWeight: 600,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: brand.colors.muted,
-            marginBottom: 14,
-          }}
-        >
-          From the Watch World
-        </div>
         <h2
           style={{
             margin: 0,
             fontFamily: brand.font.serif,
             fontSize: brand.text.h2,
-            fontWeight: 400,
+            fontWeight: 500,
             lineHeight: 1.08,
             letterSpacing: '-0.005em',
             color: brand.colors.ink,
           }}
         >
-          What Collectors <em style={{ fontStyle: 'italic' }}>Are Reading.</em>
+          From the watch world
         </h2>
       </header>
 
@@ -134,7 +80,7 @@ export default function FeaturesSection() {
           <FeaturedSkeleton />
         ) : featured ? (
           <FeaturedStory item={featured} />
-        ) : null}
+        ) : <p style={{ color: brand.colors.muted, lineHeight: 1.6 }}>Latest stories are temporarily unavailable. Browse the news page for more.</p>}
 
         {/* Side list (right) */}
         <div
@@ -164,8 +110,7 @@ export default function FeaturesSection() {
               fontFamily: brand.font.sans,
               fontSize: brand.text.label,
               fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.goldDeep,
               textDecoration: 'none',
               display: 'inline-flex',
@@ -265,33 +210,13 @@ function FeaturedStory({ item }: { item: NewsItem }) {
             ◷
           </div>
         )}
-        {/* Featured pill */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 16,
-            left: 16,
-            padding: '7px 13px',
-            background: brand.colors.ink,
-            borderRadius: brand.radius.pill,
-            fontFamily: brand.font.sans,
-            fontSize: brand.text.labelSm,
-            fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: brand.colors.bg,
-          }}
-        >
-          Featured
-        </div>
       </div>
       <div
         style={{
           fontFamily: brand.font.sans,
           fontSize: brand.text.label,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.muted,
           marginBottom: 10,
         }}
@@ -414,8 +339,7 @@ function SideRow({
             fontFamily: brand.font.sans,
             fontSize: brand.text.labelSm,
             fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.muted,
             marginBottom: 6,
           }}

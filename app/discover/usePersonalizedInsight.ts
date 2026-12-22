@@ -37,7 +37,7 @@ type Args = {
   enabled: boolean
 }
 
-const CACHE_KEY = 'vwb-discover-personalize'
+const CACHE_KEY = 'vwb-discover-personalize-v2'
 
 type CacheEntry = { hash: string; generatedAt: number; payload: Payload }
 

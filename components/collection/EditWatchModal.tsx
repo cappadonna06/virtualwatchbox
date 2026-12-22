@@ -45,8 +45,7 @@ const labelStyle: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 600,
-  letterSpacing: '0.12em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
   marginBottom: 6,
 }
@@ -191,8 +190,7 @@ export default function EditWatchModal({ watch, onClose, onSave }: Props) {
                 fontFamily: brand.font.sans,
                 fontSize: 11,
                 fontWeight: 600,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 color: brand.colors.muted,
                 marginBottom: 4,
               }}
@@ -204,8 +202,7 @@ export default function EditWatchModal({ watch, onClose, onSave }: Props) {
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 500,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 color: brand.colors.goldDeep,
               }}
             >
@@ -286,8 +283,7 @@ export default function EditWatchModal({ watch, onClose, onSave }: Props) {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   color: brand.colors.muted,
                 }}
               >
@@ -445,8 +441,7 @@ export default function EditWatchModal({ watch, onClose, onSave }: Props) {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: 'transparent',
               color: brand.colors.ink,
@@ -464,8 +459,7 @@ export default function EditWatchModal({ watch, onClose, onSave }: Props) {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: brand.colors.ink,
               color: brand.colors.bg,

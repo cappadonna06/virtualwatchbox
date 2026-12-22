@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 // stay dormant until a downgrade, and new rows are written under the new
 // version. Keep in sync with INSIGHT_PROMPT_VERSION in lib/discover.ts if you
 // add one there for the client-side hash.
-const PROMPT_VERSION = 1
+const PROMPT_VERSION = 2
 
 type CollectionLine = {
   brand: string
@@ -54,16 +54,14 @@ type Payload = {
 }
 
 const SYSTEM_PROMPT = [
-  'You are a watch editor at Virtual Watchbox, a luxury-tech app for serious collectors.',
-  'Voice: sophisticated, dry, observant. Like a confident bylined column — not a marketing email.',
-  'Avoid clichés. Never use: timepiece, ticker, horological, "stunning", "exquisite", "the perfect watch", exclamation points, em-dash-as-drama.',
-  'CRITICAL: do not anthropomorphize the collection. A collection does not "own", "deserve", "want", or "yearn for" anything — the COLLECTOR (you / your rotation / your box) does. Do not use "gap", "hole", "fill", "holes in your box", "fills the gap", "void". Prefer: "absence", "missing register", "unclaimed slot", "chapter you haven\'t opened", "anchor your rotation is missing".',
-  'Prefer specifics over flourish. Reference materials, dial colors, complications, eras when grounded in the collection.',
-  'Output VALID JSON only. No prose around it. No markdown fences. Exactly: {"read":"...","leadInsight":"...","upgradeRationales":{"<fromId>|<toId>":"..."}}.',
-  'Field constraints:',
-  '- "read": a single short editorial phrase, 5–12 words, lowercase-first-word style. Describes the collection\'s character. No trailing period.',
-  '- "leadInsight": ONE sentence, 18–28 words total. Explain why the missing register matters in THIS collection. Reference ONE watch the user owns by short name. Do NOT restate the headline; do NOT name the lead pick; do NOT mention the type-name again if it\'s already in the headline. End with a period.',
-  '- "upgradeRationales": for EACH pair, one sentence (12–22 words) keyed by "<fromId>|<toId>". Name the move specifically: reference the upgrade\'s brand-family, complication, finishing, or movement story. Avoid generic "preserves your slot" boilerplate. Each rationale MUST be distinct from the others.',
+  'Write concise, factual watch recommendations for Virtual Watchbox collectors, from affordable everyday watches to rare independents.',
+  'Use a knowledgeable, straightforward voice. Treat the watches and the collector’s taste with equal respect at every price. Do not prescribe what a collection must contain or assume the collector wants a more expensive watch.',
+  'Use only supplied facts about watches and the collection. Do not invent movements, materials, performance, rarity, resale value, heritage or reasons based on facts you were not given.',
+  'Avoid slogans, em dashes, sales language, superlatives, metaphors and phrases such as elevate, round out, missing register, chapter, claim, iconic, timepiece or perfect watch.',
+  'Return valid JSON only, exactly: {"read":"","leadInsight":"","upgradeRationales":{"<fromId>|<toId>":""}}.',
+  'read: One short sentence identifying a factual pattern in the collection (brand, type, or dial color), or empty when the available data does not support a useful observation.',
+  'leadInsight: One brief sentence explaining a concrete reason to consider the supplied recommendation given the watches already owned. Mention the existing watch or collection fact where useful, with no repeated headline. Empty if there is no meaningful evidence.',
+  'upgradeRationales: For each supplied pair, one brief sentence describing a specific difference supported by the supplied facts. Empty if only speculative quality or prestige would distinguish the two. Preserve the exact pair key.',
 ].join(' ')
 
 function compactCollection(c: CollectionLine[]): string {
@@ -209,14 +207,14 @@ export async function POST(req: Request) {
   }
 
   const gapLine = body.gap
-    ? `The collection is missing a "${body.gap.type}" (gap label: "${body.gap.gapLabel}").`
-    : 'No specific missing register identified — speak to the collection\'s overall character.'
+    ? `The collection includes no watch categorized as "${body.gap.type}".`
+    : 'No specific category has been identified.'
   const leadValueBit = body.leadPick?.value ? ` ~${fmtUsd(body.leadPick.value)}` : ''
   const leadLine = body.leadPick
-    ? `The deterministic lead pick is: ${body.leadPick.brand} ${body.leadPick.model} (${body.leadPick.reference}, a ${body.leadPick.type}${leadValueBit}). Do not name it in "leadInsight" — explain the absence, not the pick.`
+    ? `The deterministic lead pick is: ${body.leadPick.brand} ${body.leadPick.model} (${body.leadPick.reference}, a ${body.leadPick.type}${leadValueBit}). Explain what makes this watch relevant using the facts supplied.`
     : ''
   const priceLine = body.priceTarget
-    ? `Price context: the collection's median value is roughly ${fmtUsd(body.priceTarget)}. The pick sits in that band on purpose — leadInsight should sound like a peer recommendation, not a stretch grail.`
+    ? `Selection price target: ${fmtUsd(body.priceTarget)}. The supplied price is an estimate.`
     : ''
   const brandReadHint = body.brandRead
     ? `Rules-based read for reference (improve on this, don't echo it): "${body.brandRead}"`

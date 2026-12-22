@@ -73,8 +73,7 @@ const metaLabel: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: '0.12em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -83,10 +82,10 @@ const btnPrimary: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: '0.08em',
+  letterSpacing: 0,
   padding: '9px 18px',
-  background: brand.colors.ink,
-  color: brand.colors.bg,
+  background: brand.colors.primary,
+  color: brand.colors.onDark,
   border: 'none',
   borderRadius: brand.radius.btn,
   cursor: 'pointer',
@@ -99,7 +98,7 @@ const btnSecondary: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: '0.08em',
+  letterSpacing: 0,
   padding: '9px 18px',
   background: 'transparent',
   color: brand.colors.ink,
@@ -161,15 +160,9 @@ export default function WatchSidebar({
 
   if (!watch) {
     return (
-      <div style={{ ...panelStyle, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 400 }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ ...metaLabel, marginBottom: 10 }}>
-            Select a Watch
-          </div>
-          <div style={{ fontFamily: brand.font.serif, fontSize: 18, color: brand.colors.borderLight }}>
-            Click any slot to view details
-          </div>
-        </div>
+      <div style={{ ...panelStyle, background: 'transparent', border: 0, boxShadow: 'none', minHeight: 220, borderTop: `1px solid ${brand.colors.border}`, padding: '24px 0' }}>
+        <h3 style={{ margin: 0, fontFamily: brand.font.serif, fontSize: 24, fontWeight: 500 }}>Watch details</h3>
+        <p style={{ fontSize: 14, lineHeight: 1.6, margin: '10px 0 0', color: brand.colors.muted }}>Select a watch in your box to see its reference, value and records.</p>
       </div>
     )
   }
@@ -253,7 +246,7 @@ export default function WatchSidebar({
         )}
       </div>
 
-      <div style={{ position: 'relative', width: 160, maxWidth: '100%', margin: '0 auto 16px', aspectRatio: '1/1' }}>
+      <div className="watch-sidebar-photo" style={{ position: 'relative', width: 160, maxWidth: '100%', margin: '0 auto 16px', aspectRatio: '1/1' }}>
         <WatchImageOrDial
           watch={watch}
           fill
@@ -270,7 +263,7 @@ export default function WatchSidebar({
       </div>
 
       <div style={{ ...metaLabel, marginBottom: 4 }}>
-        {watch.brand.toUpperCase()}
+        {watch.brand}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 3 }}>
         {isOwnedWatch ? (

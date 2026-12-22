@@ -359,7 +359,7 @@ function AdminCatalogPageInner() {
         <p style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted }}>
           Sign in to access the catalog manager.
         </p>
-        <Link href="/auth" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.gold }}>Sign in →</Link>
+        <Link href="/auth" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.goldDeep }}>Sign in →</Link>
       </div>
     )
   }
@@ -370,7 +370,7 @@ function AdminCatalogPageInner() {
         <p style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted }}>
           You don&apos;t have access to the catalog manager.
         </p>
-        <Link href="/" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.gold }}>← Home</Link>
+        <Link href="/" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.goldDeep }}>← Home</Link>
       </div>
     )
   }
@@ -593,7 +593,7 @@ function AdminCatalogPageInner() {
               <p style={{ margin: '0 0 8px', fontFamily: brand.font.serif, fontSize: 22, color: brand.colors.ink }}>
                 {importDone} watches imported
               </p>
-              <button onClick={() => { setImportDone(null); setView('list') }} style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.gold, background: 'none', border: 'none', cursor: 'pointer' }}>
+              <button onClick={() => { setImportDone(null); setView('list') }} style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.goldDeep, background: 'none', border: 'none', cursor: 'pointer' }}>
                 View catalog →
               </button>
             </div>
@@ -760,7 +760,7 @@ function AdminCatalogPageInner() {
                     </div>
                   </td>
                   <td style={{ padding: '10px 14px' }}>
-                    <div style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.gold, marginBottom: 2 }}>{w.brand}</div>
+                    <div style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 2 }}>{w.brand}</div>
                     <div style={{ fontFamily: brand.font.serif, fontSize: 17, color: brand.colors.ink, lineHeight: 1.1 }}>{w.model}</div>
                   </td>
                   <td style={{ padding: '10px 14px', color: brand.colors.muted }}>{w.reference}</td>
@@ -826,7 +826,7 @@ function AdminCatalogPageInner() {
                       )}
                       <Link
                         href={`/admin/images?watchId=${w.id}`}
-                        style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.gold, textDecoration: 'none', letterSpacing: '0.02em' }}
+                        style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.goldDeep, textDecoration: 'none', letterSpacing: '0.02em' }}
                       >
                         {hasImage ? '→ Replace' : '→ Upload'}
                       </Link>

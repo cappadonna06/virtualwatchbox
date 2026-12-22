@@ -16,7 +16,7 @@ function AnimatedCurrency({ value, prefix }: { value: number; prefix?: string })
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const reduce = useReducedMotion()
-  const [display, setDisplay] = useState(() => fmt(0))
+  const [display, setDisplay] = useState(() => fmt(value))
 
   useEffect(() => {
     if (reduce) {
@@ -83,7 +83,7 @@ function DialSwatch({ hex, light, size = 22 }: { hex: string; light?: boolean; s
 const SUCCESS_GREEN = '#2D6A2D'
 const SUCCESS_BG = '#E8F4E8'
 const LOSS_RED = '#8A2020'
-const GOLD_TINT_BG = 'rgba(201,168,76,0.10)'
+const GOLD_TINT_BG = brand.colors.primarySoft
 const GOLD_TINT_TEXT = '#8A6A10'
 
 function matchDialColor(raw: string): string | null {
@@ -106,8 +106,7 @@ const microLabel = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 500,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase' as const,
+
   color: brand.colors.muted,
 }
 
@@ -136,43 +135,9 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
 
   if (watches.length === 0 && mode === 'collection') {
     return (
-      <section style={{ scrollMarginTop: 80 }}>
-        <div
-          style={{
-            background: brand.colors.slot,
-            border: `1px solid ${brand.colors.border}`,
-            borderRadius: brand.radius.xl,
-            padding: '36px 28px',
-            textAlign: 'center',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: brand.font.serif,
-              fontSize: 26,
-              fontWeight: 400,
-              lineHeight: 1.15,
-              color: brand.colors.ink,
-              margin: '0 0 8px',
-            }}
-          >
-            Stats unlock with your first watch.
-          </h2>
-          <p
-            style={{
-              fontFamily: brand.font.sans,
-              fontSize: 12,
-              color: brand.colors.muted,
-              margin: 0,
-              lineHeight: 1.55,
-              maxWidth: 460,
-              marginLeft: 'auto',
-              marginRight: 'auto',
-            }}
-          >
-            Portfolio value, dial colors, types, complications, and brand breakdown will populate as you build.
-          </p>
-        </div>
+      <section style={{ scrollMarginTop: 80, borderTop: `1px solid ${brand.colors.border}`, padding: '24px 0' }}>
+        <h2 style={{ fontFamily: brand.font.serif, fontSize: 25, fontWeight: 500, margin: 0 }}>Collection statistics</h2>
+        <p style={{ color: brand.colors.muted, fontSize: 14, margin: '8px 0 0' }}>Add watches to see value, brands and watch types.</p>
       </section>
     )
   }
@@ -204,11 +169,11 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
               margin: 0,
             }}
           >
-            {mode === 'playground' ? 'Box Stats' : 'Collection Stats'}
+            {mode === 'playground' ? 'Box stats' : 'Collection stats'}
           </h2>
         </div>
 
-        <ModeTogglePill view={view} setView={setView} />
+        <StatsViewSwitcher view={view} setView={setView} />
       </div>
 
       <PortfolioValueRow watches={watches} mode={mode} />
@@ -222,7 +187,7 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
   )
 }
 
-function ModeTogglePill({
+function StatsViewSwitcher({
   view,
   setView,
 }: {
@@ -234,11 +199,8 @@ function ModeTogglePill({
       role="tablist"
       style={{
         display: 'inline-flex',
-        gap: 4,
-        background: brand.colors.ink,
-        borderRadius: brand.radius.circle,
-        padding: 4,
-        boxShadow: '0 2px 10px rgba(26,20,16,0.10)',
+        gap: 20,
+        borderBottom: `1px solid ${brand.colors.border}`,
       }}
     >
       {(['overview', 'graphical'] as const).map(v => {
@@ -251,17 +213,16 @@ function ModeTogglePill({
             onClick={() => setView(v)}
             style={{
               fontFamily: brand.font.sans,
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: '0.10em',
-              textTransform: 'uppercase',
-              padding: '8px 20px',
-              borderRadius: brand.radius.circle,
+              fontSize: 13,
+              fontWeight: active ? 600 : 450,
+              padding: '12px 0',
+              minHeight: 40,
               border: 'none',
+              borderBottom: `2px solid ${active ? brand.colors.primary : 'transparent'}`,
               cursor: 'pointer',
-              background: active ? brand.colors.bg : 'transparent',
-              color: active ? brand.colors.ink : 'rgba(250,248,244,0.55)',
-              transition: `background ${brand.transition.fast}, color ${brand.transition.fast}`,
+              background: 'transparent',
+              color: active ? brand.colors.ink : brand.colors.muted,
+              transition: `border-color ${brand.transition.fast}, color ${brand.transition.fast}`,
             }}
           >
             {v === 'overview' ? 'Overview' : 'Graphical'}
@@ -292,10 +253,8 @@ function PortfolioValueRow({ watches, mode }: { watches: Props['watches']; mode:
   return (
     <div
       style={{
-        background: brand.colors.slot,
-        border: `1px solid ${brand.colors.border}`,
-        borderRadius: brand.radius.xl,
-        padding: '20px 24px',
+        borderBlock: `1px solid ${brand.colors.border}`,
+        padding: '24px 0',
         display: 'flex',
         flexWrap: 'wrap',
         gap: 24,
@@ -500,8 +459,7 @@ function RevealToggle({
         fontFamily: brand.font.sans,
         fontSize: 12,
         fontWeight: 500,
-        letterSpacing: '0.10em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
         background: 'transparent',
         border: 'none',
         cursor: 'pointer',
@@ -731,7 +689,7 @@ function GraphicalView({ watches, isMobile }: { watches: Props['watches']; isMob
                     style={{
                       width: `${(value / max) * 100}%`,
                       height: '100%',
-                      background: 'linear-gradient(90deg, #C9A84C 0%, #B89535 100%)',
+                      background: brand.colors.primary,
                       borderRadius: 3,
                       transition: 'width 0.4s ease',
                     }}

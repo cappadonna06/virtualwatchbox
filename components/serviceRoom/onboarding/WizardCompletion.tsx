@@ -21,7 +21,7 @@ export function WizardCompletion({ watches, now }: { watches: ServiceWatch[]; no
         <span style={{ width: 52, height: 52, borderRadius: brand.radius.circle, background: brand.serviceStatus.ok.bg, display: 'grid', placeItems: 'center', marginBottom: 4 }}>
           <Icon name="check" size={24} color={brand.serviceStatus.ok.fg} />
         </span>
-        <div style={{ fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.serviceStatus.ok.fg }}>All set</div>
+        <div style={{ fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: 0, color: brand.serviceStatus.ok.fg }}>All set</div>
         <h3 style={{ fontFamily: serif, fontSize: 30, fontWeight: 400, color: brand.colors.ink, margin: 0 }}>Your schedule is live</h3>
         <p style={{ fontFamily: sans, fontSize: brand.text.body, color: brand.colors.muted, margin: 0, maxWidth: '40ch' }}>Every piece has a next-service date. We&apos;ll keep it current.</p>
       </div>
@@ -33,7 +33,7 @@ export function WizardCompletion({ watches, now }: { watches: ServiceWatch[]; no
             <div key={sw.watch.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 16px', borderTop: i > 0 ? `1px solid ${brand.colors.border}` : 'none' }}>
               <WatchShot watch={sw.watch} size={56} shadow="0 4px 10px rgba(26,20,16,0.18)" />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.goldDeep }}>{sw.watch.brand}</div>
+                <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep }}>{sw.watch.brand}</div>
                 <div style={{ fontFamily: serif, fontSize: 18, fontWeight: 400, color: brand.colors.ink, lineHeight: 1.15 }}>{sw.watch.model}</div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, flexShrink: 0 }}>

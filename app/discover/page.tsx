@@ -3,6 +3,7 @@
 import { useMemo } from 'react'
 import type { CatalogWatch, WatchType } from '@/types/watch'
 import { brand } from '@/lib/brand'
+import { renderableWatches } from '@/lib/renderableWatches'
 import { useAuth } from '@/lib/auth/AuthProvider'
 import { useCollectionSession } from '@/app/collection/CollectionSessionProvider'
 import { useWatchImages } from '@/lib/watchImages/WatchImagesProvider'
@@ -81,7 +82,8 @@ export default function DiscoverPage() {
   // the curated static seed when the Supabase load hasn't completed (SSR,
   // first paint) or when the load fails, so consumers can treat this as
   // "always populated."
-  const { allWatches: catalogWatches } = useCatalog()
+  const { allWatches } = useCatalog()
+  const catalogWatches = allWatches.length ? allWatches : renderableWatches
   const isGuest = !user
 
   const hasImage = useMemo(
@@ -270,10 +272,10 @@ export default function DiscoverPage() {
   // anchor resolves) regardless of auth/collection state.
   const sections = useMemo(() => {
     const out: { id: string; label: string }[] = []
-    if (showLead) out.push({ id: 'lead', label: 'Lead' })
-    if (showUpgrade) out.push({ id: 'upgrade', label: 'Upgrade' })
+    if (showLead) out.push({ id: 'lead', label: 'Featured watch' })
+    if (showUpgrade) out.push({ id: 'upgrade', label: 'Alternatives' })
     if (showTargets) out.push({ id: 'targets', label: 'Targets' })
-    out.push({ id: 'next-slot', label: 'Next Slot' })
+    out.push({ id: 'next-slot', label: 'More watches' })
     if (showStraps) out.push({ id: 'straps', label: 'Straps' })
     out.push({ id: 'news', label: 'News' })
     return out.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') }))
@@ -293,7 +295,7 @@ export default function DiscoverPage() {
 
   const firstName = personalized ? profileDisplayName() : null
   const bylineLeft = isGuest
-    ? 'Editor’s curation'
+    ? 'Catalog picks'
     : (firstName ? `For ${firstName}` : genericByline())
 
   return (
@@ -310,9 +312,9 @@ export default function DiscoverPage() {
       {leadWatch && (
         <CompleteTheBoxLead
           watch={leadWatch}
-          gapLabel={personalized ? (boxInsight?.missingType ?? 'This week') : 'Editor\'s Choice'}
+          gapLabel={personalized ? (boxInsight?.missingType ?? 'This week') : 'Catalog pick'}
           gapType={boxInsight?.missingType ?? null}
-          insight={leadInsight || `A ${(boxInsight?.missingType ?? 'next pick').toLowerCase()} would round out the box.`}
+          insight={leadInsight}
           personalized={personalized}
           refreshSeedKey={heroSeedKey}
         />

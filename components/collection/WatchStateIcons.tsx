@@ -111,7 +111,7 @@ export function IntentBadge({
         borderRadius: brand.radius.pill,
         background: brand.colors.slot,
         border: `1px solid ${brand.colors.goldLine}`,
-        color: brand.colors.gold,
+        color: brand.colors.goldDeep,
         boxShadow: brand.shadow.xs,
         whiteSpace: 'nowrap',
       }}
@@ -123,10 +123,9 @@ export function IntentBadge({
         <span
           style={{
             fontFamily: brand.font.sans,
-            fontSize: compact ? 8 : 9,
+            fontSize: compact ? 11 : 12,
             fontWeight: 600,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             lineHeight: 1,
           }}
         >

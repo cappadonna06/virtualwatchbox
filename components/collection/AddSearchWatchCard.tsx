@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import type { CatalogWatch } from '@/types/watch'
 import { brand } from '@/lib/brand'
 import { dialColorToHex } from '@/lib/dialColors'
@@ -32,42 +32,26 @@ type Props = {
 }
 
 export default function AddSearchWatchCard({ watch, dest = null, boxId = null }: Props) {
-  const router = useRouter()
   const { isInCollection } = useCollectionSession()
   const { getImageUrl } = useWatchImages()
   const inCollection = isInCollection(watch.id)
   const watchHasImage = !!(getImageUrl(watch.id) || watch.imageUrl)
 
   return (
-    <div
-      onClick={() => router.push(buildAddDetailHref(watch.id, { dest, boxId }))}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = brand.colors.goldLine }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = brand.colors.border }}
-      style={{
-        position: 'relative',
-        background: brand.colors.white,
-        border: `1px solid ${brand.colors.border}`,
-        borderRadius: brand.radius.xl,
-        overflow: 'hidden',
-        cursor: 'pointer',
-        transition: 'border-color 0.15s',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+    <article style={{ position: 'relative', background: brand.colors.white, borderBottom: `1px solid ${brand.colors.border}`, display: 'flex', flexDirection: 'column' }}>
       <WatchStateControl
         catalogWatchId={watch.id}
         source="add_flow"
         size="sm"
         placement="top-right"
       />
+      <Link href={buildAddDetailHref(watch.id, { dest, boxId })} style={{ color: brand.colors.ink, textDecoration: 'none', display: 'block' }}>
       <div
         style={{
           position: 'relative',
           width: '100%',
           aspectRatio: '4 / 3',
-          background: brand.colors.bg,
-          borderBottom: `1px solid ${brand.colors.border}`,
+          background: brand.colors.paper,
         }}
       >
         <WatchImageOrDial
@@ -78,11 +62,11 @@ export default function AddSearchWatchCard({ watch, dest = null, boxId = null }:
           imageStyle={{ objectFit: 'contain', padding: 14 }}
         />
       </div>
-      <div style={{ padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep }}>
+      <div style={{ padding: '12px 0 18px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 13, fontWeight: 600, color: brand.colors.primary }}>
           {watch.brand}
         </div>
-        <div style={{ fontFamily: brand.font.serif, fontSize: 20, fontWeight: 400, lineHeight: 1.1, color: brand.colors.ink }}>
+        <div style={{ fontFamily: brand.font.serif, fontSize: 20, fontWeight: 500, lineHeight: 1.1, color: brand.colors.ink }}>
           {watch.model}
         </div>
         <div style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -109,22 +93,23 @@ export default function AddSearchWatchCard({ watch, dest = null, boxId = null }:
           </span>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             {!watchHasImage && (
-              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 7px', borderRadius: brand.radius.pill, border: `1px solid ${brand.colors.border}`, color: brand.colors.muted, fontStyle: 'italic' }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 7px', borderRadius: brand.radius.pill, border: `1px solid ${brand.colors.border}`, color: brand.colors.muted }}>
                 no photo
               </span>
             )}
             {inCollection ? (
-              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 8px', borderRadius: brand.radius.pill, background: '#E8F4E8', color: '#2D6A2D' }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 8px', borderRadius: brand.radius.pill, background: brand.status.owned.bg, color: brand.status.owned.text }}>
                 In Collection
               </span>
             ) : (
-              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 8px', borderRadius: brand.radius.pill, background: brand.colors.ink, color: brand.colors.bg }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 11, padding: '2px 8px', borderRadius: brand.radius.pill, color: brand.colors.muted }}>
                 {watch.watchType}
               </span>
             )}
           </div>
         </div>
       </div>
-    </div>
+      </Link>
+    </article>
   )
 }

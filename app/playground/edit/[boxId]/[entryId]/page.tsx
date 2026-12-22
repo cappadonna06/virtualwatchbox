@@ -168,19 +168,18 @@ export default function EditPlaygroundWatchPage() {
           marginBottom: 14,
           cursor: 'pointer',
           color: '#A89880',
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 11,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
         }}
       >
         ← Back to Playground
       </button>
 
-      <h1 style={{ fontFamily: 'var(--font-cormorant)', fontSize: 32, fontWeight: 400, color: '#1A1410', margin: '0 0 6px' }}>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 400, color: '#1A1410', margin: '0 0 6px' }}>
         Edit Playground Watch
       </h1>
-      <p style={{ margin: '0 0 24px', fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: '#A89880' }}>
+      <p style={{ margin: '0 0 24px', fontFamily: 'var(--font-ui)', fontSize: 14, color: '#A89880' }}>
         Update this watch for <span style={{ color: '#1A1410' }}>{activeBox.name}</span> only.
       </p>
 
@@ -195,19 +194,19 @@ export default function EditPlaygroundWatchPage() {
               dialSize={120}
             />
           </div>
-          <div style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', color: brand.colors.goldDeep, fontFamily: 'var(--font-dm-sans)' }}>
+          <div style={{ fontSize: 12, letterSpacing: 0, color: brand.colors.goldDeep, fontFamily: 'var(--font-ui)' }}>
             {previewWatch.brand}
           </div>
-          <div style={{ fontSize: 26, fontFamily: 'var(--font-cormorant)', color: '#1A1410', marginTop: 4, lineHeight: 1.1 }}>
+          <div style={{ fontSize: 26, fontFamily: 'var(--font-display)', color: '#1A1410', marginTop: 4, lineHeight: 1.1 }}>
             {previewWatch.model}
           </div>
-          <div style={{ fontSize: 12, color: '#A89880', fontFamily: 'var(--font-dm-sans)', marginTop: 4 }}>
+          <div style={{ fontSize: 12, color: '#A89880', fontFamily: 'var(--font-ui)', marginTop: 4 }}>
             Ref. {previewWatch.reference}
           </div>
-          <div style={{ fontSize: 12, color: '#A89880', fontFamily: 'var(--font-dm-sans)', marginTop: 8 }}>
+          <div style={{ fontSize: 12, color: '#A89880', fontFamily: 'var(--font-ui)', marginTop: 8 }}>
             {previewWatch.caseMaterial} · {previewWatch.dialColor} · {previewWatch.caseSizeMm}mm
           </div>
-          <div style={{ fontSize: 22, fontFamily: 'var(--font-cormorant)', color: '#1A1410', marginTop: 14 }}>
+          <div style={{ fontSize: 22, fontFamily: 'var(--font-display)', color: '#1A1410', marginTop: 14 }}>
             {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(previewWatch.estimatedValue)}
           </div>
         </div>
@@ -273,11 +272,10 @@ export default function EditPlaygroundWatchPage() {
             <button
               onClick={() => router.push(`/playground?boxId=${activeBox.id}&entryId=${activeEntry.id}`)}
               style={{
-                fontFamily: 'var(--font-dm-sans)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 11,
                 fontWeight: 500,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 padding: '10px 12px',
                 background: 'transparent',
                 color: '#1A1410',
@@ -291,14 +289,13 @@ export default function EditPlaygroundWatchPage() {
             <button
               onClick={handleSave}
               style={{
-                fontFamily: 'var(--font-dm-sans)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 11,
                 fontWeight: 600,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 padding: '10px 12px',
                 background: '#1A1410',
-                color: '#FAF8F4',
+                color: brand.colors.onDark,
                 border: 'none',
                 borderRadius: 6,
                 cursor: 'pointer',
@@ -316,7 +313,7 @@ export default function EditPlaygroundWatchPage() {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', marginBottom: 4 }}>
+      <div style={{ fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 600, letterSpacing: 0, color: '#A89880', marginBottom: 4 }}>
         {label}
       </div>
       {children}
@@ -325,7 +322,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const inputStyle: CSSProperties = {
-  fontFamily: 'var(--font-dm-sans)',
+  fontFamily: 'var(--font-ui)',
   // 16px is the iOS Safari focus-zoom threshold — anything smaller
   // triggers an auto-zoom that persists and breaks the layout.
   fontSize: 16,

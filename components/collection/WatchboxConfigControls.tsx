@@ -71,11 +71,11 @@ function SwatchOptions({
                 borderRadius: '50%',
                 background: item.color,
                 border: isActive
-                  ? `2px solid ${brand.colors.gold}`
+                  ? `2px solid ${brand.colors.primary}`
                   : item.id === 'cream'
                   ? `2px solid ${brand.colors.borderLight}`
                   : '2px solid transparent',
-                outline: isActive ? '1.5px solid rgba(201,168,76,0.3)' : '1.5px solid transparent',
+                outline: isActive ? `1.5px solid ${brand.colors.primary}` : '1.5px solid transparent',
                 outlineOffset: 2,
                 boxShadow: brand.shadow.sm,
                 transition: brand.transition.fast,
@@ -118,8 +118,7 @@ export default function WatchboxConfigControls({
     fontFamily: brand.font.sans,
     fontSize: 11,
     fontWeight: 600,
-    letterSpacing: '0.12em',
-    textTransform: 'uppercase',
+    letterSpacing: 0,
     color: brand.colors.muted,
     marginBottom: 8,
   }
@@ -144,7 +143,7 @@ export default function WatchboxConfigControls({
                   fontWeight: 500,
                   padding: compact ? '5px 12px' : '8px 0',
                   borderRadius: compact ? brand.radius.btn : brand.radius.sm,
-                  border: isActive ? `1px solid ${brand.colors.gold}` : `1px solid ${brand.colors.borderLight}`,
+                  border: isActive ? `1px solid ${brand.colors.primary}` : `1px solid ${brand.colors.borderLight}`,
                   background: isActive ? brand.colors.goldWash : 'transparent',
                   color: isActive ? brand.colors.goldDeep : brand.colors.muted,
                   cursor: 'pointer',

@@ -21,7 +21,7 @@ export function Eyebrow({ children, isMobile, style }: { children: ReactNode; is
   return (
     <div style={{
       fontFamily: sans, fontSize: isMobile ? brand.text.labelSm : brand.text.label, fontWeight: 600,
-      letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.goldDeep, ...style,
+      letterSpacing: 0, color: brand.colors.goldDeep, ...style,
     }}>{children}</div>
   )
 }
@@ -38,7 +38,7 @@ export function Headline({
       fontFamily: serif, fontSize: size ?? (isMobile ? 29 : 34), fontWeight: 400,
       lineHeight: 1.08, color: brand.colors.ink, margin: 0, ...style,
     }}>
-      {lead}<em style={{ fontStyle: 'italic' }}>{em}</em>{tail}
+      {lead}{em}{tail}
     </h2>
   )
 }
@@ -80,15 +80,14 @@ export function ChecklistItem({ label }: { label: string }) {
 export const ctaPrimary: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
   fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: '0.08em',
-  padding: '15px 30px', background: brand.colors.ink, color: brand.colors.bg,
+  padding: '15px 30px', background: brand.colors.primary, color: brand.colors.onDark,
   border: 'none', borderRadius: 5, cursor: 'pointer', textDecoration: 'none',
 }
 
 // ── Gold uppercase text link with trailing arrow ─────────────────────────
 export const goldLink: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-  fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: '0.08em',
-  textTransform: 'uppercase', color: brand.colors.goldDeep, background: 'transparent',
+  fontFamily: sans, fontSize: brand.text.label, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, background: 'transparent',
   border: 'none', cursor: 'pointer', textDecoration: 'none', padding: 0,
 }
 

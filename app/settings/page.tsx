@@ -57,8 +57,7 @@ const sectionSubheadStyle: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
   marginBottom: 16,
 }
@@ -67,8 +66,7 @@ const metaLabelStyle: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -115,7 +113,7 @@ function Toggle({ on, onChange, label, disabled }: { on: boolean; onChange: () =
         border: 'none',
         padding: 0,
         cursor: disabled ? 'not-allowed' : 'pointer',
-        background: on ? brand.colors.gold : brand.colors.border,
+        background: on ? brand.colors.primary : brand.colors.border,
         transition: `background ${brand.transition.base}, opacity ${brand.transition.base}`,
         flexShrink: 0,
         opacity: disabled ? 0.4 : 1,
@@ -623,7 +621,7 @@ export default function SettingsPage() {
                 style={{
                   fontFamily: brand.font.sans,
                   fontSize: 12,
-                  color: brand.colors.gold,
+                  color: brand.colors.goldDeep,
                   marginTop: 8,
                   display: 'inline-block',
                   textDecoration: 'none',

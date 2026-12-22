@@ -160,7 +160,7 @@ export default function WatchDossier({ watch }: { watch: ResolvedOwnedWatch }) {
                   Next full service: ~{formatMonthYear(due)}{overdue ? ' · overdue' : ''}
                 </span>
                 <span style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.muted }}>Every</span>
+                  <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>Every</span>
                   <span style={{ display: 'inline-flex', border: `1px solid ${brand.colors.borderLight}`, borderRadius: brand.radius.sm, overflow: 'hidden', background: brand.colors.white }}>
                     {INTERVALS.map(n => (
                       <button key={n} type="button" onClick={() => void setWatchInterval(watch.id, n)} style={{
@@ -182,7 +182,7 @@ export default function WatchDossier({ watch }: { watch: ResolvedOwnedWatch }) {
                 return (
                   <div key={r.id} style={{ display: 'grid', gridTemplateColumns: '20px 1fr', gap: 14, paddingBottom: last ? 0 : 16 }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <span style={{ width: 13, height: 13, borderRadius: 13, border: `2px solid ${t.resets ? brand.colors.gold : brand.colors.borderLight}`, background: t.resets ? brand.colors.gold : brand.colors.white, marginTop: 3, flexShrink: 0 }} />
+                      <span style={{ width: 13, height: 13, borderRadius: 13, border: `2px solid ${t.resets ? brand.colors.primary : brand.colors.borderLight}`, background: t.resets ? brand.colors.primary : brand.colors.white, marginTop: 3, flexShrink: 0 }} />
                       {!last && <span style={{ width: 1.5, flex: 1, background: brand.colors.border, marginTop: 4 }} />}
                     </div>
                     <div>
@@ -270,7 +270,7 @@ function DocCard({ doc, onOpen }: { doc: UserWatchPhoto; onOpen: () => void }) {
           : <DocTile type={type} size={44} />}
         <span style={{ position: 'absolute', top: 5, left: 5 }}><DocTile type={type} size={20} /></span>
       </div>
-      <div style={{ marginTop: 6, fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: brand.colors.goldDeep, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{docTypeMeta(type).label}</div>
+      <div style={{ marginTop: 6, fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{docTypeMeta(type).label}</div>
     </button>
   )
 }

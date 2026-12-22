@@ -1,7 +1,8 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
-import sharp from 'sharp'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
+import { loadShareThumbnail } from '@/lib/watchImages/shareThumbnail'
 import { draftName } from '@/lib/watchDraftChallenge'
 import { FRAMES, LININGS, SLOT_COUNTS } from '@/lib/frameConfig'
 import { decodePlaygroundShare, formatPlaygroundShareTotal } from '@/lib/playgroundShare'
@@ -10,22 +11,6 @@ import { loadPlaygroundShareCatalog } from '@/lib/playgroundShareCatalog'
 const WIDTH = 1200
 const HEIGHT = 630
 const headers = { 'X-Robots-Tag': 'noindex, nofollow' }
-
-async function loadThumbnail(url: string) {
-  try {
-    // Normalizing to PNG also covers primary images stored only as WebP.
-    const response = await fetch(url, {
-      redirect: 'error', signal: AbortSignal.timeout(5000), next: { revalidate: 300 },
-    })
-    if (!response.ok) return undefined
-    const png = await sharp(Buffer.from(await response.arrayBuffer()))
-      .resize(220, 280, { fit: 'inside', withoutEnlargement: true })
-      .png().toBuffer()
-    return `data:image/png;base64,${png.toString('base64')}`
-  } catch {
-    return undefined
-  }
-}
 
 export async function GET(request: NextRequest) {
   const tokens = request.nextUrl.searchParams.getAll('box')
@@ -50,18 +35,18 @@ export async function GET(request: NextRequest) {
     })
     const thumbnails = new Map(await Promise.all([...new Set(
       slots.flatMap(watch => watch?.imageUrl ? [watch.imageUrl] : []),
-    )].map(async url => [url, await loadThumbnail(url)] as const)))
+    )].map(async url => [url, await loadShareThumbnail(url)] as const)))
 
     const overflow = share.entries.length - share.entries.filter(entry => entry.slot < visibleSlots).length
     const count = share.entries.length
     return new ImageResponse(
       <div style={{
         width: WIDTH, height: HEIGHT, display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '48px 46px', gap: 22, background: `linear-gradient(155deg, ${brand.colors.heroDark1}, ${brand.colors.heroDark2})`,
+        padding: '48px 46px', gap: 22, background: brand.colors.primary,
         color: brand.colors.onDark,
       }}>
         <div style={{ display: 'flex', width: 350, flexDirection: 'column', flexShrink: 0 }}>
-          <div style={{ color: brand.colors.gold, fontSize: 22, letterSpacing: 4, marginBottom: 25 }}>VIRTUAL WATCHBOX</div>
+          <div style={{ display: 'flex', marginBottom: 25 }}><BrandLogo tone="dark" width={286} responsive={false} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', fontSize: 59, lineHeight: 1.03 }}>
             {share.challenge ? <span>{draftName(share.challenge)}</span> : <><span>Shared</span><span>Playground Box</span></>}
           </div>

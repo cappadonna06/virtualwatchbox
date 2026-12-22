@@ -153,8 +153,7 @@ export default function OwnedWatchDetailPage() {
           marginBottom: 24,
           fontFamily: brand.font.sans,
           fontSize: 11,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.muted,
           textDecoration: 'none',
         }}
@@ -202,7 +201,7 @@ export default function OwnedWatchDetailPage() {
               <span style={{ width: 16, height: 1, background: brand.colors.borderMid }} />
               <span style={{
                 fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500,
-                letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.muted,
+                letterSpacing: 0, color: brand.colors.muted,
               }}>
                 {from === 'service-room' ? 'Service Dossier' : 'My Watch'}
               </span>
@@ -210,7 +209,7 @@ export default function OwnedWatchDetailPage() {
 
             <div style={{
               fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 8,
+              letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 8,
             }}>
               {watch.brand}
             </div>
@@ -280,7 +279,7 @@ export default function OwnedWatchDetailPage() {
                 </span>
                 <span style={{
                   fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500,
-                  letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.muted,
+                  letterSpacing: 0, color: brand.colors.muted,
                 }}>
                   Est. Market Value
                 </span>
@@ -320,8 +319,7 @@ export default function OwnedWatchDetailPage() {
                       fontFamily: brand.font.sans,
                       fontSize: 11,
                       fontWeight: 600,
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
+                      letterSpacing: 0,
                       color: brand.colors.muted,
                     }}
                   >

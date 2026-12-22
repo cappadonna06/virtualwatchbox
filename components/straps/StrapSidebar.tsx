@@ -43,7 +43,7 @@ function WatchRow({ strap, watch, overrides, state, onSetOverride, onRemoveOverr
     <div style={{ display: 'flex', alignItems: 'center', gap: 13, padding: '12px 0', borderBottom: `1px solid ${brand.colors.border}` }}>
       <WatchThumb watch={watch} size={56} />
       <div onClick={() => onOpenWatch?.(watch)} style={{ flex: 1, minWidth: 0, cursor: onOpenWatch ? 'pointer' : 'default' }}>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 2 }}>{watch.brand}</div>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 2 }}>{watch.brand}</div>
         <div style={{ fontFamily: brand.font.serif, fontSize: 16, color: brand.colors.ink, lineHeight: 1.1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{watch.model}</div>
         <div style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.muted, marginTop: 2, letterSpacing: '0.02em' }}>
           {watch.braceletType === 'integrated' ? `${watch.caseSizeMm} mm · integrated` : `${watch.lugWidthMm} mm lugs · ${reason}`}
@@ -55,8 +55,7 @@ function WatchRow({ strap, watch, overrides, state, onSetOverride, onRemoveOverr
             const on = state === val
             return (
               <button key={val} onClick={() => onSetOverride(watch.id, val)} style={{
-                fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.04em',
-                textTransform: 'uppercase', padding: '5px 8px', borderRadius: brand.radius.btn, border: 'none', cursor: 'pointer',
+                fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, padding: '5px 8px', borderRadius: brand.radius.btn, border: 'none', cursor: 'pointer',
                 background: on ? (val === 'fits' ? brand.fit.fits.dot : brand.colors.dark) : 'transparent',
                 color: on ? brand.colors.white : brand.colors.muted, transition: 'background 0.12s, color 0.12s',
               }}>{lbl}</button>
@@ -106,7 +105,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
         <div style={{ margin: '18px -22px 0', borderBottom: `1px solid ${brand.colors.border}` }}>
           {photo
             ? (
-              <div style={{ background: `radial-gradient(ellipse 120% 80% at 50% 30%, #FFFFFF 0%, #FBF8F2 72%, ${brand.colors.paper} 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', height: 280 }}>
+              <div style={{ background: brand.colors.paper, display: 'flex', alignItems: 'center', justifyContent: 'center', height: 280 }}>
                 <img src={photo} alt={title} style={{ height: '100%', objectFit: 'contain', padding: '20px 0' }} />
               </div>
             )
@@ -120,7 +119,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             {strap.color}{strap.subMaterial ? ` · ${strap.subMaterial} ${materialLabel(strap.material).toLowerCase()}` : ` ${materialLabel(strap.material).toLowerCase()}`}
           </div>
           {strap.notes && (
-            <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14.5, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14, paddingLeft: 12, borderLeft: `2px solid ${brand.colors.gold}` }}>{strap.notes}</div>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14 }}>{strap.notes}</div>
           )}
         </div>
 
@@ -156,7 +155,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
               {strap.purchaseUrl && (
                 <a href={strap.purchaseUrl} target="_blank" rel="noopener noreferrer" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: brand.font.sans, fontSize: 12,
-                  fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.ink,
+                  fontWeight: 500, letterSpacing: 0, color: brand.colors.ink,
                   textDecoration: 'none', border: `1px solid ${brand.colors.borderLight}`, borderRadius: brand.radius.btn, padding: '8px 12px',
                 }}>Buy another <StrapIcon name="arrowUpRight" size={12} /></a>
               )}
@@ -170,7 +169,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, color: brand.colors.goldDeep }}>{fits.length}</span>
           </div>
           {fits.length === 0
-            ? <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14, color: brand.colors.muted, padding: '8px 0 4px' }}>None of your current watches match this strap.</div>
+            ? <div style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, padding: '8px 0 4px' }}>None of your current watches match this strap.</div>
             : fits.map(w => (
               <WatchRow key={w.id} strap={strap} watch={w} overrides={overrides} state={effectiveCompatibility(strap, w, overrides)} onSetOverride={onSetOverride} onRemoveOverride={onRemoveOverride} onOpenWatch={onOpenWatch} />
             ))}
@@ -217,8 +216,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             <div style={{ display: 'flex', gap: 8 }}>
               <GhostBtn full onClick={() => setConfirmDel(false)}>Cancel</GhostBtn>
               <button onClick={() => { setConfirmDel(false); onDelete(strap) }} style={{
-                flex: 1, fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.1em',
-                textTransform: 'uppercase', background: brand.fit.destructive, color: brand.colors.white, border: 'none',
+                flex: 1, fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, background: brand.fit.destructive, color: brand.colors.white, border: 'none',
                 borderRadius: brand.radius.btn, cursor: 'pointer', padding: '10px',
               }}>Delete</button>
             </div>

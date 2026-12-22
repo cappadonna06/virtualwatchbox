@@ -12,44 +12,16 @@ export function buildChrono24URL(brand: string, model: string, intent: 'buy' | '
 }
 
 const RATIONALE_TEMPLATES: Record<string, string[]> = {
-  'Diver': [
-    'Preserves your dive slot while stepping into a more iconic tool watch. Same role, higher ceiling.',
-    'Keeps water resistance and wearability intact while moving into a reference collectors actually talk about.',
-  ],
-  'GMT': [
-    'Keeps your travel companion slot covered while moving into a more recognized GMT reference.',
-    'Same dual-timezone utility, significantly more presence on the wrist and in conversation.',
-  ],
-  'Chronograph': [
-    'Preserves your chrono slot while moving into a movement and case that defines the category.',
-    'Keeps the sport complication slot covered while stepping into a reference with genuine heritage.',
-  ],
-  'Dress': [
-    'Maintains your formal coverage while moving the finishing and complication quality up a tier.',
-    'Same elegance in the rotation, but a movement and dial that reward closer inspection.',
-  ],
-  'Field': [
-    'Keeps a legible, rugged daily in the box while stepping into a more iconic adventure reference.',
-    'Preserves the casual tool slot without adding another diver or sport watch to an already-covered role.',
-  ],
-  'Pilot': [
-    'Same legibility and field utility, significantly more movement and case quality.',
-    'Keeps aviation DNA in the box while stepping into a reference pilots and collectors both respect.',
-  ],
-  'Integrated Bracelet': [
-    'Preserves the versatile bracelet daily slot while moving into a reference that holds value.',
-    'Same everyday wearability, considerably more presence and resale consideration.',
-  ],
-  'Sport': [
-    'Keeps a capable sport watch in the rotation while stepping up the reference quality.',
-    'Same versatility, more iconic execution.',
-  ],
-  'Vintage': [
-    'Maintains the heritage slot in your box while moving into a more sought-after reference.',
-    'Same vintage sensibility, more collectible provenance.',
-  ],
+  'Diver': ['Compare case size, dial and water resistance against your current diver.'],
+  'GMT': ['Another GMT to compare by size, layout and price.'],
+  'Chronograph': ['Compare the chronograph layout, case size and reference.'],
+  'Dress': ['Consider how the case size and dial work with your formal watches.'],
+  'Field': ['Compare with your existing field watches for daily wear.'],
+  'Pilot': ['A different pilot watch to compare with your own.'],
+  'Integrated Bracelet': ['Compare the bracelet design, proportions and case size.'],
+  'Sport': ['Another sports watch to compare by case size and dial.'],
+  'Vintage': ['Compare the reference, condition and service history before buying.'],
 }
-
 // Deterministic FNV-1a-ish string hash. We use this anywhere a "random"
 // pick would otherwise diverge between SSR and client hydration. Seeding
 // off the watch id (or another stable key) makes the same render twice.
@@ -64,7 +36,7 @@ function stringHash(s: string): number {
 
 export function getUpgradeRationale(watchType: string, seedKey = ''): string {
   const templates = RATIONALE_TEMPLATES[watchType]
-    ?? ['Preserves this slot in your box while moving into a higher-tier reference. A natural next step.']
+    ?? ['Compare the reference, specifications and price with your current watch.']
   return templates[stringHash(`${watchType}::${seedKey}`) % templates.length]
 }
 
@@ -119,44 +91,16 @@ const MISSING_TYPE_PRIORITY: WatchType[] = [
 ]
 
 const MISSING_TYPE_COPY: Record<WatchType, string[]> = {
-  'Dress': [
-    'No dress watch in your box. Every serious collection needs one formal option.',
-    'Your collection is missing a dress watch. Even a minimalist box benefits from a formal anchor.',
-  ],
-  'GMT': [
-    'Three time zones, no GMT. A travel watch changes how you think about wearing.',
-    'No GMT in the lineup. Even occasional travelers find it the most-worn complication.',
-  ],
-  'Chronograph': [
-    'Your collection has no chronograph. The sport complication slot is worth claiming.',
-    'No chrono in the rotation. The category contains some of the most collected references in horology.',
-  ],
-  'Field': [
-    'No field watch. A legible daily tool rounds out any box.',
-    'Missing a field watch. The slot most collectors actually wear day-to-day.',
-  ],
-  'Diver': [
-    'No diver. The foundation of most serious collections.',
-    'Your box has no diver. The category that built modern tool-watch collecting.',
-  ],
-  'Pilot': [
-    'No pilot watch. The category combines legibility and historic design language.',
-    'Missing a pilot. A different kind of legibility, and a different kind of provenance.',
-  ],
-  'Sport': [
-    'No sport watch in the lineup. The slot most collectors fall back on as a daily.',
-    'Your box could use a sport watch. Versatile and underrated.',
-  ],
-  'Integrated Bracelet': [
-    'No integrated-bracelet daily. The hardest slot to ignore once you own one.',
-    'Your collection is missing the integrated-bracelet category collectors keep coming back to.',
-  ],
-  'Vintage': [
-    'No vintage piece. A heritage reference adds depth to any modern lineup.',
-    'Your collection has no vintage anchor. Worth the slot.',
-  ],
+  'Dress': ['If you want a watch for more formal occasions, consider a dress watch.'],
+  'GMT': ['A GMT is worth considering if you often track time in a second time zone.'],
+  'Chronograph': ['Consider a chronograph if you like the option to measure elapsed time.'],
+  'Field': ['A field watch adds an option for casual everyday wear.'],
+  'Diver': ['A diver is another option if water resistance and an elapsed-time bezel appeal to you.'],
+  'Pilot': ['Consider a pilot watch if you enjoy legible dial layouts.'],
+  'Sport': ['A sports watch gives you another everyday option.'],
+  'Integrated Bracelet': ['Consider a watch with an integrated bracelet if you enjoy the case-to-bracelet design.'],
+  'Vintage': ['A vintage reference is an option if you are interested in an earlier era of watch design.'],
 }
-
 export type PriceAnchor = {
   median: number
   target: number
@@ -679,83 +623,21 @@ export function getNextSlotRecommendations(
 
 // ─── Editorial helpers (new) ─────────────────────────────────────────────
 
-function modeOf<T extends string>(values: T[]): T | null {
-  if (values.length === 0) return null
-  const counts = new Map<T, number>()
-  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1)
-  let best: T | null = null
-  let bestCount = 0
-  for (const [v, c] of counts) {
-    if (c > bestCount) { best = v; bestCount = c }
-  }
-  return best
-}
-
-function priceBand(median: number): string {
-  if (median < 5_000)  return 'sub-$5K'
-  if (median < 10_000) return 'sub-$10K'
-  if (median < 25_000) return '$10K–$25K'
-  return '$25K+'
-}
-
-function normalizeDial(color: string | undefined | null): string {
-  if (!color) return ''
-  const c = color.toLowerCase().trim()
-  if (c.includes('blue'))   return 'blue'
-  if (c.includes('black'))  return 'black'
-  if (c.includes('white'))  return 'white'
-  if (c.includes('silver')) return 'silver'
-  if (c.includes('green'))  return 'green'
-  if (c.includes('grey') || c.includes('gray')) return 'grey'
-  if (c.includes('brown'))  return 'brown'
-  if (c.includes('cream') || c.includes('ivory')) return 'cream'
-  if (c.includes('champagne') || c.includes('gold')) return 'champagne'
-  if (c.includes('salmon') || c.includes('orange') || c.includes('red')) return 'warm'
-  return c.split(/\s+/)[0]
-}
-
 export function computeBoxRead(collection: CatalogWatch[]): string {
-  if (collection.length === 0) return 'Editor’s curation, broad strokes'
-
-  const parts: string[] = []
-
+  if (!collection.length) return 'Discover watches from the catalog.'
   const brandCounts = new Map<string, number>()
   for (const w of collection) brandCounts.set(w.brand, (brandCounts.get(w.brand) ?? 0) + 1)
-  let topBrand: string | null = null
-  let topBrandShare = 0
-  for (const [b, c] of brandCounts) {
-    const share = c / collection.length
-    if (share > topBrandShare) { topBrand = b; topBrandShare = share }
+  const [topBrand, count] = [...brandCounts.entries()].sort((a, b) => b[1] - a[1])[0]
+  const watchLabel = collection.length === 1 ? 'watch' : 'watches'
+  if (count >= 2 && count / collection.length >= 0.4) {
+    return `${count} of your ${collection.length} watches are from ${topBrand}.`
   }
-  if (topBrand && topBrandShare >= 0.4 && collection.length >= 3) {
-    parts.push(`${topBrand}-anchored`)
-  } else {
-    const typeMode = modeOf(collection.map(w => w.watchType).filter((t): t is WatchType => Boolean(t)))
-    if (typeMode) parts.push(`${typeMode}-led`)
-  }
-
-  const dialColors = collection.map(w => normalizeDial(w.dialColor)).filter(Boolean)
-  const dialCounts = new Map<string, number>()
-  for (const c of dialColors) dialCounts.set(c, (dialCounts.get(c) ?? 0) + 1)
-  const dialRanked = Array.from(dialCounts.entries()).sort((a, b) => b[1] - a[1])
-  if (dialRanked.length === 1 && dialRanked[0][1] >= 2) {
-    parts.push(dialRanked[0][0])
-  } else if (dialRanked.length >= 2 && dialRanked[0][1] + dialRanked[1][1] >= Math.max(2, collection.length * 0.5)) {
-    parts.push(`${dialRanked[0][0]}–${dialRanked[1][0]}`)
-  }
-
-  const values = collection.map(w => w.estimatedValue).filter(v => v > 0).sort((a, b) => a - b)
-  if (values.length > 0) {
-    const median = values[Math.floor(values.length / 2)]
-    parts.push(priceBand(median))
-  }
-
-  return parts.join(', ')
+  return `Suggestions based on the ${collection.length} ${watchLabel} in your collection.`
 }
 
 export function computeStrapSummary(collection: CatalogWatch[]): string {
   const lugs = collection.map(w => w.lugWidthMm).filter((n): n is number => typeof n === 'number')
-  if (lugs.length === 0) return 'Swap-friendly across most boxes. Bring your lug widths in by adding watches.'
+  if (lugs.length === 0) return 'Add watches with known lug widths to find compatible straps.'
 
   const counts = new Map<number, number>()
   for (const n of lugs) counts.set(n, (counts.get(n) ?? 0) + 1)
@@ -763,9 +645,9 @@ export function computeStrapSummary(collection: CatalogWatch[]): string {
   const [topLug, topCount] = ranked[0]
 
   if (topCount === lugs.length) {
-    return `All ${lugs.length} of your watches share ${topLug} mm lugs. Anything in this row will fit.`
+    return `All ${lugs.length} of your watches share ${topLug} mm lugs. Check individual strap compatibility.`
   }
-  return `${topCount} of your ${lugs.length} watches share ${topLug} mm lugs. Swap-friendly across most of your box.`
+  return `${topCount} of your ${lugs.length} watches share ${topLug} mm lugs. `
 }
 
 export function priceBandFor(watch: CatalogWatch): { low: number; high: number; median: number } {

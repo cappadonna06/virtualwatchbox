@@ -265,7 +265,7 @@ function CurrentlyReplacingBanner({
         </div>
         {watch ? (
           <>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 10, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.gold, marginBottom: 2 }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 10, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 2 }}>
               {watch.brand}
             </div>
             <div style={{ fontFamily: brand.font.serif, fontSize: 18, color: brand.colors.ink, lineHeight: 1.1 }}>
@@ -416,7 +416,7 @@ function VerifyBody({
           <span style={{ fontFamily: brand.font.sans, fontSize: 11, color: brand.colors.muted, letterSpacing: '0.04em', minWidth: 72, textTransform: 'uppercase' }}>
             Watch ID
           </span>
-          <span style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.gold, letterSpacing: '0.02em' }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.goldDeep, letterSpacing: '0.02em' }}>
             {item.watchId || '—'}
           </span>
         </div>
@@ -686,7 +686,7 @@ function QueueCard({
                       flex: 1,
                       fontFamily: brand.font.sans,
                       fontSize: 16,
-                      color: brand.colors.gold,
+                      color: brand.colors.goldDeep,
                       background: brand.colors.bg,
                       border: `1px solid ${brand.colors.borderMid}`,
                       borderRadius: brand.radius.sm,
@@ -695,7 +695,7 @@ function QueueCard({
                     }}
                   />
                 ) : (
-                  <span style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.gold, letterSpacing: '0.02em' }}>
+                  <span style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.goldDeep, letterSpacing: '0.02em' }}>
                     {item.watchId || '—'}
                   </span>
                 )}

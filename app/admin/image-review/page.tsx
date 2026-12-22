@@ -209,7 +209,7 @@ export default function AdminImageReviewPage() {
         <p style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted }}>
           Sign in to access the admin dashboard.
         </p>
-        <Link href="/auth" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.gold }}>
+        <Link href="/auth" style={{ fontFamily: brand.font.sans, fontSize: 13, color: brand.colors.goldDeep }}>
           Sign in →
         </Link>
       </div>
@@ -392,7 +392,7 @@ export default function AdminImageReviewPage() {
                     style={{
                       display: 'inline-block', marginTop: 6,
                       fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600,
-                      letterSpacing: '0.04em', color: brand.colors.gold, textDecoration: 'none',
+                      letterSpacing: '0.04em', color: brand.colors.goldDeep, textDecoration: 'none',
                     }}
                   >
                     Replace photo →

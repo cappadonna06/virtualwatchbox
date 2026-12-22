@@ -34,8 +34,8 @@ export default function UpgradeSpread({ suggestions, rationaleByPair, kicker }: 
     >
       <EditorialHeader
         kicker={kicker}
-        title="Upgrade this watch."
-        sub="Step-up paths that preserve your box balance. Brand-family logic; grounded and aspirational picks."
+        title="Compare alternatives"
+        sub="See related references and compare their estimated prices."
       />
       <div
         className="discover-upgrade-grid"
@@ -104,7 +104,6 @@ function UpgradeCard({
           kickerColor={brand.colors.muted}
           modelItalic={false}
           imageShadow="drop-shadow(0 16px 28px rgba(26,20,16,0.22))"
-          showHalo={false}
           href={`/collection/watch/${from.id}?from=discover`}
           onNavigate={() => logDiscoverEvent({
             eventType: 'click', section: 'upgrade', seedKey, catalogWatchId: from.id, slotIndex,
@@ -127,8 +126,7 @@ function UpgradeCard({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.muted,
               marginBottom: 2,
             }}
@@ -138,7 +136,7 @@ function UpgradeCard({
           <div
             style={{
               fontFamily: brand.font.serif,
-              fontStyle: 'italic',
+
               fontSize: 26,
               fontWeight: 400,
               lineHeight: 1,
@@ -157,7 +155,6 @@ function UpgradeCard({
           kickerColor={brand.colors.goldDeep}
           modelItalic
           imageShadow="drop-shadow(0 20px 32px rgba(26,20,16,0.26))"
-          showHalo
           href={`/collection/add/${to.id}?from=discover`}
           onNavigate={() => logDiscoverEvent({
             eventType: 'click', section: 'upgrade', seedKey, catalogWatchId: to.id, slotIndex,
@@ -169,7 +166,7 @@ function UpgradeCard({
       <p
         style={{
           fontFamily: brand.font.serif,
-          fontStyle: 'italic',
+
           fontSize: 14.5,
           lineHeight: 1.55,
           color: brand.colors.inkSoft,
@@ -195,8 +192,7 @@ function UpgradeCard({
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 500,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             textDecoration: 'none',
           }}
@@ -214,7 +210,6 @@ function UpgradeSide({
   kickerColor,
   modelItalic,
   imageShadow,
-  showHalo,
   href,
   onNavigate,
   showStateControl,
@@ -224,7 +219,6 @@ function UpgradeSide({
   kickerColor: string
   modelItalic: boolean
   imageShadow: string
-  showHalo: boolean
   href: string
   onNavigate: () => void
   showStateControl: boolean
@@ -252,23 +246,6 @@ function UpgradeSide({
             flexShrink: 0,
           }}
         >
-          {showHalo && (
-            <div
-              aria-hidden
-              className="discover-upgrade-halo"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: 320,
-                height: 320,
-                background:
-                  'radial-gradient(ellipse at center, rgba(201,168,76,0.28) 0%, rgba(201,168,76,0.12) 40%, rgba(201,168,76,0) 72%)',
-                pointerEvents: 'none',
-              }}
-            />
-          )}
           <div
             className="discover-upgrade-image-inner"
             style={{
@@ -306,8 +283,7 @@ function UpgradeSide({
               fontFamily: brand.font.sans,
               fontSize: 12,
               fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: kickerColor,
               marginBottom: 6,
             }}
@@ -319,8 +295,7 @@ function UpgradeSide({
               fontFamily: brand.font.sans,
               fontSize: 12,
               fontWeight: 600,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.ink,
               marginBottom: 4,
             }}

@@ -3,6 +3,8 @@ import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import sharp from 'sharp'
+import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 import { draftEditionNames, money, weekLabel, type Watch } from '../boards'
 import { fitsDraft, resolveDraft } from '../resolveDraft'
 
@@ -39,18 +41,18 @@ export async function GET(request: NextRequest) {
   const edition = draftEditionNames[board.id]
   return new ImageResponse(
     <div style={{
-      width, height, display: 'flex', flexDirection: 'column', background: 'linear-gradient(145deg, #221913, #38271d)',
-      color: '#faf0df', padding: '29px 50px', fontFamily: 'DM Sans', fontWeight: 600,
+      width, height, display: 'flex', flexDirection: 'column', background: brand.colors.primary,
+      color: brand.colors.onDark, padding: '29px 50px', fontFamily: 'DM Sans', fontWeight: 600,
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 13, borderBottom: '1px solid #7b5b41' }}>
-        <span style={{ fontSize: 18, letterSpacing: 3, color: '#e7bd84' }}>VIRTUAL WATCHBOX</span>
-        <span style={{ fontSize: 20, color: '#ead8bf' }}>{`${edition}${week ? ` · Week of ${weekLabel(week)}` : ''}`}</span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 13, borderBottom: `1px solid ${brand.colors.onDarkMuted}` }}>
+        <BrandLogo tone="dark" width={230} responsive={false} />
+        <span style={{ fontSize: 20, color: brand.colors.onDarkMuted }}>{`${edition}${week ? ` · Week of ${weekLabel(week)}` : ''}`}</span>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12, marginBottom: 17 }}>
         <span style={{ fontFamily: 'Cormorant Garamond', fontSize: 65 }}>{`The $${budget / 1000}k Watch Draft`}</span>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-          <span style={{ fontSize: 31, color: '#ffd79e' }}>{`${money(total)} spent`}</span>
-          <span style={{ fontSize: 19, color: '#e8d6bf' }}>{`${count} watches · ${money(budget)} budget`}</span>
+          <span style={{ fontSize: 31, color: brand.colors.signalOnDark }}>{`${money(total)} spent`}</span>
+          <span style={{ fontSize: 19, color: brand.colors.onDarkMuted }}>{`${count} watches · ${money(budget)} budget`}</span>
         </div>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: portrait ? 22 : 12 }}>
@@ -58,8 +60,8 @@ export async function GET(request: NextRequest) {
           <div key={watch.id} style={{ display: 'flex', width: tileWidth, alignItems: 'center', flexDirection: 'column' }}>
             <div style={{
               display: 'flex', justifyContent: 'center', alignItems: 'center', width: tileWidth, height: photoHeight,
-              border: '2px solid #a57c53', borderRadius: 12,
-              background: 'linear-gradient(145deg, #fff9ee, #dcc7a9)', boxShadow: '0 5px 14px #160e08',
+              border: `1px solid ${brand.colors.border}`, borderRadius: 4,
+              background: brand.colors.paper,
             }}>
               {photos[index] && (
                 // ImageResponse uses its own renderer.
@@ -67,15 +69,15 @@ export async function GET(request: NextRequest) {
                 <img src={photos[index]!} alt="" width={tileWidth - 12} height={photoHeight - 18} style={{ objectFit: 'contain' }} />
               )}
             </div>
-            <span style={{ fontSize: portrait ? 23 : 16, color: '#ead6bc', marginTop: 8 }}>{watch.brand}</span>
+            <span style={{ fontSize: portrait ? 23 : 16, color: brand.colors.onDarkMuted, marginTop: 8 }}>{watch.brand}</span>
             <span style={{ fontSize: portrait ? 31 : 21, lineHeight: 1.08, textAlign: 'center', marginTop: 3 }}>{watch.model}</span>
-            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 6, color: '#f3cc98', fontSize: portrait ? 26 : 19 }}>{`~${money(watch.tier)}`}</div>
+            <div style={{ display: 'flex', marginTop: 'auto', paddingTop: 6, color: brand.colors.onDark, fontSize: portrait ? 26 : 19 }}>{`~${money(watch.tier)}`}</div>
           </div>
         ))}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 14 }}>
-        <span style={{ fontSize: 26, color: '#faf0df' }}>Play your own Watch Draft</span>
-        <span style={{ fontSize: 22, color: '#e6c9a6' }}>virtualwatchbox.com</span>
+        <span style={{ fontSize: 26, color: brand.colors.onDark }}>Play your own Watch Draft</span>
+        <span style={{ fontSize: 22, color: brand.colors.onDarkMuted }}>virtualwatchbox.com</span>
       </div>
     </div>,
     {

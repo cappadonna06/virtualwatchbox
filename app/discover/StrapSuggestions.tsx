@@ -50,7 +50,7 @@ function StrapLookCard({ suggestion: { watch, caseOnly, strap, fillsMaterialGap 
     }}>
       <div style={{
         height: 226, display: 'grid', placeItems: 'center', overflow: 'hidden',
-        background: `radial-gradient(ellipse at center, ${brand.colors.white}, ${brand.colors.paper})`,
+        background: brand.colors.paperWarm,
         borderBottom: `1px solid ${brand.colors.border}`,
       }}>
         {caseOnly && failedCaseUrl !== caseOnly.caseOnlyUrl ? (

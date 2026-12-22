@@ -198,12 +198,12 @@ export default function NavBar() {
   const profileActive = pathname === '/profile' || pathname.startsWith('/profile/')
 
   const desktopLinkStyle = (active: boolean) => ({
-    '--nav-link-color': active ? brand.colors.ink : brand.colors.muted,
+    '--nav-link-color': active ? brand.colors.primary : brand.colors.muted,
     '--nav-link-underline': active ? brand.colors.goldDeep : 'transparent',
     fontFamily: brand.font.sans,
     fontSize: brand.text.bodySm,
     fontWeight: 500,
-    letterSpacing: '0.04em',
+    letterSpacing: '0',
     textDecoration: 'none',
   }) as CSSProperties
 
@@ -218,8 +218,8 @@ export default function NavBar() {
   })
 
   const mobileRowStyle = (active: boolean, hasBorder: boolean) => ({
-    '--nav-mobile-color': active ? brand.colors.ink : brand.colors.muted,
-    '--nav-mobile-icon': active ? brand.colors.gold : brand.colors.muted,
+    '--nav-mobile-color': active ? brand.colors.primary : brand.colors.muted,
+    '--nav-mobile-icon': active ? brand.colors.primary : brand.colors.muted,
     '--nav-mobile-bg': active ? brand.colors.goldWash : 'transparent',
     fontFamily: brand.font.sans,
     fontSize: 14,
@@ -229,7 +229,6 @@ export default function NavBar() {
     textDecoration: 'none',
     borderBottom: hasBorder ? `1px solid ${brand.colors.border}` : 'none',
     background: 'none',
-    boxShadow: active ? `inset 2px 0 0 ${brand.colors.gold}` : 'none',
   }) as CSSProperties
 
   return (
@@ -238,7 +237,7 @@ export default function NavBar() {
         className="nav-root"
         style={{
           borderBottom: `1px solid ${brand.colors.border}`,
-          background: brand.colors.bg,
+          background: brand.colors.white,
           position: 'sticky', top: 0, zIndex: brand.zIndex.nav,
         }}
         >
@@ -249,12 +248,12 @@ export default function NavBar() {
             maxWidth: 1280, margin: '0 auto',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             gap: 16,
-            padding: '14px 56px',
+            padding: '14px 40px',
           }}
         >
         <BrandLockup />
 
-        <div className="nav-links" style={{ display: 'flex', gap: 32 }}>
+        <div className="nav-links" style={{ display: 'flex', gap: 24 }}>
           {LINKS.map(link => {
             const active = isLinkActive(link.href)
             return link.coming ? (

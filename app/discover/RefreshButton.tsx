@@ -60,12 +60,12 @@ export default function RefreshButton({ section, seedKey, variant = 'inline', to
     const totalTurns = turns + clickTurns
 
     const cornerStyle: CSSProperties = {
-      width: 28,
-      height: 28,
+      width: 38,
+      height: 38,
       borderRadius: 999,
       border: `1px solid ${hovered ? brand.colors.goldLine : baseBorder}`,
       background: hovered ? hoverBg : baseBg,
-      color: brand.colors.gold,
+      color: tone === 'dark' ? brand.colors.onDark : brand.colors.primary,
       cursor: 'pointer',
       display: 'inline-flex',
       alignItems: 'center',
@@ -100,7 +100,7 @@ export default function RefreshButton({ section, seedKey, variant = 'inline', to
             transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          ↻
+          <RefreshIcon />
         </span>
       </button>
     )
@@ -120,10 +120,9 @@ export default function RefreshButton({ section, seedKey, variant = 'inline', to
         fontFamily: brand.font.sans,
         fontSize: 12,
         fontWeight: 600,
-        letterSpacing: '0.16em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
         color: hovered
-          ? brand.colors.gold
+          ? (tone === 'dark' ? brand.colors.onDark : brand.colors.primary)
           : tone === 'dark' ? 'rgba(250,248,244,0.7)' : brand.colors.muted,
         background: 'transparent',
         border: 'none',
@@ -140,13 +139,18 @@ export default function RefreshButton({ section, seedKey, variant = 'inline', to
         style={{
           display: 'inline-block',
           fontSize: 14,
-          color: brand.colors.gold,
+          color: tone === 'dark' ? brand.colors.onDark : brand.colors.primary,
           transform: `rotate(${totalTurns * 360}deg)`,
           transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        ↻
+        <RefreshIcon />
       </span>
+      Refresh
     </button>
   )
+}
+
+function RefreshIcon() {
+  return <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.7 7a6.2 6.2 0 1 0 .3 5.1M15.7 3.3V7h-3.9" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }

@@ -145,7 +145,7 @@ function StrapDrawerPage() {
           <FilterBar straps={baseStraps} filters={filters} setFilters={setFilters} watches={watches} sort={sort} setSort={setSort} total={baseStraps.length} shown={visible.length} />
 
           {focusWatch && visible.length === 0 ? (
-            <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 16, color: brand.colors.muted, padding: '24px 0' }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 16, color: brand.colors.muted, padding: '24px 0' }}>
               No straps in your drawer fit the {focusWatch.model} yet. Add a {focusWatch.lugWidthMm} mm strap and it shows up here.
             </div>
           ) : (

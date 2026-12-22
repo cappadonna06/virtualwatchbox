@@ -73,13 +73,7 @@ function getButtonStyle({
       ? brand.colors.goldWash
       : brand.colors.white
   const hoverBg = hovered && !isSaved ? brand.colors.goldWash : baseBg
-  const iconColor = state === 'followed' || state === 'target' || state === 'grail' || state === 'jewel'
-    ? brand.colors.gold
-    : hovered
-      ? brand.colors.gold
-      : tone === 'dark'
-        ? brand.colors.ink
-        : brand.colors.muted
+  const iconColor = isSaved ? brand.colors.signal : hovered ? brand.colors.primary : brand.colors.muted
   const scale = pressed ? 0.94 : hovered ? 1.06 : 1
   const shadow = hovered ? brand.shadow.lg : brand.shadow.md
 

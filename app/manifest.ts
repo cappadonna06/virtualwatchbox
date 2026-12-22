@@ -1,15 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { brand } from '@/lib/brand'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Virtual Watchbox',
     short_name: 'Watchbox',
     description:
-      'Virtual Watchbox is the digital home for watch collectors. Showcase what you own, follow what you love, and discover what’s next.',
+      'Build a watch collection, keep its records and explore your next watch.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF8F4',
-    theme_color: '#1A1410',
+    background_color: brand.colors.bg,
+    theme_color: brand.colors.primary,
     orientation: 'portrait-primary',
     scope: '/',
     lang: 'en',

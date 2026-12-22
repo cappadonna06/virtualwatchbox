@@ -160,7 +160,7 @@ export default function WatchPhotoGallery({ ownedWatchId, variant = 'sidebar' }:
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {PHOTO_TYPE_GROUPS.map(group => (
               <div key={group.label}>
-                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>{group.label}</div>
+                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>{group.label}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {group.types.map(t => (
                     <button
@@ -201,7 +201,7 @@ export default function WatchPhotoGallery({ ownedWatchId, variant = 'sidebar' }:
             width: '100%',
             padding: isSidebar ? '18px 14px' : '32px 24px',
             background: dragOver ? brand.colors.goldWash : brand.colors.slot,
-            border: `1.5px dashed ${dragOver ? brand.colors.gold : brand.colors.borderLight}`,
+            border: `1.5px dashed ${dragOver ? brand.colors.primary : brand.colors.borderLight}`,
             borderRadius: brand.radius.lg,
             cursor: uploading ? 'not-allowed' : 'pointer',
             display: 'flex',
@@ -264,7 +264,7 @@ export default function WatchPhotoGallery({ ownedWatchId, variant = 'sidebar' }:
                 gap: 8,
                 overflowX: 'auto',
                 paddingBottom: 4,
-                outline: dragOver ? `2px dashed ${brand.colors.gold}` : 'none',
+                outline: dragOver ? `2px dashed ${brand.colors.primary}` : 'none',
                 outlineOffset: 4,
                 borderRadius: brand.radius.sm,
               } : {
@@ -272,7 +272,7 @@ export default function WatchPhotoGallery({ ownedWatchId, variant = 'sidebar' }:
                 gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
                 gap: 16,
                 padding: dragOver ? 8 : 0,
-                outline: dragOver ? `2px dashed ${brand.colors.gold}` : 'none',
+                outline: dragOver ? `2px dashed ${brand.colors.primary}` : 'none',
                 outlineOffset: 4,
                 borderRadius: brand.radius.md,
               }}
@@ -384,7 +384,7 @@ function SortableThumb({
           }}>
             <DocTile type={photo.photoType ?? 'service_record'} size={isSidebar ? 24 : 40} />
             {!isSidebar && (
-              <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                 {photo.mimeType === 'application/pdf' ? 'PDF' : 'Document'}
               </span>
             )}
@@ -398,7 +398,7 @@ function SortableThumb({
             width: isSidebar ? 14 : 18,
             height: isSidebar ? 14 : 18,
             borderRadius: '50%',
-            background: brand.colors.gold,
+            background: brand.colors.primary,
             color: brand.colors.bg,
             display: 'flex',
             alignItems: 'center',

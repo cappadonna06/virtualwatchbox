@@ -28,7 +28,7 @@ export default function Poster({ params }: { params: { board: string } }) {
     <article className={styles.poster} data-poster data-curated={curated} data-region={!curated && board.id === 'region'} data-board={board.id}>
       <header>
         <div className={styles.posterTop}><span>VIRTUAL WATCHBOX</span><span>{board.title.toUpperCase()}</span></div>
-        <p className={styles.posterTitle}>The Watch <em>Draft</em></p>
+        <p className={styles.posterTitle}>The Watch Draft</p>
         <h1>{money(board.budget)} <span>for five watches</span></h1>
         <p>{curated ? 'Pick one per column. Repeat any tier.' : `${board.rule} Repeat tiers if you like.`}</p>
       </header>

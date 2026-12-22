@@ -25,7 +25,7 @@ interface HeaderPrimaryAction {
 
 interface Props {
   title: string
-  subtitle: string
+  subtitle?: string
   meta?: ReactNode
   summary?: ReactNode
   showAccentBar?: boolean
@@ -75,9 +75,7 @@ export default function WatchboxHeader({
         <h1 style={masthead.title}>
           {title}
         </h1>
-        <p style={{ ...masthead.subtitle, marginTop: 6 }}>
-          {subtitle}
-        </p>
+        {subtitle && <p style={{ ...masthead.subtitle, marginTop: 6 }}>{subtitle}</p>}
         {meta ? (
           <div
             style={{
@@ -178,7 +176,7 @@ function PrimaryActionControl({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: brand.colors.gold,
+            color: brand.colors.goldDeep,
             flexShrink: 0,
           }}
         >
@@ -403,7 +401,7 @@ function CompactViewToggle({
     },
     {
       id: 'cards' as const,
-      label: 'Cards',
+      label: 'Gallery',
       icon: (
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" />
@@ -430,29 +428,28 @@ function CompactViewToggle({
     <div
       style={{
         display: 'inline-flex',
-        border: `1px solid ${brand.colors.borderMid}`,
-        borderRadius: brand.radius.md,
+        borderBottom: `1px solid ${brand.colors.borderMid}`,
         background: brand.colors.bg,
-        overflow: 'hidden',
         flexShrink: 0,
       }}
     >
-      {tabs.map((tab, index) => {
+      {tabs.map(tab => {
         const isActive = activeView === tab.id
         return (
           <button
             key={tab.id}
             type="button"
             aria-label={tab.label}
+            aria-pressed={isActive}
+            title={tab.label}
             onClick={() => onChange(tab.id)}
             style={{
               width: 44,
               height: 40,
               border: 'none',
-              borderLeft: index > 0 ? `1px solid ${brand.colors.borderMid}` : 'none',
-              background: isActive ? brand.colors.ink : 'transparent',
-              color: isActive ? brand.colors.bg : brand.colors.ink,
-              opacity: isActive ? 1 : 0.4,
+              borderBottom: `2px solid ${isActive ? brand.colors.primary : 'transparent'}`,
+              background: 'transparent',
+              color: isActive ? brand.colors.ink : brand.colors.muted,
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',

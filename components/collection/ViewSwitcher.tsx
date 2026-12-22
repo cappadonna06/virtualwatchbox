@@ -23,7 +23,7 @@ const TABS: { id: View; label: string; icon: ReactNode; disabled?: boolean }[] =
   },
   {
     id: 'cards',
-    label: 'Cards',
+    label: 'Gallery',
     icon: (
       <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="3" y="3.5" width="6" height="13" rx="1.2" />
@@ -56,10 +56,7 @@ export default function ViewSwitcher({ activeView, setActiveView, availableViews
       role="tablist"
       style={{
         display: 'inline-flex',
-        gap: 2,
-        background: brand.colors.border,
-        borderRadius: brand.radius.sm,
-        padding: 3,
+        gap: 20,
       }}
     >
       {visibleTabs.map(tab => {
@@ -78,19 +75,19 @@ export default function ViewSwitcher({ activeView, setActiveView, availableViews
               alignItems: 'center',
               gap: 6,
               fontFamily: brand.font.sans,
-              fontSize: 12,
-              fontWeight: 500,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              padding: '7px 12px',
-              borderRadius: brand.radius.btn,
+              fontSize: 13,
+              fontWeight: isActive ? 600 : 450,
+              letterSpacing: 0,
+              padding: '11px 0 10px',
+              minHeight: 42,
               border: 'none',
+              borderBottom: `2px solid ${isActive ? brand.colors.primary : 'transparent'}`,
               cursor: disabled ? 'not-allowed' : 'pointer',
-              background: isActive ? brand.colors.white : 'transparent',
+              background: 'transparent',
               color: disabled ? brand.colors.borderLight : isActive ? brand.colors.ink : brand.colors.muted,
-              boxShadow: isActive ? brand.shadow.xs : 'none',
+              boxShadow: 'none',
               opacity: disabled ? 0.65 : 1,
-              transition: 'background 0.15s, color 0.15s',
+              transition: 'color 0.15s, border-color 0.15s',
             }}
           >
             {tab.icon}
@@ -100,8 +97,7 @@ export default function ViewSwitcher({ activeView, setActiveView, availableViews
                 style={{
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.10em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   background: brand.colors.bg,
                   color: brand.colors.muted,
                   padding: '1px 5px',

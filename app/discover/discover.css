@@ -107,7 +107,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,0.5) 30%, rgba(201,168,76,0.5) 70%, transparent);
+    background: var(--color-border);
   }
   .discover-upgrade-arrow > div:first-child { /* "STEP UP" kicker */
     margin-bottom: 0 !important;
@@ -148,4 +148,14 @@
     padding-top: 12px !important;
     margin-bottom: 10px !important;
   }
+}
+
+@media (max-width: 767px) {
+  .discover-feature { grid-template-columns: minmax(0, 1fr) !important; }
+  .discover-feature-photo { min-height: 320px !important; }
+  .discover-feature-copy { padding: 28px 20px !important; }
+  .discover-section-nav { top: 60px !important; background: var(--color-white) !important; border-bottom-color: var(--color-border) !important; }
+  .discover-section-nav-inner > a { color: var(--color-muted) !important; font-size: 13px !important; }
+  .discover-section-nav-inner > a[data-active="true"] { color: var(--color-primary) !important; }
+  .discover-heading { padding-top: 24px !important; }
 }

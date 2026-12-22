@@ -180,7 +180,7 @@ export default function CollectionPhotoView({
     ...sharedFrame,
     aspectRatio: FALLBACK_ASPECT,
     background: dragging ? brand.colors.goldWash : brand.colors.white,
-    border: `${dragging ? 2 : 1.5}px dashed ${dragging ? brand.colors.gold : brand.colors.border}`,
+    border: `${dragging ? 2 : 1.5}px dashed ${dragging ? brand.colors.primary : brand.colors.border}`,
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -198,7 +198,7 @@ export default function CollectionPhotoView({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        <CameraIcon size={32} color={dragging ? brand.colors.gold : brand.colors.muted} />
+        <CameraIcon size={32} color={dragging ? brand.colors.primary : brand.colors.muted} />
         <h2
           style={{
             fontFamily: brand.font.serif,
@@ -316,7 +316,7 @@ function DropOverlay() {
         position: 'absolute',
         inset: 0,
         background: 'rgba(184,150,77,0.18)',
-        border: `2px dashed ${brand.colors.gold}`,
+        border: `2px dashed ${brand.colors.primary}`,
         borderRadius: brand.radius.lg,
         display: 'flex',
         alignItems: 'center',

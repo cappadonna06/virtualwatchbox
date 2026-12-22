@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
 
 interface ShareWatch {
   id: string
@@ -49,8 +50,7 @@ const microLabel: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -97,7 +97,7 @@ export default function ShareBoxModal({
     setTimeout(() => setCopied(false), 1800)
   }
 
-  const text = encodeURIComponent(`My Virtual Watchbox — ${watches.length} watches.`)
+  const text = encodeURIComponent(`My Virtual Watchbox · ${watches.length} watches.`)
   const enc = encodeURIComponent(effectiveShareUrl)
 
   return (
@@ -153,7 +153,7 @@ export default function ShareBoxModal({
             >
               {title ? title : (
                 <>
-                  Your Public <em style={{ fontStyle: 'italic' }}>Watchbox.</em>
+                  Share your watchbox
                 </>
               )}
             </h3>
@@ -261,8 +261,7 @@ export default function ShareBoxModal({
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 500,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 padding: '7px 12px',
                 background: copied ? SUCCESS_BG : brand.colors.ink,
                 color: copied ? SUCCESS_GREEN : brand.colors.bg,
@@ -395,8 +394,8 @@ function ToggleChip({
           width: 14,
           height: 14,
           borderRadius: 3,
-          border: `1px solid ${active ? brand.colors.gold : brand.colors.borderLight}`,
-          background: active ? brand.colors.gold : 'transparent',
+          border: `1px solid ${active ? brand.colors.primary : brand.colors.borderLight}`,
+          background: active ? brand.colors.primary : 'transparent',
           color: brand.colors.white,
         }}
       >
@@ -438,8 +437,7 @@ function ShareTargetBtn({
         fontFamily: brand.font.sans,
         fontSize: 12,
         fontWeight: 500,
-        letterSpacing: '0.1em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
         padding: '14px 10px 12px',
         background: 'transparent',
         color: brand.colors.ink,
@@ -585,9 +583,8 @@ function OGPreview({
     fontFamily: brand.font.sans,
     fontSize: 24,
     fontWeight: 500,
-    letterSpacing: '0.24em',
-    textTransform: 'uppercase',
-    color: 'rgba(255,255,255,0.7)',
+    letterSpacing: 0,
+    color: brand.colors.onDarkMuted,
   }
 
   return (
@@ -598,8 +595,8 @@ function OGPreview({
         aspectRatio: `${OG_W} / ${OG_H}`,
         borderRadius: 10,
         overflow: 'hidden',
-        background: 'linear-gradient(160deg, #1e1b16 0%, #2a2420 100%)',
-        border: '1px solid #2A2520',
+        background: brand.colors.primary,
+        border: `1px solid ${brand.colors.primary}`,
         containerType: 'inline-size',
       }}
     >
@@ -617,15 +614,6 @@ function OGPreview({
           display: 'flex',
         }}
       >
-        <div
-          aria-hidden
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'radial-gradient(ellipse 60% 55% at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 70%)',
-          }}
-        />
-
         {/* Left column */}
         <div
           style={{
@@ -644,8 +632,7 @@ function OGPreview({
                 fontFamily: brand.font.sans,
                 fontSize: 26,
                 fontWeight: 700,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 color: brand.colors.gold,
                 lineHeight: 1.1,
                 marginBottom: 28,
@@ -654,14 +641,13 @@ function OGPreview({
                 maxWidth: '100%',
               }}
             >
-              {isPlayground ? 'Dream Box' : 'Virtual Watchbox'}
+              <BrandLogo tone="dark" width={286} />
             </div>
             {isPlayground ? (
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <div
                   style={{
                     fontFamily: brand.font.serif,
-                    fontStyle: 'italic',
                     fontSize: titleSize,
                     color: brand.colors.bg,
                     fontWeight: 400,
@@ -676,9 +662,8 @@ function OGPreview({
                     fontFamily: brand.font.sans,
                     fontSize: 22,
                     fontWeight: 500,
-                    letterSpacing: '0.22em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.6)',
+                    letterSpacing: 0,
+                    color: brand.colors.onDarkMuted,
                     marginTop: 18,
                   }}
                 >
@@ -702,10 +687,9 @@ function OGPreview({
                 <div
                   style={{
                     fontFamily: brand.font.serif,
-                    fontStyle: 'italic',
                     fontSize: titleSize,
                     color: brand.colors.bg,
-                    fontWeight: 300,
+                    fontWeight: 400,
                     lineHeight: 1.05,
                   }}
                 >
@@ -734,7 +718,7 @@ function OGPreview({
                     fontFamily: brand.font.serif,
                     fontSize: 64,
                     fontWeight: 500,
-                    color: brand.colors.gold,
+                    color: brand.colors.onDark,
                     lineHeight: 1,
                     letterSpacing: '-0.01em',
                   }}
@@ -762,8 +746,7 @@ function OGPreview({
             style={{
               width: wbSize.boxW,
               height: wbSize.boxH,
-              background: 'linear-gradient(180deg, #C9A04C 0%, #B58836 100%)',
-              border: '1px solid #A87A2E',
+              background: brand.watchbox.ashWood,
               borderRadius: 8,
               padding: wbSize.innerPad,
               display: 'flex',
@@ -784,8 +767,8 @@ function OGPreview({
                         width: wbSize.cellW,
                         height: wbSize.cellH,
                         borderRadius: 5,
-                        background: w ? brand.colors.slot : '#F5EFE5',
-                        border: w ? '1px solid #E0DAD0' : '2px dashed #D0C9BE',
+                        background: w ? brand.colors.slot : brand.colors.paperWarm,
+                        border: `1px solid ${w ? brand.colors.border : brand.colors.borderSlot}`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',

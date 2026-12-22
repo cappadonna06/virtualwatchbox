@@ -339,7 +339,7 @@ export default function AdminSubmissionsPage() {
                     {group.duplicates.length > 0 && (
                       <>
                         {' · '}
-                        <span style={{ color: brand.colors.gold, fontWeight: 600 }}>
+                        <span style={{ color: brand.colors.goldDeep, fontWeight: 600 }}>
                           + {group.duplicates.length} duplicate submission{group.duplicates.length > 1 ? 's' : ''}
                         </span>
                       </>
@@ -416,7 +416,7 @@ function ReadOnlyFields({ row }: { row: PendingRow }) {
     <div style={{ minWidth: 0 }}>
       <div style={{
         fontFamily: brand.font.sans, fontSize: 10, fontWeight: 600,
-        letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.gold, marginBottom: 4,
+        letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 4,
       }}>
         {row.brand}
       </div>
@@ -440,7 +440,7 @@ function ReadOnlyFields({ row }: { row: PendingRow }) {
         {row.estimated_value ? (
           <>
             <span style={{ color: brand.colors.borderMid }}>·</span>
-            <span style={{ color: brand.colors.gold, fontFamily: brand.font.serif, fontSize: 13 }}>
+            <span style={{ color: brand.colors.goldDeep, fontFamily: brand.font.serif, fontSize: 13 }}>
               ${row.estimated_value.toLocaleString()}
             </span>
           </>

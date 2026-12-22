@@ -51,7 +51,7 @@ function FacetChip({ label, count, active, onClick }: { label: string; count?: n
 function FacetGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 10 }}>{label}</div>
+      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 10 }}>{label}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>{children}</div>
     </div>
   )
@@ -194,7 +194,7 @@ export function FilterBar({
         </button>
       ))}
       {activeCount > 1 && (
-        <button type="button" onClick={clearAll} style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, paddingLeft: 4 }}>Clear</button>
+        <button type="button" onClick={clearAll} style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, paddingLeft: 4 }}>Clear</button>
       )}
     </div>
   )
@@ -225,14 +225,14 @@ export function FilterBar({
                 <FilterPanelBody straps={straps} filters={filters} setFilters={setFilters} watches={watches} />
                 {activeCount > 0 && (
                   <div style={{ marginTop: 18, paddingTop: 14, borderTop: `1px solid ${brand.colors.border}`, display: 'flex', justifyContent: 'flex-end' }}>
-                    <button type="button" onClick={clearAll} style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted, background: 'none', border: 'none', cursor: 'pointer' }}>Clear all</button>
+                    <button type="button" onClick={clearAll} style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted, background: 'none', border: 'none', cursor: 'pointer' }}>Clear all</button>
                   </div>
                 )}
               </div>
             )}
           </div>
           {chipsStrip || <div style={{ flex: '1 1 0' }} />}
-          <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14, color: brand.colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
             {shown === total ? `${total} straps` : `${shown} of ${total} straps`}
           </span>
           {sortControl}

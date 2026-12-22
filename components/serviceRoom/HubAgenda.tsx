@@ -41,7 +41,7 @@ function AttentionCard({ sw, now, onPick, onLog, isMobile }: { sw: ServiceWatch;
     <div className="service-attention-card" style={{
       display: 'grid', gridTemplateColumns: `${imgCol}px 1fr`, gap: isMobile ? 14 : 22, padding: isMobile ? 15 : 20,
       background: brand.colors.white, border: `1px solid ${brand.colors.border}`,
-      borderLeft: `3px solid ${st.dot}`, borderRadius: brand.radius.xl, boxShadow: brand.shadow.xs,
+      borderRadius: brand.radius.xl, boxShadow: brand.shadow.xs,
     }}>
       <button type="button" onClick={() => onPick(sw)} aria-label={`Open ${sw.watch.brand} ${sw.watch.model} dossier`} style={{ width: imgCol, height: '100%', minHeight: imgCol, alignSelf: 'stretch', background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {isMobile ? (

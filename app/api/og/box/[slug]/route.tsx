@@ -1,7 +1,10 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
+import { brand } from '@/lib/brand'
+import { BrandLogo } from '@/components/BrandLockup'
+import { loadShareThumbnail } from '@/lib/watchImages/shareThumbnail'
 
-export const runtime = 'edge'
+export const runtime = 'nodejs'
 
 const W = 1200
 const H = 630
@@ -15,31 +18,22 @@ const SLOT_LAYOUTS: Record<number, { cols: number; rows: number }> = {
 }
 
 const COLORS = {
-  bg: '#FAF8F4',
-  ink: '#1A1410',
-  muted: '#A89880',
-  gold: '#C9A84C',
-  goldText: 'rgba(201,168,76,0.85)',
-  bgWhite: '#FAF8F4',
-  slot: '#FFFCF7',
-  slotBorder: '#E0DAD0',
-  emptySlot: '#F5EFE5',
-  frameTop: '#C9A04C',
-  frameBottom: '#B58836',
-  frameBorder: '#A87A2E',
-  darkStart: '#1e1b16',
-  darkEnd: '#2a2420',
+  bg: brand.colors.bg,
+  ink: brand.colors.ink,
+  muted: brand.colors.muted,
+  gold: brand.colors.gold,
+  goldText: brand.colors.onDarkMuted,
+  bgWhite: brand.colors.onDark,
+  slot: brand.colors.slot,
+  slotBorder: brand.colors.border,
+  emptySlot: brand.colors.paperWarm,
+  frame: brand.watchbox.ashWood,
+  darkStart: brand.colors.primary,
+  darkEnd: brand.colors.heroDark2,
 }
 
 function fmtUsd(n: number) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
-}
-
-// Satori in next/og (Next 14.2) doesn't reliably decode WebP. The watch asset
-// pipeline emits PNG twins next to every WebP, so rewrite to PNG here.
-function toPng(url: string | null): string | null {
-  if (!url) return null
-  return url.replace(/\/processed\/webp\/([^/?#]+)\.webp(\?.*)?$/i, '/processed/$1.png$2')
 }
 
 export async function GET(
@@ -56,7 +50,7 @@ export async function GET(
   const slotsRaw = Number(searchParams.get('slots') ?? 6)
   const slotCount = SLOT_LAYOUTS[slotsRaw] ? slotsRaw : 6
   const layout = SLOT_LAYOUTS[slotCount]
-  const images: (string | null)[] = Array.from({ length: slotCount }, (_, i) => toPng(searchParams.get(`img${i}`)))
+  const images = await Promise.all(Array.from({ length: slotCount }, (_, i) => loadShareThumbnail(searchParams.get(`img${i}`))))
   const showCount = searchParams.get('c') !== '0'
   const showValue = searchParams.get('v') !== '0'
   const showBrands = searchParams.get('b') !== '0'
@@ -71,19 +65,10 @@ export async function GET(
           width: W,
           height: H,
           display: 'flex',
-          background: `linear-gradient(160deg, ${COLORS.darkStart} 0%, ${COLORS.darkEnd} 100%)`,
+          background: COLORS.darkStart,
           position: 'relative',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: `radial-gradient(ellipse 60% 55% at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 70%)`,
-            display: 'flex',
-          }}
-        />
-
         <div
           style={{
             width: LEFT_W,
@@ -99,8 +84,7 @@ export async function GET(
                 fontFamily: 'sans-serif',
                 fontSize: 26,
                 fontWeight: 700,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
+
                 color: COLORS.gold,
                 lineHeight: 1.1,
                 marginBottom: 28,
@@ -109,7 +93,7 @@ export async function GET(
                 maxWidth: '100%',
               }}
             >
-              {isPlayground ? 'Dream Box' : 'Virtual Watchbox'}
+              <BrandLogo tone="dark" width={286} responsive={false} />
             </div>
             {isPlayground ? (
               <PlaygroundTitle boxTitle={boxTitle || 'Dream Box'} handle={handle} />
@@ -205,10 +189,10 @@ function CollectionTitle({ handle }: { handle: string }) {
       <div
         style={{
           fontFamily: 'serif',
-          fontStyle: 'italic',
+
           fontSize: size,
           color: COLORS.bgWhite,
-          fontWeight: 300,
+          fontWeight: 400,
           lineHeight: 1.05,
           display: 'flex',
         }}
@@ -228,7 +212,7 @@ function PlaygroundTitle({ boxTitle, handle }: { boxTitle: string; handle: strin
       <div
         style={{
           fontFamily: 'serif',
-          fontStyle: 'italic',
+
           fontSize: size,
           color: COLORS.bgWhite,
           fontWeight: 400,
@@ -244,9 +228,8 @@ function PlaygroundTitle({ boxTitle, handle }: { boxTitle: string; handle: strin
           fontFamily: 'sans-serif',
           fontSize: 22,
           fontWeight: 500,
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.6)',
+
+          color: brand.colors.onDarkMuted,
           marginTop: 18,
           display: 'flex',
         }}
@@ -278,16 +261,15 @@ function BottomMeta({
     fontFamily: 'sans-serif',
     fontSize: 24,
     fontWeight: 500,
-    letterSpacing: '0.24em',
-    textTransform: 'uppercase',
-    color: 'rgba(255,255,255,0.7)',
+    letterSpacing: 0,
+    color: brand.colors.onDarkMuted,
     display: 'flex',
   }
   const big: React.CSSProperties = {
     fontFamily: 'serif',
     fontSize: 64,
     fontWeight: 500,
-    color: '#C9A84C',
+    color: brand.colors.onDark,
     lineHeight: 1,
     letterSpacing: '-0.01em',
     display: 'flex',
@@ -338,8 +320,7 @@ function Watchbox({ images, cols, rows }: { images: (string | null)[]; cols: num
       style={{
         width: boxW,
         height: boxH,
-        background: `linear-gradient(180deg, ${COLORS.frameTop} 0%, ${COLORS.frameBottom} 100%)`,
-        border: `1px solid ${COLORS.frameBorder}`,
+        background: COLORS.frame,
         borderRadius: 8,
         padding: innerPad,
         display: 'flex',
@@ -361,7 +342,7 @@ function Watchbox({ images, cols, rows }: { images: (string | null)[]; cols: num
                   height: cellH,
                   borderRadius: 5,
                   background: img ? COLORS.slot : COLORS.emptySlot,
-                  border: img ? `1px solid ${COLORS.slotBorder}` : '2px dashed #D0C9BE',
+                  border: img ? `1px solid ${COLORS.slotBorder}` : `1px solid ${brand.colors.borderSlot}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

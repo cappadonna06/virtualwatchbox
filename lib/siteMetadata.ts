@@ -11,8 +11,8 @@ export const privatePageMetadata: Metadata = {
 
 export const publicPages = {
   '/': {
-    title: 'Virtual Watchbox | Watch Collection Tracker & Dream Box Builder',
-    description: 'Build a digital watch box for your collection, track service records, and plan your next watch. Try the Playground to create a dream collection for free.',
+    title: 'Virtual Watchbox | Watch Collection Tracker & Dream Boxes',
+    description: 'Organize your watches in a virtual watch box. Track service records, try new straps and build a dream collection for free.',
   },
   '/collection': {
     title: 'Watch Collection Tracker',

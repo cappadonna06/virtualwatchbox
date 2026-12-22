@@ -57,24 +57,14 @@ export default function SyncRibbon({
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: 12,
-        padding: '9px 16px',
+        gap: 8,
+        padding: '7px 12px',
         marginBottom: 12,
         background: brand.colors.goldWash,
         border: `1px solid ${brand.colors.goldLine}`,
         borderRadius: brand.radius.sm,
       }}
     >
-      <span
-        aria-hidden="true"
-        style={{
-          width: 6,
-          height: 6,
-          borderRadius: '50%',
-          background: brand.colors.gold,
-          flexShrink: 0,
-        }}
-      />
       <span
         style={{
           fontFamily: brand.font.sans,
@@ -96,7 +86,7 @@ export default function SyncRibbon({
           letterSpacing: '0.01em',
         }}
       >
-        Sync to every device →
+        Sync collection →
       </Link>
       <button
         type="button"
