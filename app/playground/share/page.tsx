@@ -105,7 +105,7 @@ export default async function SharedPlaygroundPage({ searchParams }: Props) {
     }}>
       <header style={{ textAlign: 'center', marginBottom: 26 }}>
         <p style={{
-          fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.16em',
+          fontSize: 11, fontWeight: 600, letterSpacing: 0,
           color: brand.colors.goldDeep, margin: '0 0 8px',
         }}>Virtual Watchbox</p>
         <h1 style={heading}>{share.challenge ? draftName(share.challenge) : SHARE_TITLE}</h1>

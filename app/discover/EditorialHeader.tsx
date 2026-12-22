@@ -3,84 +3,16 @@
 import type { ReactNode } from 'react'
 import { brand } from '@/lib/brand'
 
-type Props = {
-  kicker: string
-  title: string
-  italic?: boolean
-  sub?: string
-  action?: ReactNode
-}
+type Props = { kicker: string; title: string; italic?: boolean; sub?: string; action?: ReactNode }
 
-export default function EditorialHeader({ kicker, title, italic = true, sub, action }: Props) {
+export default function EditorialHeader({ title, sub, action }: Props) {
   return (
-    <div
-      className="discover-section-head"
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr auto',
-        gap: 24,
-        alignItems: 'baseline',
-        marginBottom: 28,
-        paddingBottom: 16,
-        borderBottom: `1px solid ${brand.colors.border}`,
-      }}
-    >
+    <header className="discover-section-head" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: 20, alignItems: 'end', marginBottom: 24, paddingBottom: 16, borderBottom: `1px solid ${brand.colors.border}` }}>
       <div>
-        <div
-          style={{
-            fontFamily: brand.font.sans,
-            fontSize: 12,
-            fontWeight: 600,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: brand.colors.goldDeep,
-            marginBottom: 10,
-          }}
-        >
-          {kicker}
-        </div>
-        <h2
-          style={{
-            fontFamily: brand.font.serif,
-            fontWeight: 400,
-            fontSize: 30,
-            lineHeight: 1,
-            letterSpacing: '-0.008em',
-            color: brand.colors.ink,
-            margin: 0,
-          }}
-        >
-          {italic ? <em style={{ fontStyle: 'italic' }}>{title}</em> : title}
-        </h2>
+        <h2 style={{ fontFamily: brand.font.serif, fontWeight: 500, fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: 1.13, margin: 0, color: brand.colors.ink }}>{title}</h2>
+        {sub && <p style={{ fontSize: 14, color: brand.colors.muted, lineHeight: 1.5, margin: '8px 0 0', maxWidth: 650 }}>{sub}</p>}
       </div>
-      {(sub || action) && (
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end',
-            gap: 10,
-            alignSelf: 'end',
-            maxWidth: 320,
-          }}
-        >
-          {sub && (
-            <div
-              style={{
-                fontFamily: brand.font.sans,
-                fontSize: 12,
-                color: brand.colors.muted,
-                letterSpacing: '0.04em',
-                textAlign: 'right',
-                textWrap: 'pretty',
-              }}
-            >
-              {sub}
-            </div>
-          )}
-          {action}
-        </div>
-      )}
-    </div>
+      {action && <div>{action}</div>}
+    </header>
   )
 }

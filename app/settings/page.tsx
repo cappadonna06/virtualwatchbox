@@ -57,8 +57,7 @@ const sectionSubheadStyle: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
   marginBottom: 16,
 }
@@ -67,8 +66,7 @@ const metaLabelStyle: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -623,7 +621,7 @@ export default function SettingsPage() {
                 style={{
                   fontFamily: brand.font.sans,
                   fontSize: 12,
-                  color: brand.colors.gold,
+                  color: brand.colors.goldDeep,
                   marginTop: 8,
                   display: 'inline-block',
                   textDecoration: 'none',

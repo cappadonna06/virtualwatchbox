@@ -19,8 +19,7 @@ const marketCta: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 500,
-  letterSpacing: '0.12em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.ink,
   textDecoration: 'none',
 }
@@ -86,8 +85,7 @@ export default function TargetsGrailSection({ kicker }: { kicker: string }) {
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 600,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             textDecoration: 'none',
             borderBottom: `1px solid ${brand.colors.gold}`,
@@ -97,7 +95,7 @@ export default function TargetsGrailSection({ kicker }: { kicker: string }) {
         >
           + Add a target
         </Link>
-        <span style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 15, color: brand.colors.muted, letterSpacing: '0.02em' }}>
+        <span style={{ fontFamily: brand.font.serif,  fontSize: 15, color: brand.colors.muted, letterSpacing: '0.02em' }}>
           {nextTargetWatches.length >= 3
             ? 'Target list full. Remove one from its detail sidebar to add another.'
             : 'Open a followed watch and choose “Set as Target” to track it here.'}
@@ -178,8 +176,7 @@ function GrailCard({ watch }: { watch: CatalogWatch }) {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               lineHeight: 1,
             }}
           >
@@ -192,8 +189,7 @@ function GrailCard({ watch }: { watch: CatalogWatch }) {
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 600,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             marginBottom: 6,
           }}
@@ -203,7 +199,7 @@ function GrailCard({ watch }: { watch: CatalogWatch }) {
         <div
           style={{
             fontFamily: brand.font.serif,
-            fontStyle: 'italic',
+
             fontSize: 34,
             fontWeight: 400,
             lineHeight: 1.05,
@@ -274,8 +270,7 @@ function TargetCard({ target, watch }: { target: WatchTarget; watch: CatalogWatc
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 600,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.muted,
             zIndex: 1,
           }}
@@ -299,8 +294,7 @@ function TargetCard({ target, watch }: { target: WatchTarget; watch: CatalogWatc
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 600,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             marginBottom: 6,
           }}
@@ -312,7 +306,7 @@ function TargetCard({ target, watch }: { target: WatchTarget; watch: CatalogWatc
             fontFamily: brand.font.serif,
             fontSize: 22,
             fontWeight: 400,
-            fontStyle: 'italic',
+
             lineHeight: 1.1,
             color: brand.colors.ink,
             marginBottom: 6,
@@ -376,8 +370,7 @@ function TargetMeta({ label, value }: { label: string; value: string }) {
           fontFamily: brand.font.sans,
           fontSize: 11,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.muted,
         }}
       >

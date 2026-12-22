@@ -1,11 +1,13 @@
-# Virtual Watchbox — Design System
+# Virtual Watchbox / Design System V2
+
+Read [PRODUCT.md](../PRODUCT.md) and [DESIGN.md](../DESIGN.md) for the current direction. See [Design V2 proposal](DESIGN-V2-PROPOSAL.md) for the rationale and full review plan.
 
 ## Source of truth
 
 | Artifact | Path | Purpose |
 |---|---|---|
-| Design system reference | `docs/design-system/claude-v1/` | Canonical visual reference from initial design pass |
-| CSS token definitions | `docs/design-system/claude-v1/colors_and_type.css` | Full CSS custom property definitions |
+| Design system reference | `docs/design-system/claude-v1/` | Historical reference for the initial design pass |
+| CSS token definitions | `docs/design-system/claude-v1/colors_and_type.css` | Historical CSS token definitions |
 | Add Watch design handoff | `docs/design-system/claude-v1/design_handoff_add_watch/` | Component specs for the add-watch flow |
 | Preview files | `docs/design-system/claude-v1/preview/` | HTML swatches for colors, type, spacing, components |
 | TypeScript token module | `lib/brand.ts` | Shared token constants for inline styles |
@@ -74,26 +76,19 @@ The canonical product dropdown is the shared sort control in `components/collect
 - **Use case** — luxury control surfaces like ordering, sorting, and compact product filters.
 - **Trigger copy** — use a semantic label like `Order`, then show the active value. Do not repeat prefixes like `Sort: Brand`, `Sort: Value`, etc.
 - **Option copy** — use plain domain labels. For collection ordering, the canonical set is `Watchbox`, `Brand`, `Value`, `Type`.
-- **Trigger surface** — white fill, light border, soft shadow, 40px height, right-aligned chevron.
+- **Trigger surface** — white fill, light border, compact 40px height, right-aligned chevron.
 - **Menu surface** — white card, 8px offset below trigger, rounded corners, elevated shadow, compact inner padding.
-- **Selected option** — subtle gold wash, soft gold outline, gold check, ink text.
+- **Selected option** — subtle petrol wash, petrol outline and check, ink text.
 - **Hover state** — warm slot-toned fill, not browser blue.
 
 This control should feel like jewelry-case hardware, not OS chrome.
 
 ---
 
-## Color palette at a glance
+## Color and typography at a glance
 
-| Token | Hex | Role |
-|---|---|---|
-| `brand.colors.bg` | `#FAF8F4` | Page background — warm cream |
-| `brand.colors.slot` | `#FFFCF7` | Watch slot / card fill |
-| `brand.colors.ink` | `#1A1410` | Primary text, dark buttons |
-| `brand.colors.muted` | `#A89880` | Secondary text, labels |
-| `brand.colors.gold` | `#C9A84C` | Accent — prices, active, brand labels |
-| `brand.colors.dark` | `#2A2520` | Dark badge background |
-| `brand.colors.white` | `#FFFFFF` | Pure white card surfaces |
-| `brand.colors.border` | `#EAE5DC` | Primary dividers |
-| `brand.colors.borderMid` | `#E8E2D8` | Card borders |
-| `brand.colors.borderLight` | `#D4CBBF` | Secondary borders, light buttons |
+The current palette and type roles are documented in [DESIGN.md](../DESIGN.md). The legacy gold token names remain compatibility keys for selection and accent styling. For new controls use `brand.colors.primary`, `brand.colors.signal`, and their contrast-appropriate companions.
+
+## Review workflow
+
+Use Impeccable's focused critique/audit/quality checks with the project brief, Taste for composition exploration, and Hallmark for a second visual opinion. Plan a concrete UI action or content hierarchy before choosing a visual treatment. Run the production build and review actual rendered desktop and mobile screens, including populated, empty, error, and keyboard states. Use a pinned local version of external checks and document deliberate exceptions for material realism, data and semantic controls.

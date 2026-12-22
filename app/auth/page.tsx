@@ -4,6 +4,7 @@ import { Suspense, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { brand } from '@/lib/brand'
+import { BrandMark } from '@/components/BrandLockup'
 import { createClient } from '@/lib/supabase/client'
 import TurnstileWidget, { type TurnstileHandle } from '@/components/auth/TurnstileWidget'
 
@@ -106,35 +107,15 @@ function AuthPageInner() {
     >
       <div style={{ width: '100%', maxWidth: 420 }}>
 
-        {/* Wordmark */}
-        <div style={{ textAlign: 'center', marginBottom: 8 }}>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: brand.font.serif,
-              fontSize: 22,
-              fontWeight: 500,
-              letterSpacing: '0.04em',
-              color: brand.colors.ink,
-            }}
-          >
-            Virtual Watchbox
-          </p>
-        </div>
-
-        {/* Gold rule */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 36 }}>
-          <div style={{ width: 36, height: 1, background: brand.colors.gold }} />
-        </div>
-
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 28 }}><BrandMark size={48} /></div>
         {/* Card */}
         <div
           style={{
             background: brand.colors.white,
             border: `1px solid ${brand.colors.border}`,
-            borderRadius: brand.radius.xl,
+            borderRadius: brand.radius.btn,
             padding: '40px 40px 36px',
-            boxShadow: brand.shadow.md,
+
           }}
         >
           {authState === 'sent' ? (
@@ -154,15 +135,15 @@ function AuthPageInner() {
                 }}
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M2 6l8 5 8-5" stroke={brand.colors.gold} strokeWidth="1.4" strokeLinecap="round" />
-                  <rect x="2" y="4" width="16" height="12" rx="2" stroke={brand.colors.gold} strokeWidth="1.4" />
+                  <path d="M2 6l8 5 8-5" stroke={brand.colors.primary} strokeWidth="1.4" strokeLinecap="round" />
+                  <rect x="2" y="4" width="16" height="12" rx="2" stroke={brand.colors.primary} strokeWidth="1.4" />
                 </svg>
               </div>
               <p
                 style={{
                   fontFamily: brand.font.serif,
-                  fontSize: 22,
-                  fontWeight: 400,
+                  fontSize: 30,
+                  fontWeight: 500,
                   color: brand.colors.ink,
                   margin: '0 0 10px',
                 }}
@@ -203,8 +184,8 @@ function AuthPageInner() {
               <p
                 style={{
                   fontFamily: brand.font.serif,
-                  fontSize: 22,
-                  fontWeight: 400,
+                  fontSize: 30,
+                  fontWeight: 500,
                   color: brand.colors.ink,
                   margin: '0 0 6px',
                   textAlign: 'center',
@@ -225,23 +206,6 @@ function AuthPageInner() {
               >
                 Save your collection across devices.
               </p>
-
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: '0 0 26px',
-                  textAlign: 'center',
-                  fontFamily: brand.font.sans,
-                  fontSize: 14,
-                  color: brand.colors.muted,
-                  lineHeight: 1.7,
-                  letterSpacing: '0.01em',
-                }}
-              >
-                <li>Every watch on every device.</li>
-                <li>A public profile, a featured timepiece.</li>
-              </ul>
 
               {/* Google button */}
               <p
@@ -322,8 +286,7 @@ function AuthPageInner() {
                     fontFamily: brand.font.sans,
                     fontSize: 11,
                     fontWeight: 500,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
+                    letterSpacing: 0,
                     color: brand.colors.muted,
                     marginBottom: 8,
                   }}

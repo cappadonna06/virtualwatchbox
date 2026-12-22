@@ -47,29 +47,30 @@ export default function WatchCard({ watch, isActive, onSelect, mode = 'collectio
   return (
     <div
       onClick={onSelect}
+      role="button"
+      tabIndex={0}
+      aria-label={`${watch.brand} ${watch.model}`}
+      aria-pressed={isActive}
+      onKeyDown={event => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onSelect() } }}
       style={{
         position: 'relative',
         cursor: 'pointer',
         background: brand.colors.white,
-        border: isActive
-          ? `2px solid ${brand.colors.gold}`
-          : `1px solid ${brand.colors.borderMid}`,
-        borderRadius: brand.radius.lg,
-        overflow: 'hidden',
-        boxShadow: isActive
-          ? brand.shadow.gold
-          : brand.shadow.xs,
-        transition: `box-shadow ${brand.transition.base}, border-color ${brand.transition.base}`,
+        borderBottom: `1px solid ${brand.colors.borderMid}`,
+        outline: isActive ? `2px solid ${brand.colors.primary}` : undefined,
+        outlineOffset: 3,
+        overflow: 'visible',
+        transition: `outline-color ${brand.transition.base}`,
       }}
     >
       {/* Image / dial section */}
       <div
         style={{
-          background: brand.colors.bg,
+          background: brand.colors.paper,
           aspectRatio: '4/3',
           position: 'relative',
           overflow: 'hidden',
-          borderBottom: `1px solid ${brand.colors.borderMid}`,
+
         }}
       >
         <WatchImageOrDial
@@ -94,15 +95,14 @@ export default function WatchCard({ watch, isActive, onSelect, mode = 'collectio
       </div>
 
       {/* Info section */}
-      <div style={{ padding: '14px 16px 16px' }}>
+      <div style={{ padding: '14px 0 16px' }}>
         <div
           style={{
             fontFamily: brand.font.sans,
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: brand.colors.goldDeep,
+
+            color: brand.colors.primary,
             marginBottom: 4,
           }}
         >
@@ -111,8 +111,8 @@ export default function WatchCard({ watch, isActive, onSelect, mode = 'collectio
         <div
           style={{
             fontFamily: brand.font.serif,
-            fontSize: 20,
-            fontWeight: 400,
+            fontSize: 21,
+            fontWeight: 500,
             color: brand.colors.ink,
             lineHeight: 1.15,
             marginBottom: 4,
@@ -160,12 +160,7 @@ export default function WatchCard({ watch, isActive, onSelect, mode = 'collectio
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 500,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            background: brand.colors.dark,
-            color: brand.colors.bg,
-            padding: '3px 9px',
-            borderRadius: brand.radius.pill,
+            color: brand.colors.muted,
             marginBottom: 12,
           }}
         >
@@ -175,8 +170,9 @@ export default function WatchCard({ watch, isActive, onSelect, mode = 'collectio
         {/* Estimated value */}
         <div
           style={{
-            fontFamily: brand.font.serif,
-            fontSize: 27,
+            fontFamily: brand.font.sans,
+            fontSize: 21,
+            fontVariantNumeric: 'tabular-nums',
             fontWeight: 500,
             color: brand.colors.ink,
             marginBottom: 10,

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1A1410"></rect>
-  <text x="32" y="42" text-anchor="middle" font-family="&#39;Cormorant Garamond&#39;, Georgia, &#39;Times New Roman&#39;, serif" font-weight="500" font-size="38" letter-spacing="-2.4" fill="#C9A84C">VW</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="5" fill="#163D46"/><path d="M8 10.5 14 28.5 20 11.5 26 28.5 32 10.5" stroke="#F5FAFA" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 28.5V33" stroke="#F28A69" stroke-width="2.5" stroke-linecap="square"/></svg>

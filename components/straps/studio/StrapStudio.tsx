@@ -4,12 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { brand } from '@/lib/brand'
-import type { CaseOnlyEntry } from '@/lib/caseOnlyImages'
 import { useIsMobile } from '@/components/collection/useResponsiveState'
 import { Kicker, SpecBadge } from '@/components/straps/atoms'
 import type { StudioStrap } from '@/lib/strapStudio'
 import { useStudioController, type StudioController } from './useStudioController'
-import StudioComposite, { WornStrapPreview } from './StudioComposite'
+import StudioComposite, { FullStrapPreview } from './StudioComposite'
 import StudioArrow from './StudioArrow'
 import StrapPickerTray from './StrapPickerTray'
 import WatchPickerDropdown from './WatchPickerDropdown'
@@ -68,7 +67,7 @@ export default function StrapStudio() {
       <section aria-label="Watch preview" style={{
         padding: isMobile ? '4px 12px 10px' : '4px 24px 0',
         position: 'sticky',
-        top: isMobile ? 80 : 77,
+        top: 61,
         zIndex: 2,
         background: brand.studio.canvas,
       }}>
@@ -114,7 +113,7 @@ function Masthead({ c, isMobile, stacked }: { c: StudioController; isMobile: boo
       <div
         style={{
           justifySelf: 'center', font: `600 ${isMobile ? 10.5 : 12}px ${brand.font.sans}`,
-          letterSpacing: isMobile ? '0.18em' : '0.32em', textTransform: 'uppercase', color: brand.colors.goldDeep,
+          letterSpacing: 0, color: brand.colors.primary,
           whiteSpace: 'nowrap', gridColumn: stacked ? '1 / -1' : undefined, gridRow: stacked ? 2 : undefined,
         }}
       >
@@ -216,7 +215,7 @@ function CaptionBlock({ c, isMobile }: { c: StudioController; isMobile: boolean 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: c.reducedMotion ? 0 : 0.22, ease: [0.4, 0, 0.2, 1] }}
-            style={{ font: `italic 400 ${isMobile ? 15 : 18}px ${brand.font.serif}`, color: brand.studio.textMid }}
+            style={{ font: `500 ${isMobile ? 14 : 16}px ${brand.font.sans}`, color: brand.studio.textMid }}
           >
             {s ? `${c.renderMode === 'composite' ? 'on' : 'with'} ${s.label}` : 'Choose a strap'}
           </motion.div>
@@ -235,10 +234,10 @@ function CaptionCta({ label, href, onClick, primary, compact }: { label: string;
     fontFamily: brand.font.sans,
     fontSize: compact ? 11.5 : 12,
     fontWeight: 600,
-    letterSpacing: '0.08em',
+    letterSpacing: 0,
     padding: compact ? '7px 12px' : '9px 18px',
-    background: primary ? brand.colors.ink : 'transparent',
-    color: primary ? brand.colors.gold : brand.colors.ink,
+    background: primary ? brand.colors.primary : 'transparent',
+    color: primary ? brand.colors.onDark : brand.colors.ink,
     border: primary ? `1px solid ${brand.colors.ink}` : `1px solid ${brand.colors.borderLight}`,
     borderRadius: brand.radius.btn,
     cursor: 'pointer',
@@ -261,13 +260,13 @@ function Stage({ c, isMobile, viewport: { w: vw, h: vh } }: { c: StudioControlle
   const rowH = isMobile ? Math.max(210, Math.min(300, Math.round(vh * 0.32)))
     : Math.max(330, Math.min(430, Math.round(vh * 0.44)))
   const swipe = useStageSwipe(c.nextStrap, c.prevStrap)
-  const ghostProps = { caseOnly, width: ghostW, rowHeight: rowH, onSelect: c.selectStrap }
+  const ghostProps = { width: ghostW, onSelect: c.selectStrap }
   const arrow = (dir: 'prev' | 'next') => {
     const previous = dir === 'prev'
     const strap = isMobile && caseOnly ? c.ghostAt(previous ? -1 : 1) : undefined
     const preview = caseOnly && strap?.band ? {
       label: strap.label,
-      content: <WornStrapPreview caseOnly={caseOnly} band={strap.band} rowHeight={rowH} opacity={0.62} />,
+      content: <FullStrapPreview strap={strap} opacity={0.62} />,
     } : undefined
     return <StudioArrow dir={dir} onClick={previous ? c.prevStrap : c.nextStrap} disabled={!c.canCycle} preview={preview} />
   }
@@ -304,8 +303,8 @@ function Stage({ c, isMobile, viewport: { w: vw, h: vh } }: { c: StudioControlle
   )
 }
 
-function GhostStrap({ strap, caseOnly, width, rowHeight, opacity, onSelect }: {
-  strap?: StudioStrap; caseOnly?: CaseOnlyEntry; width: number; rowHeight: number; opacity: number; onSelect: (id: string) => void
+function GhostStrap({ strap, width, opacity, onSelect }: {
+  strap?: StudioStrap; width: number; opacity: number; onSelect: (id: string) => void
 }) {
   if (!strap) return <div style={{ width, flex: '0 0 auto' }} />
   return (
@@ -321,19 +320,7 @@ function GhostStrap({ strap, caseOnly, width, rowHeight, opacity, onSelect }: {
       onMouseEnter={e => { e.currentTarget.style.opacity = '0.92' }}
       onMouseLeave={e => { e.currentTarget.style.opacity = String(opacity) }}
     >
-      {caseOnly && strap.band ? (
-        <WornStrapPreview caseOnly={caseOnly} band={strap.band} rowHeight={rowHeight} />
-      ) : <div
-        style={{
-          width: '100%', aspectRatio: '1000 / 1200', borderRadius: brand.radius.md, overflow: 'hidden',
-          background: brand.studio.panel, border: `1px solid ${brand.studio.hairlineSoft}`,
-        }}
-      >
-        {strap.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={strap.imageUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        ) : null}
-      </div>}
+      <FullStrapPreview strap={strap} />
     </button>
   )
 }

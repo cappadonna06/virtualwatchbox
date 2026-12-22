@@ -94,8 +94,7 @@ export default function NewsEditorial({ brandFilter, kicker }: Props) {
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 500,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             textDecoration: 'none',
           }}
@@ -181,8 +180,7 @@ function NewsCard({ item }: { item: NewsItem }) {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '3px 7px',
               background: brand.colors.gold,
               color: brand.colors.ink,
@@ -199,8 +197,7 @@ function NewsCard({ item }: { item: NewsItem }) {
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 600,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.goldDeep,
           }}
         >

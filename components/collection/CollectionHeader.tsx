@@ -71,8 +71,7 @@ const metaLabel = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase' as const,
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -111,9 +110,7 @@ export default function CollectionHeader({
         <h1 style={masthead.title}>
           My Collection
         </h1>
-        <p style={masthead.subtitle}>
-          Your source of truth.
-        </p>
+
       </div>
 
       <div
@@ -134,13 +131,12 @@ export default function CollectionHeader({
             alignItems: 'center',
             gap: 8,
             fontFamily: brand.font.sans,
-            fontSize: 11,
-            fontWeight: 500,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
+            fontSize: 14,
+            fontWeight: 600,
+            letterSpacing: 0,
             padding: '9px 22px 9px 18px',
-            background: brand.colors.ink,
-            color: brand.colors.bg,
+            background: brand.colors.primary,
+            color: brand.colors.onDark,
             border: 'none',
             borderRadius: brand.radius.btn,
             cursor: 'pointer',
@@ -150,22 +146,10 @@ export default function CollectionHeader({
             <line x1="7" y1="2.5" x2="7" y2="11.5" />
             <line x1="2.5" y1="7" x2="11.5" y2="7" />
           </svg>
-          Add Watch
+          Add watch
         </button>
 
-        {watchCount === 0 ? (
-          <span
-            style={{
-              fontFamily: brand.font.sans,
-              fontSize: 15,
-              color: brand.colors.muted,
-              letterSpacing: '0.02em',
-              lineHeight: 1.5,
-            }}
-          >
-            A virtual home for what you wear, what you want, and what&rsquo;s next.
-          </span>
-        ) : (
+        {watchCount > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
               <span style={metaLabel}>Watches</span>

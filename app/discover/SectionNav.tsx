@@ -50,7 +50,7 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
         zIndex: 90,
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
-        background: 'rgba(250,248,244,0.94)',
+        background: brand.colors.white,
       }}
     >
       <div
@@ -67,24 +67,6 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
           scrollbarWidth: 'none',
         }}
       >
-        <div
-          className="discover-section-nav-label"
-          style={{
-            fontFamily: brand.font.serif,
-            fontStyle: 'italic',
-            fontSize: 15,
-            color: brand.colors.muted,
-            whiteSpace: 'nowrap',
-            paddingRight: 14,
-            borderRight: `1px solid ${brand.colors.borderMid}`,
-            marginRight: 4,
-            flexShrink: 0,
-            letterSpacing: '0.02em',
-          }}
-        >
-          In this issue
-        </div>
-
         {sections.map(s => {
           const isActive = active === s.id
           return (
@@ -99,31 +81,17 @@ export default function SectionNav({ sections }: { sections: NavSection[] }) {
                 gap: 7,
                 color: isActive ? brand.colors.ink : brand.colors.muted,
                 fontFamily: brand.font.sans,
-                fontSize: 11,
+                fontSize: 14,
                 fontWeight: 500,
-                letterSpacing: '0.10em',
-                textTransform: 'uppercase',
                 textDecoration: 'none',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
                 height: 44,
                 flexShrink: 0,
-                borderBottom: isActive ? `1.5px solid ${brand.colors.gold}` : '1.5px solid transparent',
+                borderBottom: isActive ? `1.5px solid ${brand.colors.primary}` : '1.5px solid transparent',
                 transition: 'color 0.18s ease',
               }}
             >
-              <span
-                style={{
-                  fontFamily: brand.font.serif,
-                  fontStyle: 'italic',
-                  fontSize: 15,
-                  color: isActive ? brand.colors.goldDeep : brand.colors.muted,
-                  fontWeight: 400,
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {s.num}
-              </span>
               <span>{s.label}</span>
             </a>
           )

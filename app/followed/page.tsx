@@ -62,7 +62,7 @@ export default function FollowedPage() {
             textAlign: 'center',
           }}
         >
-          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
+          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 8 }}>
             Followed Watches
           </div>
           <h1 style={{ fontFamily: brand.font.serif, fontSize: 40, fontWeight: 400, color: brand.colors.ink, lineHeight: 1.05, margin: '0 0 12px' }}>
@@ -82,8 +82,7 @@ export default function FollowedPage() {
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 textDecoration: 'none',
               }}
             >
@@ -99,8 +98,7 @@ export default function FollowedPage() {
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 textDecoration: 'none',
               }}
             >
@@ -132,7 +130,7 @@ export default function FollowedPage() {
       <div className="collection-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 32, alignItems: 'start' }}>
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
               {displayWatches.length} followed {displayWatches.length === 1 ? 'watch' : 'watches'}
             </div>
             <SortDropdown

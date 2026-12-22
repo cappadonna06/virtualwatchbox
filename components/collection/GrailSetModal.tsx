@@ -209,7 +209,7 @@ export default function GrailSetModal({ open, watch, previousWatch, onClose }: P
                   borderRadius: brand.radius.circle,
                   border: `1px solid ${brand.colors.goldLine}`,
                   background: isMobile ? brand.colors.slot : brand.colors.white,
-                  color: brand.colors.gold,
+                  color: brand.colors.goldDeep,
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -271,7 +271,7 @@ export default function GrailSetModal({ open, watch, previousWatch, onClose }: P
                 />
               </div>
               <div style={{ padding: isMobile ? '12px 14px 14px' : '16px 18px 18px' }}>
-                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 4 }}>
+                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 4 }}>
                   {shownWatch.brand}
                 </div>
                 <div style={{ fontFamily: brand.font.serif, fontSize: isMobile ? 22 : 28, fontWeight: 400, lineHeight: 1.06, color: brand.colors.ink, marginBottom: 4 }}>
@@ -291,7 +291,7 @@ export default function GrailSetModal({ open, watch, previousWatch, onClose }: P
                     border: `1px solid ${brand.colors.border}`,
                   }}
                 >
-                  <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.muted }}>
+                  <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted }}>
                     Est. Market Value
                   </span>
                   <span style={{ fontFamily: brand.font.sans, fontSize: isMobile ? 16 : 18, fontWeight: 600, color: brand.colors.goldDeep }}>
@@ -338,8 +338,7 @@ export default function GrailSetModal({ open, watch, previousWatch, onClose }: P
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   boxShadow: brand.shadow.md,
                 }}
               >

@@ -5,38 +5,42 @@
 /* ─── Brand Design Tokens ─────────────────────────────────────────────────── */
 :root {
   /* Colors */
-  --color-bg:           #FAF8F4;
-  --color-slot:         #FFFCF7;
-  --color-ink:          #1A1410;
-  --color-ink-soft:     #43392E;
-  --color-muted:        #6A5B48;   /* readability pass: WAS #A89880 (~2.5:1) → 6.2:1 AA */
-  --color-muted-dark:   #6F6353;
-  --color-faint:        #9A8B73;   /* decorative only — slot numbers, hairlines */
-  --color-gold:         #C9A84C;   /* bright gold — dark surfaces & decorative only */
-  --color-gold-deep:    #876A12;   /* antique gold — text/price/link on light (4.9:1 AA) */
-  --color-on-dark:      #F5F1E9;   /* text on dark surfaces */
-  --color-on-dark-soft: #B8AB95;   /* muted text on dark surfaces */
-  --color-paper:        #F4EFE6;
-  --color-paper-warm:   #F1ECE2;
-  --color-hero-dark-1:  #1e1b16;
-  --color-dark:         #2A2520;
+  --color-bg:           #FFFFFF;
+  --color-slot:         #F8FAFA;
+  --color-ink:          #17282C;
+  --color-ink-soft:     #34464B;
+  --color-muted:        #52666B;
+  --color-muted-dark:   #465B60;
+  --color-faint:        #829397;
+  --color-primary:      #163D46;
+  --color-primary-hover:#24535C;
+  --color-signal:       #B64028;
+  --color-signal-on-dark:#F28A69;
+  --color-gold:         #ABD1CB;
+  --color-gold-deep:    #15575C;
+  --color-on-dark:      #F5FAFA;
+  --color-on-dark-soft: #C2D7D8;
+  --color-paper:        #EEF2F2;
+  --color-paper-warm:   #F3F5F4;
+  --color-hero-dark-1:  #163D46;
+  --color-dark:         #142B30;
   --color-white:        #FFFFFF;
-  --color-border:       #EAE5DC;
-  --color-border-mid:   #E8E2D8;
-  --color-border-light: #D4CBBF;
-  --color-border-slot:  #D0C9BE;
+  --color-border:       #DDE4E4;
+  --color-border-mid:   #D2DCDC;
+  --color-border-light: #B1C0C2;
+  --color-border-slot:  #A9BCBC;
 
   /* Radii */
   --radius-btn:  4px;
-  --radius-sm:   6px;
-  --radius-md:   8px;
-  --radius-lg:   10px;
-  --radius-xl:   12px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   10px;
   --radius-pill: 20px;
 
   /* Type scale (readability pass) — hard 11px floor for real text */
-  --text-hero:       clamp(54px, 6vw, 90px);
-  --text-h2:         clamp(33px, 3.6vw, 46px);
+  --text-hero:       clamp(52px, 5.9vw, 84px);
+  --text-h2:         clamp(30px, 3.4vw, 46px);
   --text-h3:         26px;
   --text-card-title: 21px;
   --text-lead:       18px;
@@ -64,10 +68,10 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-ink);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-ui), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::-webkit-scrollbar { width: 6px; }
@@ -191,14 +195,14 @@ body {
 
 .nav-link-button:hover {
   color: var(--color-ink);
-  border-bottom-color: rgba(201, 168, 76, 0.6);
+  border-bottom-color: var(--color-primary);
 }
 
 .nav-link-button:focus-visible,
 .nav-signin:focus-visible,
 .nav-mobile-row:focus-visible,
 .nav-hamburger:focus-visible {
-  outline: 2px solid rgba(201, 168, 76, 0.4);
+  outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
@@ -209,7 +213,7 @@ body {
 }
 
 .nav-signin:hover {
-  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.28), 0 6px 18px rgba(26, 20, 16, 0.12);
+  box-shadow: 0 0 0 1px rgba(22,61,70,0.28), 0 6px 18px rgba(26, 20, 16, 0.12);
 }
 
 .nav-account-item {
@@ -323,7 +327,7 @@ body {
 
 /* ─── Brand lockup: hide wordmark on narrow viewports (mark-only) ──────── */
 @media (max-width: 640px) {
-  .brand-lockup-word { display: none !important; }
+  .brand-lockup-word { font-size: 17px !important; }
 }
 
 /* ─── Mobile overrides (max-width: 767px) ─────────────────────────────── */
@@ -638,3 +642,59 @@ body {
   .sd-add-m { display: inline-flex; }
   .sd-stats-m { display: flex; }
 }
+
+/* Shared interactive states */
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+::selection { color: var(--color-on-dark); background: var(--color-primary); }
+:where(input, textarea) { caret-color: var(--color-primary); }
+:where(button, input, select, textarea) { font: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.home-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 74px);
+  padding: clamp(38px, 4.5vw, 64px) clamp(20px, 4.4vw, 56px) 32px;
+}
+.home-showcase-copy { padding-bottom: 28px; }
+.home-showcase-box { width: 100%; max-width: 510px; margin: 0 auto; }
+.home-showcase-object { max-width: 510px; width: 100%; justify-self: end; }
+.showcase-primary { transition: background 160ms ease, transform 160ms ease; }
+.showcase-primary:hover { background: var(--color-gold); transform: translateY(-1px); }
+.showcase-secondary:hover { color: var(--color-gold); }
+.home-showcase :focus-visible { outline-color: var(--color-signal-on-dark); }
+@media (max-width: 900px) {
+  .home-showcase { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 36px; padding-bottom: 22px; }
+  .home-showcase-copy { padding-bottom: 0; }
+  .home-showcase-object { justify-self: center; max-width: 540px; }
+  .home-showcase-copy h1 { font-size: clamp(43px, 9vw, 68px) !important; }
+  .home-showcase-copy p { margin-top: 17px !important; }
+}
+@media (max-width: 380px) {
+  .home-showcase { padding-inline: 16px; }
+  .home-showcase-copy h1 { font-size: 40px !important; }
+}
+.home-watch-edit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.home-watch-edit-image { transition: transform 180ms ease; }
+.home-watch-edit-image:hover { transform: scale(1.045); }
+@media (max-width: 767px) {
+  .home-watch-edit-grid { grid-auto-flow: column; grid-auto-columns: minmax(148px, 43%); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x proximity; gap: 14px; padding: 4px 0 14px; }
+  .home-watch-edit-grid article { scroll-snap-align: start; }
+}
+@media (max-width: 480px) {
+  .nav-shell { gap: 8px !important; padding-inline: 12px !important; }
+  .nav-shell .brand-lockup { gap: 7px !important; }
+  .nav-shell .brand-lockup svg { width: 29px; height: 29px; }
+  .nav-shell .brand-lockup-word { font-size: 15px !important; }
+  .nav-mobile-actions { gap: 6px !important; }
+  .nav-mobile-signin { padding-inline: 10px !important; font-size: 12px !important; }
+  .nav-search-mobile, .nav-hamburger { width: 40px !important; height: 40px !important; }
+}
+@media (max-width: 345px) { .nav-shell .brand-lockup-word { display: none !important; } }

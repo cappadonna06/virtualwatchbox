@@ -25,7 +25,7 @@ interface HeaderPrimaryAction {
 
 interface Props {
   title: string
-  subtitle: string
+  subtitle?: string
   meta?: ReactNode
   summary?: ReactNode
   showAccentBar?: boolean
@@ -75,9 +75,7 @@ export default function WatchboxHeader({
         <h1 style={masthead.title}>
           {title}
         </h1>
-        <p style={{ ...masthead.subtitle, marginTop: 6 }}>
-          {subtitle}
-        </p>
+        {subtitle && <p style={{ ...masthead.subtitle, marginTop: 6 }}>{subtitle}</p>}
         {meta ? (
           <div
             style={{
@@ -178,7 +176,7 @@ function PrimaryActionControl({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: brand.colors.gold,
+            color: brand.colors.goldDeep,
             flexShrink: 0,
           }}
         >

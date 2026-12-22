@@ -22,8 +22,7 @@ export function PartnerBand() {
     <section style={{ marginTop: 8 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
         <div>
-          <Meta style={{ color: brand.colors.gold, display: 'block', marginBottom: 5 }}>Service centers</Meta>
-          <h2 style={{ fontFamily: serif, fontSize: 26, fontWeight: 400, color: brand.colors.ink, margin: 0, lineHeight: 1 }}>Where collectors send their pieces</h2>
+          <h2 style={{ fontFamily: serif, fontSize: 26, fontWeight: 400, color: brand.colors.ink, margin: 0, lineHeight: 1 }}>Service centers</h2>
         </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
@@ -41,11 +40,11 @@ export function PartnerBand() {
             onMouseEnter={e => { e.currentTarget.style.borderColor = brand.colors.gold; e.currentTarget.style.boxShadow = brand.shadow.md }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = brand.colors.border; e.currentTarget.style.boxShadow = 'none' }}
           >
-            <Meta style={{ color: brand.colors.gold }}>{p.tag}</Meta>
+            <Meta style={{ color: brand.colors.goldDeep }}>{p.tag}</Meta>
             <div style={{ fontFamily: serif, fontSize: 20, fontWeight: 500, color: brand.colors.ink, lineHeight: 1.1 }}>{p.name}</div>
             <p style={{ fontFamily: sans, fontSize: 12, color: brand.colors.muted, lineHeight: 1.55, margin: 0, flex: 1 }}>{p.detail}</p>
             <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.04em', color: brand.colors.ink, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              {p.cta} <span style={{ color: brand.colors.gold }}>↗</span>
+              {p.cta} <span style={{ color: brand.colors.goldDeep }}>↗</span>
             </span>
           </a>
         ))}

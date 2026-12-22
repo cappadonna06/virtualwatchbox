@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Source_Serif_4, Instrument_Sans } from 'next/font/google'
 import './globals.css'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
@@ -10,25 +10,25 @@ import { CatalogProvider } from '@/lib/catalog/CatalogProvider'
 import SiteAnalytics from '@/components/SiteAnalytics'
 import { publicPages, SITE_URL } from '@/lib/siteMetadata'
 
-const cormorant = Cormorant_Garamond({
+const display = Source_Serif_4({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-display',
   display: 'swap',
 })
 
-const dmSans = DM_Sans({
+const ui = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-dm-sans',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ui',
   display: 'swap',
 })
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAF8F4' },
-    { media: '(prefers-color-scheme: dark)', color: '#1A1410' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#163D46' },
   ],
 }
 
@@ -94,7 +94,7 @@ const STRUCTURED_DATA = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${display.variable} ${ui.variable}`}>
       <body>
         <script
           type="application/ld+json"

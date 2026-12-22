@@ -314,7 +314,7 @@ function ViewFields({ watch }: { watch: CatalogWatch }) {
     <div>
       <div style={{
         fontFamily: brand.font.sans, fontSize: 10, fontWeight: 600,
-        letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.gold,
+        letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.goldDeep,
         marginBottom: 4,
       }}>
         {watch.brand}

@@ -160,7 +160,7 @@ export default function WatchPhotoGallery({ ownedWatchId, variant = 'sidebar' }:
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {PHOTO_TYPE_GROUPS.map(group => (
               <div key={group.label}>
-                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>{group.label}</div>
+                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>{group.label}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {group.types.map(t => (
                     <button
@@ -384,7 +384,7 @@ function SortableThumb({
           }}>
             <DocTile type={photo.photoType ?? 'service_record'} size={isSidebar ? 24 : 40} />
             {!isSidebar && (
-              <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                 {photo.mimeType === 'application/pdf' ? 'PDF' : 'Document'}
               </span>
             )}

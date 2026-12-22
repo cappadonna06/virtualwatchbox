@@ -292,8 +292,7 @@ function FacetGroup({
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.muted,
           }}
         >
@@ -991,7 +990,7 @@ function AddWatchSearchInner() {
             border: '1px solid #E0DAD0', borderRadius: 8,
             // 16px is the iOS Safari focus-zoom threshold — anything smaller
             // triggers an auto-zoom that persists and breaks the layout.
-            fontFamily: 'var(--font-dm-sans)', fontSize: 16, color: '#1A1410',
+            fontFamily: 'var(--font-ui)', fontSize: 16, color: '#1A1410',
             background: '#FFFFFF', outline: 'none',
           }}
         />
@@ -1052,8 +1051,7 @@ function AddWatchSearchInner() {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.muted,
               alignSelf: 'center',
               marginRight: 6,
@@ -1337,7 +1335,7 @@ function AddWatchSearchInner() {
           )}
 
           {filteredResults.length === 0 && !searchLoading && (
-            <div style={{ textAlign: 'center', color: '#A89880', fontFamily: 'var(--font-dm-sans)', fontSize: 12, padding: '28px 12px' }}>
+            <div style={{ textAlign: 'center', color: '#A89880', fontFamily: 'var(--font-ui)', fontSize: 12, padding: '28px 12px' }}>
               No watches found. Try a different search or adjust filters.
             </div>
           )}
@@ -1352,7 +1350,7 @@ function AddWatchSearchInner() {
                   alignItems: 'baseline',
                   justifyContent: 'space-between',
                   gap: 12,
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 12,
                   color: '#1A1410',
                   marginBottom: 12,
@@ -1395,8 +1393,7 @@ function AddWatchSearchInner() {
                   fontFamily: brand.font.sans,
                   fontSize: 12,
                   fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   cursor: loadingMore ? 'wait' : 'pointer',
                   opacity: loadingMore ? 0.6 : 1,
                   transition: 'opacity 0.15s',

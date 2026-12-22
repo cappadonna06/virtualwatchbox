@@ -50,7 +50,7 @@ export function StrapDrawerHeader({
         {/* Desktop: dark primary button */}
         <button onClick={onAdd} className="sd-add-d" style={{
           alignItems: 'center', gap: 8, fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500,
-          letterSpacing: '0.1em', textTransform: 'uppercase', padding: '11px 20px', background: brand.colors.ink, color: brand.colors.slot,
+          letterSpacing: 0, padding: '11px 20px', background: brand.colors.ink, color: brand.colors.slot,
           border: 'none', borderRadius: brand.radius.btn, cursor: 'pointer',
         }}>
           <StrapIcon name="plus" size={14} /> Add Strap

@@ -69,8 +69,7 @@ export function Icon({
 export function Meta({ children, style, color = brand.colors.muted }: { children: ReactNode; style?: CSSProperties; color?: string }) {
   return (
     <span style={{
-      fontFamily: sans, fontSize: 12, fontWeight: 500, letterSpacing: '0.12em',
-      textTransform: 'uppercase', color, ...style,
+      fontFamily: sans, fontSize: 12, fontWeight: 500, letterSpacing: 0, color, ...style,
     }}>{children}</span>
   )
 }

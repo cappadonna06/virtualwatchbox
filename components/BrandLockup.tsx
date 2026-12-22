@@ -1,46 +1,26 @@
-export function BrandLockup({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
-  const ink = tone === 'dark' ? '#C9A84C' : '#1A1410'
-  const text = tone === 'dark' ? '#FAF8F4' : '#1A1410'
+import Link from 'next/link'
+import { brand } from '@/lib/brand'
+
+export function BrandMark({ tone = 'light', size = 34 }: { tone?: 'light' | 'dark'; size?: number }) {
+  const dark = tone === 'dark'
   return (
-    <a
-      href="/"
-      aria-label="Virtual Watchbox home"
-      className="brand-lockup"
-      style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}
-    >
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 64 64"
-        overflow="visible"
-        aria-hidden="true"
-        style={{ flexShrink: 0 }}
-      >
-        <text
-          x="32"
-          y="50"
-          textAnchor="middle"
-          fontFamily="var(--font-cormorant), 'Cormorant Garamond', Georgia, serif"
-          fontWeight={500}
-          fontSize={50}
-          letterSpacing={-3.2}
-          fill={ink}
-        >
-          VW
-        </text>
-      </svg>
-      <span
-        className="brand-lockup-word"
-        style={{
-          fontFamily: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-          fontWeight: 500,
-          fontSize: 21,
-          letterSpacing: '0.02em',
-          color: text,
-        }}
-      >
-        Virtual Watchbox
-      </span>
-    </a>
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <rect width="40" height="40" rx="5" fill={dark ? brand.colors.onDark : brand.colors.primary} />
+      <path d="M8 10.5 14 28.5 20 11.5 26 28.5 32 10.5" stroke={dark ? brand.colors.primary : brand.colors.onDark} strokeWidth="2.6" strokeLinecap="square" strokeLinejoin="miter" />
+      <path d="M20 28.5V33" stroke={dark ? brand.colors.signal : brand.colors.signalOnDark} strokeWidth="2.5" strokeLinecap="square" />
+    </svg>
+  )
+}
+
+export function BrandLockup({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+  return (
+    <Link href="/" aria-label="Virtual Watchbox home" className="brand-lockup"
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
+      <BrandMark tone={tone} />
+      <span className="brand-lockup-word" style={{
+        fontFamily: brand.font.sans, fontWeight: 650, fontSize: 20, letterSpacing: '-0.035em',
+        color: tone === 'dark' ? brand.colors.onDark : brand.colors.primary, lineHeight: 1,
+      }}>Virtual Watchbox</span>
+    </Link>
   )
 }

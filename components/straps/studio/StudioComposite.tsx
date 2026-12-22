@@ -158,41 +158,15 @@ function passThroughPlacement(
   }
 }
 
-export function WornStrapPreview({ caseOnly, band, rowHeight, opacity }: {
-  caseOnly: CaseOnlyEntry
-  band: NonNullable<StudioStrap['band']>
-  rowHeight: number
-  opacity?: number
-}) {
-  const geometry = caseOnly.lugGeometry
-  const { frame } = strapCaseFrame(geometry, rowHeight)
-  const top = strapBandPlacement(geometry, band.top, 'top', frame)
-  const bottom = strapBandPlacement(geometry, band.bottom, 'bottom', frame)
-  const left = Math.min(top.left, bottom.left)
-  const width = Math.max(top.left + top.width, bottom.left + bottom.width) - left
-
+export function FullStrapPreview({ strap, opacity = 1 }: { strap: StudioStrap; opacity?: number }) {
+  if (!strap.imageUrl) return null
   return (
-    <div aria-hidden="true" style={{ position: 'relative', width: '100%', maxWidth: width, height: rowHeight, opacity }}>
-      {([['top', top], ['bottom', bottom]] as const).map(([end, rect]) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={end} src={band[end].url} alt="" loading="lazy"
-          width={band[end].w} height={band[end].h}
-          style={{
-            position: 'absolute', display: 'block', height: 'auto',
-            left: `${(rect.left - left) / width * 100}%`, width: `${rect.width / width * 100}%`,
-            bottom: end === 'top' ? rowHeight - rect.top - rect.height : undefined,
-            top: end === 'bottom' ? rect.top : undefined,
-            clipPath: rect.clipPath,
-          }}
-        />
-      ))}
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={strap.imageUrl} alt="" loading="lazy" width={1000} height={1200}
+      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '5 / 6', objectFit: 'contain', opacity, mixBlendMode: 'multiply' }} />
   )
 }
 
-// ── Side-by-side: the full watch photo beside the selected strap, both upright.
-// Watches without a case-only render often ship on their factory strap in the
-// catalog photo, so a literal pairing reads honestly — no fake compositing.
 export function SideBySideWatchPreview({ watch, strap, reducedMotion, blockHeight, loading }: {
   watch: Pick<StudioWatch, 'catalogId' | 'brand' | 'model' | 'transparentUrl' | 'imageUrl'> | null
   strap?: StudioStrap

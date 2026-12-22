@@ -41,7 +41,7 @@ export default function OnYourRadar() {
             Followed · {followedWatches.length} {followedWatches.length === 1 ? 'watch' : 'watches'}
           </div>
           <h2 style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, lineHeight: 1.08, letterSpacing: '-0.005em', color: brand.colors.ink }}>
-            On Your <em style={{ fontStyle: 'italic' }}>Radar.</em>
+            Followed watches
           </h2>
         </div>
         <button

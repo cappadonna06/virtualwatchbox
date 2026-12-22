@@ -1,5 +1,5 @@
 import HeroCarousel from '@/components/HeroCarousel'
-import CollectionSection from '@/components/collection/CollectionSection'
+import HomeShowcase from '@/components/HomeShowcase'
 import StrapStudioPreview from '@/components/StrapStudioPreview'
 import DiscoverPreview from '@/components/DiscoverPreview'
 import FeaturesSection from '@/components/FeaturesSection'
@@ -14,10 +14,10 @@ export const metadata = publicPageMetadata('/')
 export default function HomePage() {
   return (
     <>
-      <HeroCarousel />
-      <CollectionSection />
+      <HomeShowcase />
       <StrapStudioPreview />
       <DiscoverPreview />
+      <HeroCarousel />
       <FeaturesSection />
       <OnYourRadar />
     </>

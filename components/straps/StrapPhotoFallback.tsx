@@ -19,8 +19,7 @@ export function StrapPhotoFallback({ height = '100%' }: { height?: number | stri
           fontFamily: brand.font.sans,
           fontSize: 12,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.borderLight,
         }}
       >

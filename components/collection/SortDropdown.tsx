@@ -88,14 +88,14 @@ export default function SortDropdown({
           borderRadius: brand.radius.md,
           border: `1px solid ${open ? brand.colors.goldLine : brand.colors.borderLight}`,
           background: brand.colors.white,
-          boxShadow: open ? brand.shadow.menu : brand.shadow.sm,
+          boxShadow: open ? brand.shadow.xs : 'none',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 10,
           cursor: 'pointer',
           transition: `border-color ${brand.transition.base}, box-shadow ${brand.transition.base}, transform ${brand.transition.base}`,
-          transform: open ? 'translateY(-1px)' : 'translateY(0)',
+
         }}
       >
         <span
@@ -113,8 +113,7 @@ export default function SortDropdown({
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   color: brand.colors.muted,
                   whiteSpace: 'nowrap',
                 }}

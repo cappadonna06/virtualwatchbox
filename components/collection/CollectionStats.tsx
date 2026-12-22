@@ -16,7 +16,7 @@ function AnimatedCurrency({ value, prefix }: { value: number; prefix?: string })
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.4 })
   const reduce = useReducedMotion()
-  const [display, setDisplay] = useState(() => fmt(0))
+  const [display, setDisplay] = useState(() => fmt(value))
 
   useEffect(() => {
     if (reduce) {
@@ -106,8 +106,7 @@ const microLabel = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 500,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase' as const,
+
   color: brand.colors.muted,
 }
 
@@ -136,43 +135,9 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
 
   if (watches.length === 0 && mode === 'collection') {
     return (
-      <section style={{ scrollMarginTop: 80 }}>
-        <div
-          style={{
-            background: brand.colors.slot,
-            border: `1px solid ${brand.colors.border}`,
-            borderRadius: brand.radius.xl,
-            padding: '36px 28px',
-            textAlign: 'center',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: brand.font.serif,
-              fontSize: 26,
-              fontWeight: 400,
-              lineHeight: 1.15,
-              color: brand.colors.ink,
-              margin: '0 0 8px',
-            }}
-          >
-            Stats unlock with your first watch.
-          </h2>
-          <p
-            style={{
-              fontFamily: brand.font.sans,
-              fontSize: 12,
-              color: brand.colors.muted,
-              margin: 0,
-              lineHeight: 1.55,
-              maxWidth: 460,
-              marginLeft: 'auto',
-              marginRight: 'auto',
-            }}
-          >
-            Portfolio value, dial colors, types, complications, and brand breakdown will populate as you build.
-          </p>
-        </div>
+      <section style={{ scrollMarginTop: 80, borderTop: `1px solid ${brand.colors.border}`, padding: '24px 0' }}>
+        <h2 style={{ fontFamily: brand.font.serif, fontSize: 25, fontWeight: 500, margin: 0 }}>Collection statistics</h2>
+        <p style={{ color: brand.colors.muted, fontSize: 14, margin: '8px 0 0' }}>Add watches to see value, brands and watch types.</p>
       </section>
     )
   }
@@ -253,8 +218,7 @@ function ModeTogglePill({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.10em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '8px 20px',
               borderRadius: brand.radius.circle,
               border: 'none',
@@ -500,8 +464,7 @@ function RevealToggle({
         fontFamily: brand.font.sans,
         fontSize: 12,
         fontWeight: 500,
-        letterSpacing: '0.10em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
         background: 'transparent',
         border: 'none',
         cursor: 'pointer',

@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
+import { brand } from '@/lib/brand'
 
 export const runtime = 'edge'
 
@@ -15,20 +16,20 @@ const SLOT_LAYOUTS: Record<number, { cols: number; rows: number }> = {
 }
 
 const COLORS = {
-  bg: '#FAF8F4',
-  ink: '#1A1410',
-  muted: '#A89880',
-  gold: '#C9A84C',
-  goldText: 'rgba(201,168,76,0.85)',
-  bgWhite: '#FAF8F4',
-  slot: '#FFFCF7',
-  slotBorder: '#E0DAD0',
-  emptySlot: '#F5EFE5',
+  bg: brand.colors.bg,
+  ink: brand.colors.ink,
+  muted: brand.colors.muted,
+  gold: brand.colors.gold,
+  goldText: brand.colors.onDarkMuted,
+  bgWhite: brand.colors.onDark,
+  slot: brand.colors.slot,
+  slotBorder: brand.colors.border,
+  emptySlot: brand.colors.paperWarm,
   frameTop: '#C9A04C',
   frameBottom: '#B58836',
   frameBorder: '#A87A2E',
-  darkStart: '#1e1b16',
-  darkEnd: '#2a2420',
+  darkStart: brand.colors.primary,
+  darkEnd: brand.colors.heroDark2,
 }
 
 function fmtUsd(n: number) {
@@ -79,7 +80,7 @@ export async function GET(
           style={{
             position: 'absolute',
             inset: 0,
-            background: `radial-gradient(ellipse 60% 55% at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 70%)`,
+            background: brand.colors.primary,
             display: 'flex',
           }}
         />
@@ -99,8 +100,7 @@ export async function GET(
                 fontFamily: 'sans-serif',
                 fontSize: 26,
                 fontWeight: 700,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
+
                 color: COLORS.gold,
                 lineHeight: 1.1,
                 marginBottom: 28,
@@ -205,7 +205,7 @@ function CollectionTitle({ handle }: { handle: string }) {
       <div
         style={{
           fontFamily: 'serif',
-          fontStyle: 'italic',
+
           fontSize: size,
           color: COLORS.bgWhite,
           fontWeight: 300,
@@ -228,7 +228,7 @@ function PlaygroundTitle({ boxTitle, handle }: { boxTitle: string; handle: strin
       <div
         style={{
           fontFamily: 'serif',
-          fontStyle: 'italic',
+
           fontSize: size,
           color: COLORS.bgWhite,
           fontWeight: 400,
@@ -244,8 +244,7 @@ function PlaygroundTitle({ boxTitle, handle }: { boxTitle: string; handle: strin
           fontFamily: 'sans-serif',
           fontSize: 22,
           fontWeight: 500,
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
+
           color: 'rgba(255,255,255,0.6)',
           marginTop: 18,
           display: 'flex',

@@ -22,7 +22,7 @@ function fmt(n: number) {
 function StepHeading({
   n,
   children,
-  labelColor = '#A89880',
+  labelColor = brand.colors.muted,
   trailing,
 }: {
   n: number
@@ -37,14 +37,14 @@ function StepHeading({
           width: 18,
           height: 18,
           borderRadius: '50%',
-          border: '1px solid #D4CBBF',
+          border: `1px solid ${brand.colors.borderLight}`,
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 12,
           fontWeight: 600,
-          color: '#A89880',
+          color: brand.colors.muted,
           flexShrink: 0,
         }}
       >
@@ -52,11 +52,10 @@ function StepHeading({
       </span>
       <span
         style={{
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 11,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: labelColor,
           transition: 'color 0.2s',
         }}
@@ -121,7 +120,6 @@ export default function AddWatchConfirmPage() {
   )
 
   const dest = searchParams.get('dest')
-  const source = searchParams.get('source')
   const incomingBoxId = searchParams.get('boxId')
   const slotParam = searchParams.get('slot')
   const targetSlot = slotParam !== null && Number.isFinite(Number(slotParam)) ? Number(slotParam) : undefined
@@ -182,12 +180,6 @@ export default function AddWatchConfirmPage() {
   const resolvedWatch = watch
   const alreadyInCollection = isInCollection(resolvedWatch.id)
   const isCompact = viewportWidth < 980
-  const eyebrowLabel = source === 'followed'
-    ? 'Followed Watch'
-    : isPlaygroundContext
-    ? 'Add to Playground'
-    : 'Add a Watch'
-
   function handleAddToPlayground() {
     if (!selectedBoxId) return
     setPlaygroundBoxes(boxes => addWatchToPlaygroundBox(boxes, selectedBoxId, resolvedWatch.id, targetSlot))
@@ -250,7 +242,7 @@ export default function AddWatchConfirmPage() {
 
   const canAdd = choice === 'owned' ? !!condition : !!selectedBoxId
   const ctaHelper = canAdd
-    ? 'Ready when you are.'
+    ? ''
     : choice === 'owned'
     ? 'Select a condition to continue.'
     : 'Pick a box to continue.'
@@ -291,9 +283,9 @@ export default function AddWatchConfirmPage() {
       )}
       <div
         style={{
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 12,
-          color: '#A89880',
+          color: brand.colors.muted,
           textAlign: 'center',
           marginTop: 10,
         }}
@@ -310,9 +302,9 @@ export default function AddWatchConfirmPage() {
             border: 'none',
             padding: 0,
             cursor: 'pointer',
-            fontFamily: 'var(--font-dm-sans)',
+            fontFamily: 'var(--font-ui)',
             fontSize: 12,
-            color: '#A89880',
+            color: brand.colors.muted,
             textDecoration: 'underline',
             textUnderlineOffset: 2,
             alignSelf: 'flex-start',
@@ -343,11 +335,10 @@ export default function AddWatchConfirmPage() {
               padding: 0,
               marginBottom: 28,
               cursor: 'pointer',
-              color: '#A89880',
-              fontFamily: 'var(--font-dm-sans)',
+              color: brand.colors.muted,
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               display: 'flex',
               alignItems: 'center',
               gap: 6,
@@ -370,8 +361,8 @@ export default function AddWatchConfirmPage() {
           <div style={{ position: isCompact ? 'relative' : 'sticky', top: isCompact ? 'auto' : 88 }}>
             <div
               style={{
-                background: '#F5F2EC',
-                border: '1px solid #EAE5DC',
+                background: brand.colors.paper,
+                border: `1px solid ${brand.colors.border}`,
                 borderRadius: 16,
                 position: 'relative',
                 aspectRatio: '1 / 1',
@@ -393,27 +384,11 @@ export default function AddWatchConfirmPage() {
           </div>
 
           <div style={{ maxWidth: isCompact ? 'none' : 520 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-              <span style={{ width: 16, height: 1, background: '#D4CBBF', flexShrink: 0 }} />
-              <span
-                style={{
-                  fontFamily: 'var(--font-dm-sans)',
-                  fontSize: 11,
-                  fontWeight: 500,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: '#A89880',
-                }}
-              >
-                {eyebrowLabel}
-              </span>
-            </div>
-
-            <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 8 }}>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 8 }}>
               {resolvedWatch.brand}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
-              <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: isCompact ? 38 : 44, fontWeight: 400, lineHeight: 0.95, color: '#1A1410' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: isCompact ? 38 : 44, fontWeight: 500, lineHeight: 1.12, color: brand.colors.primary }}>
                 {resolvedWatch.model}
               </div>
               {alreadyInCollection && !submitting && (
@@ -423,19 +398,18 @@ export default function AddWatchConfirmPage() {
                     padding: '4px 10px',
                     borderRadius: 20,
                     background: 'rgba(232,244,232,0.92)',
-                    color: '#2D6A2D',
-                    fontFamily: 'var(--font-dm-sans)',
+                    color: brand.status.owned.text,
+                    fontFamily: 'var(--font-ui)',
                     fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
+                    letterSpacing: 0,
                   }}
                 >
                   In Collection
                 </span>
               )}
             </div>
-            <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 15, color: '#A89880', letterSpacing: '0.02em', marginBottom: 16 }}>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: 15, color: brand.colors.muted, letterSpacing: '0.02em', marginBottom: 16 }}>
               {resolvedWatch.reference}
             </div>
 
@@ -445,17 +419,17 @@ export default function AddWatchConfirmPage() {
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 rowGap: 4,
-                fontFamily: 'var(--font-dm-sans)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 15,
-                color: '#1A1410',
+                color: brand.colors.primary,
                 lineHeight: 1.5,
                 marginBottom: 14,
               }}
             >
               <span>{resolvedWatch.caseMaterial}</span>
-              <span style={{ color: '#D4CBBF', margin: '0 10px' }}>|</span>
+              <span style={{ color: brand.colors.borderLight, margin: '0 10px' }}>|</span>
               <span>Dial: {resolvedWatch.dialColor}</span>
-              <span style={{ color: '#D4CBBF', margin: '0 10px' }}>|</span>
+              <span style={{ color: brand.colors.borderLight, margin: '0 10px' }}>|</span>
               <span>{resolvedWatch.caseSizeMm} mm</span>
             </div>
 
@@ -466,14 +440,14 @@ export default function AddWatchConfirmPage() {
                 gap: 10,
                 paddingBottom: 20,
                 marginBottom: 20,
-                borderBottom: '1px solid #EAE5DC',
+                borderBottom: `1px solid ${brand.colors.border}`,
                 flexWrap: 'wrap',
               }}
             >
-              <span style={{ fontFamily: 'var(--font-cormorant)', fontSize: isCompact ? 34 : 38, fontWeight: 400, color: brand.colors.goldDeep, lineHeight: 1 }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: isCompact ? 34 : 38, fontWeight: 400, color: brand.colors.goldDeep, lineHeight: 1 }}>
                 {fmt(resolvedWatch.estimatedValue)}
               </span>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#A89880' }}>
+              <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted }}>
                 Est. Market Value
               </span>
             </div>
@@ -496,34 +470,34 @@ export default function AddWatchConfirmPage() {
                     alignItems: 'baseline',
                     gap: 16,
                     padding: '8px 0',
-                    borderBottom: '1px solid #F0EBE3',
+                    borderBottom: `1px solid ${brand.colors.paperWarm}`,
                   }}
                 >
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: '#A89880' }}>{label}</span>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, fontWeight: 500, color: '#1A1410', textAlign: 'right' }}>{value}</span>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: 11, color: brand.colors.muted }}>{label}</span>
+                  <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, fontWeight: 500, color: brand.colors.primary, textAlign: 'right' }}>{value}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ height: 1, background: '#EAE5DC', marginBottom: 20 }} />
+            <div style={{ height: 1, background: brand.colors.border, marginBottom: 20 }} />
 
             {alreadyInCollection && !addAnotherOpen && !submitting && (
               <div style={{
                 padding: '14px 16px',
                 background: 'rgba(232,244,232,0.6)',
-                border: '1px solid #C8E6C8',
+                border: `1px solid ${brand.colors.borderMid}`,
                 borderRadius: 10,
                 marginBottom: 18,
               }}>
                 <div style={{
-                  fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600,
-                  letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2D6A2D', marginBottom: 6,
+                  fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 600,
+                  letterSpacing: 0, color: brand.status.owned.text, marginBottom: 6,
                 }}>
                   ✓ {ownedInstances.length === 1 ? 'You already have one of these' : `You have ${ownedInstances.length} of these`}
                 </div>
 
                 {ownedInstances.length === 1 ? (
-                  <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: '#1A1410', lineHeight: 1.5, marginBottom: 14 }}>
+                  <div style={{ fontFamily: 'var(--font-ui)', fontSize: 14, color: brand.colors.primary, lineHeight: 1.5, marginBottom: 14 }}>
                     Added{ownedInstances[0].purchaseDate ? ` ${ownedInstances[0].purchaseDate}` : ''}{ownedInstances[0].condition ? ` · ${ownedInstances[0].condition}` : ''}.
                   </div>
                 ) : (
@@ -537,17 +511,17 @@ export default function AddWatchConfirmPage() {
                           justifyContent: 'space-between',
                           gap: 12,
                           padding: '8px 10px',
-                          background: '#FFFFFF',
-                          border: '1px solid #DCEAD9',
+                          background: brand.colors.white,
+                          border: `1px solid ${brand.colors.border}`,
                           borderRadius: 6,
-                          fontFamily: 'var(--font-dm-sans)',
+                          fontFamily: 'var(--font-ui)',
                           fontSize: 12,
-                          color: '#1A1410',
+                          color: brand.colors.primary,
                         }}
                       >
                         <span>
                           <span style={{ fontWeight: 500 }}>{inst.condition}</span>
-                          {inst.purchaseDate && <span style={{ color: '#A89880', marginLeft: 6 }}>· {inst.purchaseDate}</span>}
+                          {inst.purchaseDate && <span style={{ color: brand.colors.muted, marginLeft: 6 }}>· {inst.purchaseDate}</span>}
                         </span>
                         <Link
                           href={`/collection/watch/${inst.id}`}
@@ -566,15 +540,14 @@ export default function AddWatchConfirmPage() {
                       href={`/collection/watch/${ownedInstances[0].id}`}
                       style={{
                         padding: '10px 16px',
-                        background: '#1A1410',
-                        color: '#FAF8F4',
-                        border: '1px solid #1A1410',
+                        background: brand.colors.primary,
+                        color: brand.colors.onDark,
+                        border: `1px solid ${brand.colors.primary}`,
                         borderRadius: 6,
-                        fontFamily: 'var(--font-dm-sans)',
+                        fontFamily: 'var(--font-ui)',
                         fontSize: 11,
                         fontWeight: 500,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
+                        letterSpacing: 0,
                         textDecoration: 'none',
                       }}
                     >
@@ -587,10 +560,10 @@ export default function AddWatchConfirmPage() {
                     style={{
                       padding: '10px 16px',
                       background: 'transparent',
-                      color: '#1A1410',
-                      border: '1px solid #1A1410',
+                      color: brand.colors.primary,
+                      border: `1px solid ${brand.colors.primary}`,
                       borderRadius: 6,
-                      fontFamily: 'var(--font-dm-sans)',
+                      fontFamily: 'var(--font-ui)',
                       fontSize: 11,
                       fontWeight: 500,
                       letterSpacing: '0.06em',
@@ -606,7 +579,7 @@ export default function AddWatchConfirmPage() {
             {(!alreadyInCollection || addAnotherOpen || submitting) && (
             <>
             <StepHeading n={1}>
-              {alreadyInCollection ? 'Add another copy. Where does it go?' : 'Where does it go?'}
+              {alreadyInCollection ? 'Add another copy. Add to' : 'Add to'}
             </StepHeading>
             <div style={{ marginBottom: 20 }}>
               <div
@@ -615,8 +588,8 @@ export default function AddWatchConfirmPage() {
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: 0,
-                  background: '#F0EBE3',
-                  border: '1px solid #E8E2D8',
+                  background: brand.colors.paperWarm,
+                  border: `1px solid ${brand.colors.borderMid}`,
                   borderRadius: 12,
                   padding: 4,
                 }}
@@ -628,15 +601,15 @@ export default function AddWatchConfirmPage() {
                     bottom: 4,
                     left: `calc(4px + ${choice === 'playground' ? 1 : 0} * (50% - 4px))`,
                     width: 'calc(50% - 4px)',
-                    background: '#1A1410',
+                    background: brand.colors.primary,
                     borderRadius: 9,
                     boxShadow: '0 4px 16px rgba(26,20,16,0.18)',
                     transition: 'left 0.22s cubic-bezier(.4,0,.2,1)',
                   }}
                 />
                 {([
-                  { id: 'owned', title: 'I Own This', sub: isCompact ? 'My Collection' : 'Goes to My Collection' },
-                  { id: 'playground', title: 'Just Dreaming', sub: isCompact ? 'Playground box' : 'Saves to a Playground box' },
+                  { id: 'owned', title: 'My Collection', sub: isCompact ? 'My Collection' : 'A watch you own' },
+                  { id: 'playground', title: 'Playground', sub: isCompact ? 'Playground box' : 'A planned watch' },
                 ] as const).map(option => {
                   const active = choice === option.id
                   return (
@@ -662,18 +635,18 @@ export default function AddWatchConfirmPage() {
                             height: 13,
                             borderRadius: '50%',
                             flexShrink: 0,
-                            border: active ? '4px solid #C9A84C' : '1.5px solid #D4CBBF',
-                            background: active ? '#1A1410' : 'transparent',
+                            border: active ? `4px solid ${brand.colors.goldDeep}` : `1.5px solid ${brand.colors.borderLight}`,
+                            background: active ? brand.colors.primary : 'transparent',
                             transition: 'all 0.18s ease',
                           }}
                         />
                         <span
                           style={{
-                            fontFamily: 'var(--font-cormorant)',
+                            fontFamily: 'var(--font-display)',
                             fontSize: isCompact ? 17 : 19,
                             fontWeight: 400,
                             lineHeight: 1.1,
-                            color: active ? '#FAF8F4' : '#1A1410',
+                            color: active ? brand.colors.onDark : brand.colors.primary,
                           }}
                         >
                           {option.title}
@@ -681,11 +654,11 @@ export default function AddWatchConfirmPage() {
                       </div>
                       <div
                         style={{
-                          fontFamily: 'var(--font-dm-sans)',
+                          fontFamily: 'var(--font-ui)',
                           fontSize: 12,
                           letterSpacing: '0.03em',
                           paddingLeft: 20,
-                          color: active ? 'rgba(250,248,244,0.6)' : '#A89880',
+                          color: active ? brand.colors.onDarkMuted : brand.colors.muted,
                         }}
                       >
                         {option.sub}
@@ -696,14 +669,14 @@ export default function AddWatchConfirmPage() {
               </div>
               <div
                 style={{
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 12,
-                  color: '#A89880',
+                  color: brand.colors.muted,
                   lineHeight: 1.5,
                   marginTop: 9,
                 }}
               >
-                Pick where it lives. You&apos;ll confirm with the button below.
+                Choose where to add this watch.
               </div>
             </div>
 
@@ -712,14 +685,14 @@ export default function AddWatchConfirmPage() {
               <div ref={conditionRef} style={{ marginBottom: 24 }}>
                 <StepHeading
                   n={2}
-                  labelColor={conditionNudge ? '#8A6A10' : '#A89880'}
+                  labelColor={conditionNudge ? brand.status.forSale.text : brand.colors.muted}
                   trailing={
                     !condition ? (
                       <span
                         style={{
-                          fontFamily: 'var(--font-dm-sans)',
+                          fontFamily: 'var(--font-ui)',
                           fontSize: 12,
-                          color: conditionNudge ? '#8A6A10' : '#A89880',
+                          color: conditionNudge ? brand.status.forSale.text : brand.colors.muted,
                           fontStyle: 'italic',
                           transition: 'color 0.2s',
                         }}
@@ -744,10 +717,10 @@ export default function AddWatchConfirmPage() {
                         style={{
                           padding: '8px 14px',
                           borderRadius: 20,
-                          border: active ? '1.5px solid #1A1410' : '1px solid #E8E2D8',
-                          background: active ? '#1A1410' : '#FFFFFF',
-                          color: active ? '#FAF8F4' : '#1A1410',
-                          fontFamily: 'var(--font-dm-sans)',
+                          border: active ? `1.5px solid ${brand.colors.primary}` : `1px solid ${brand.colors.borderMid}`,
+                          background: active ? brand.colors.primary : brand.colors.white,
+                          color: active ? brand.colors.onDark : brand.colors.primary,
+                          fontFamily: 'var(--font-ui)',
                           fontSize: 11,
                           fontWeight: 500,
                           cursor: 'pointer',
@@ -767,9 +740,9 @@ export default function AddWatchConfirmPage() {
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    fontFamily: 'var(--font-dm-sans)',
+                    fontFamily: 'var(--font-ui)',
                     fontSize: 11,
-                    color: '#A89880',
+                    color: brand.colors.muted,
                     cursor: 'pointer',
                     letterSpacing: '0.04em',
                     display: 'flex',
@@ -777,7 +750,7 @@ export default function AddWatchConfirmPage() {
                     gap: 6,
                   }}
                 >
-                  <span style={{ fontSize: 14, lineHeight: 1, color: '#C9A84C' }}>{detailsOpen ? '−' : '+'}</span>
+                  <span style={{ fontSize: 14, lineHeight: 1, color: brand.colors.goldDeep }}>{detailsOpen ? '−' : '+'}</span>
                   {detailsOpen ? 'Hide purchase details' : 'Add purchase details'}
                 </button>
 
@@ -824,23 +797,23 @@ export default function AddWatchConfirmPage() {
                           width: '100%',
                           padding: '12px 14px',
                           borderRadius: 8,
-                          border: active ? '1.5px solid #C9A84C' : '1px solid #E8E2D8',
-                          background: active ? 'rgba(201,168,76,0.06)' : '#FFFFFF',
+                          border: active ? `1.5px solid ${brand.colors.goldDeep}` : `1px solid ${brand.colors.borderMid}`,
+                          background: active ? brand.colors.goldWash : brand.colors.white,
                           cursor: 'pointer',
                           textAlign: 'left',
                           transition: 'all 0.15s ease',
                         }}
                       >
                         <div>
-                          <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: 20, color: '#1A1410', lineHeight: 1.1 }}>
+                          <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, color: brand.colors.primary, lineHeight: 1.1 }}>
                             {box.name}
                           </div>
-                          <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, color: '#A89880', marginTop: 2 }}>
+                          <div style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: brand.colors.muted, marginTop: 2 }}>
                             {box.entries.length} watches
                           </div>
                         </div>
                         {active && (
-                          <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: brand.colors.goldDeep }}>
+                          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep }}>
                             Selected
                           </span>
                         )}
@@ -855,9 +828,9 @@ export default function AddWatchConfirmPage() {
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    fontFamily: 'var(--font-dm-sans)',
+                    fontFamily: 'var(--font-ui)',
                     fontSize: 11,
-                    color: '#A89880',
+                    color: brand.colors.muted,
                     cursor: 'pointer',
                     letterSpacing: '0.04em',
                     marginBottom: newBoxOpen ? 10 : 0,
@@ -880,16 +853,15 @@ export default function AddWatchConfirmPage() {
                       style={{
                         width: '100%',
                         padding: '11px 14px',
-                        background: newBoxName.trim() ? '#1A1410' : '#C8BFAF',
-                        color: '#FAF8F4',
+                        background: newBoxName.trim() ? brand.colors.primary : brand.colors.borderLight,
+                        color: brand.colors.onDark,
                         border: 'none',
                         borderRadius: 6,
                         cursor: newBoxName.trim() ? 'pointer' : 'not-allowed',
-                        fontFamily: 'var(--font-dm-sans)',
+                        fontFamily: 'var(--font-ui)',
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.1em',
-                        textTransform: 'uppercase',
+                        letterSpacing: 0,
                       }}
                     >
                       Create Box and Add
@@ -916,8 +888,8 @@ export default function AddWatchConfirmPage() {
             bottom: 0,
             zIndex: 90,
             padding: '14px 20px calc(14px + env(safe-area-inset-bottom))',
-            borderTop: '1px solid #EAE5DC',
-            background: '#FAF8F4',
+            borderTop: `1px solid ${brand.colors.border}`,
+            background: brand.colors.onDark,
             boxShadow: '0 -2px 14px rgba(26,20,16,0.06)',
           }}
         >
@@ -931,14 +903,14 @@ export default function AddWatchConfirmPage() {
 const inputStyle: CSSProperties = {
   width: '100%',
   padding: '12px',
-  border: '1px solid #E8E2D8',
+  border: `1px solid ${brand.colors.borderMid}`,
   borderRadius: 6,
-  fontFamily: 'var(--font-dm-sans)',
+  fontFamily: 'var(--font-ui)',
   // 16px is the iOS Safari focus-zoom threshold — anything smaller
   // triggers an auto-zoom that persists and breaks the layout.
   fontSize: 16,
-  color: '#1A1410',
-  background: '#FFFFFF',
+  color: brand.colors.primary,
+  background: brand.colors.white,
   outline: 'none',
 }
 
@@ -946,16 +918,15 @@ function primaryButtonStyle(disabled: boolean): CSSProperties {
   return {
     width: '100%',
     padding: '14px 20px',
-    background: disabled ? '#C8BFAF' : '#1A1410',
-    color: '#FAF8F4',
+    background: disabled ? brand.colors.borderLight : brand.colors.primary,
+    color: brand.colors.onDark,
     border: 'none',
     borderRadius: 6,
     cursor: disabled ? 'not-allowed' : 'pointer',
-    fontFamily: 'var(--font-dm-sans)',
+    fontFamily: 'var(--font-ui)',
     fontSize: 11,
     fontWeight: 600,
-    letterSpacing: '0.1em',
-    textTransform: 'uppercase',
+    letterSpacing: 0,
     transition: 'background 0.15s ease',
   }
 }

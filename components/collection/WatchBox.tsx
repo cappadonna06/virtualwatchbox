@@ -137,8 +137,7 @@ function OverflowGridCard({
             fontFamily: brand.font.sans,
             fontSize: 11,
             fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.goldDeep,
             marginBottom: 4,
             whiteSpace: 'nowrap',
@@ -235,8 +234,7 @@ function OverflowListItem({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.goldDeep,
             }}
           >
@@ -873,8 +871,7 @@ export default function WatchBox({
                           fontFamily: brand.font.sans,
                           fontSize: 11,
                           fontWeight: 600,
-                          letterSpacing: '0.12em',
-                          textTransform: 'uppercase',
+                          letterSpacing: 0,
                           color: overflowSecondaryColor,
                         }}
                       >
@@ -912,7 +909,7 @@ export default function WatchBox({
                 <motion.div
                   key={`watch-${w.id}`}
                   layout={!onSlotClick || reduceMotion || draggedIndex !== null ? false : 'position'}
-                  initial={!onSlotClick || reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                  initial={readonly || !onSlotClick || reduceMotion ? false : { opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={
                     reduceMotion
@@ -928,6 +925,16 @@ export default function WatchBox({
                 >
                 <div
                   data-slot-index={i}
+                  role={onSlotClick ? 'button' : undefined}
+                  tabIndex={onSlotClick ? 0 : undefined}
+                  aria-label={onSlotClick ? `${w.brand} ${w.model}` : undefined}
+                  aria-pressed={onSlotClick ? isActive : undefined}
+                  onKeyDown={onSlotClick ? event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      onSlotClick(slot.originalIndex)
+                    }
+                  } : undefined}
                   draggable={onReorder !== undefined && !isTouchDevice}
                   onPointerDown={isTouchDevice && onReorder ? e => handleSlotTouchPointerDown(e, i) : undefined}
                   onClick={onSlotClick ? () => {
@@ -1182,8 +1189,7 @@ export default function WatchBox({
                         fontFamily: brand.font.sans,
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.14em',
-                        textTransform: 'uppercase',
+                        letterSpacing: 0,
                         color: brand.colors.muted,
                         marginBottom: 4,
                       }}
@@ -1270,8 +1276,7 @@ export default function WatchBox({
                           fontFamily: brand.font.sans,
                           fontSize: 12,
                           fontWeight: 600,
-                          letterSpacing: '0.12em',
-                          textTransform: 'uppercase',
+                          letterSpacing: 0,
                           color: brand.colors.muted,
                           marginBottom: 4,
                         }}
@@ -1403,8 +1408,7 @@ export default function WatchBox({
                 fontFamily: brand.font.sans,
                 fontSize: 11,
                 fontWeight: 700,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 color: '#B7322A',
               }}
             >

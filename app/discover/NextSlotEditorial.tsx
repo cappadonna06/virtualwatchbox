@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import type { CatalogWatch, WatchType } from '@/types/watch'
 import { brand } from '@/lib/brand'
-import { buildChrono24URL, priceBandFor, getUpgradeRationale } from '@/lib/discover'
+import { buildChrono24URL, getUpgradeRationale } from '@/lib/discover'
 import { logDiscoverEvent } from '@/lib/discoverAnalytics'
 import WatchImageOrDial from '@/components/watchbox/WatchImageOrDial'
 import WatchStateControl from '@/components/collection/WatchStateControl'
@@ -12,11 +12,6 @@ import RefreshButton from './RefreshButton'
 
 function fmt(n: number) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n)
-}
-
-function fmtK(n: number) {
-  if (n >= 1000) return `$${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K`
-  return fmt(n)
 }
 
 type Props = {
@@ -40,8 +35,8 @@ export default function NextSlotEditorial({ watches, ownedTypes, seedKeyByWatchI
     >
       <EditorialHeader
         kicker={kicker}
-        title="For your next slot."
-        sub="A few additions to elevate and round out your collection."
+        title="More watches to consider"
+
       />
       <div
         className="discover-nextslot-grid"
@@ -51,6 +46,7 @@ export default function NextSlotEditorial({ watches, ownedTypes, seedKeyByWatchI
           gap: 16,
         }}
       >
+        {!recs.length && <p style={{ color: brand.colors.muted, fontSize: 14 }}>No suggestions available yet. <Link href="/collection/add?dest=explore" style={{ color: brand.colors.primary, textDecoration: 'underline' }}>Browse the catalog</Link>.</p>}
         {recs.map((watch, i) => (
           <NextSlotCard
             key={watch.id}
@@ -79,18 +75,17 @@ function NextSlotCard({
   slotIndex: number
   seedKey: string
 }) {
-  const band = priceBandFor(watch)
   const type = (watch.watchType ?? 'Watch') as WatchType
   const addressesLabel = ownedTypes.has(type)
-    ? `Deepens your ${type.toLowerCase()}`
-    : `Adds a ${type.toLowerCase()} to the rotation`
+    ? `${type} options`
+    : `${type} watch`
   const thesis = getUpgradeRationale(type, watch.id)
 
   return (
     <article
       style={{
-        background: brand.colors.slot,
-        border: `1px solid ${brand.colors.border}`,
+        background: brand.colors.white,
+        borderBottom: `1px solid ${brand.colors.border}`,
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -117,20 +112,6 @@ function NextSlotCard({
           cursor: 'pointer',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            top: 16,
-            left: 16,
-            fontFamily: brand.font.serif,
-            fontStyle: 'italic',
-            fontSize: 14,
-            color: brand.colors.goldDeep,
-            zIndex: 1,
-          }}
-        >
-          No. {rank}
-        </div>
         <div style={{ position: 'relative', width: '70%', height: '90%' }}>
           <WatchImageOrDial
             watch={watch}
@@ -159,8 +140,7 @@ function NextSlotCard({
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 600,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.goldDeep,
             marginBottom: 8,
           }}
@@ -172,8 +152,7 @@ function NextSlotCard({
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 600,
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             marginBottom: 6,
           }}
@@ -185,7 +164,7 @@ function NextSlotCard({
             fontFamily: brand.font.serif,
             fontSize: 22,
             fontWeight: 400,
-            fontStyle: 'italic',
+
             lineHeight: 1.1,
             color: brand.colors.ink,
             marginBottom: 6,
@@ -208,7 +187,7 @@ function NextSlotCard({
         <p
           style={{
             fontFamily: brand.font.serif,
-            fontStyle: 'italic',
+
             fontSize: 15,
             lineHeight: 1.55,
             color: brand.colors.inkSoft,
@@ -232,10 +211,10 @@ function NextSlotCard({
         >
           <div>
             <div style={{ fontFamily: brand.font.serif, fontSize: 16, color: brand.colors.ink }}>
-              {fmtK(band.low)} – {fmtK(band.high)}
+              {watch.estimatedValue > 0 ? fmt(watch.estimatedValue) : 'Unavailable'}
             </div>
             <div style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.muted, marginTop: 2 }}>
-              Median {fmt(band.median)}
+              Estimated value
             </div>
           </div>
           <a
@@ -249,8 +228,7 @@ function NextSlotCard({
               fontFamily: brand.font.sans,
               fontSize: 12,
               fontWeight: 500,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.ink,
               textDecoration: 'none',
             }}

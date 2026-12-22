@@ -34,8 +34,8 @@ export default function UpgradeSpread({ suggestions, rationaleByPair, kicker }: 
     >
       <EditorialHeader
         kicker={kicker}
-        title="Upgrade this watch."
-        sub="Step-up paths that preserve your box balance. Brand-family logic; grounded and aspirational picks."
+        title="Compare alternatives"
+        sub="See related references and compare their estimated prices."
       />
       <div
         className="discover-upgrade-grid"
@@ -127,8 +127,7 @@ function UpgradeCard({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.muted,
               marginBottom: 2,
             }}
@@ -138,7 +137,7 @@ function UpgradeCard({
           <div
             style={{
               fontFamily: brand.font.serif,
-              fontStyle: 'italic',
+
               fontSize: 26,
               fontWeight: 400,
               lineHeight: 1,
@@ -169,7 +168,7 @@ function UpgradeCard({
       <p
         style={{
           fontFamily: brand.font.serif,
-          fontStyle: 'italic',
+
           fontSize: 14.5,
           lineHeight: 1.55,
           color: brand.colors.inkSoft,
@@ -195,8 +194,7 @@ function UpgradeCard({
             fontFamily: brand.font.sans,
             fontSize: 12,
             fontWeight: 500,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.ink,
             textDecoration: 'none',
           }}
@@ -306,8 +304,7 @@ function UpgradeSide({
               fontFamily: brand.font.sans,
               fontSize: 12,
               fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: kickerColor,
               marginBottom: 6,
             }}
@@ -319,8 +316,7 @@ function UpgradeSide({
               fontFamily: brand.font.sans,
               fontSize: 12,
               fontWeight: 600,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.ink,
               marginBottom: 4,
             }}

@@ -16,59 +16,38 @@ export const brand = {
   },
 
   colors: {
-    /** Page background — warm cream */
-    bg: '#FAF8F4',
-    /** Watch slot / card / sidebar fill — lighter cream */
-    slot: '#FFFCF7',
-    /** Primary text, dark buttons */
-    ink: '#1A1410',
-    /** Strong secondary / body text — softer than ink (readability pass) */
-    inkSoft: '#43392E',
-    /** Secondary/meta text — readability pass (WAS #A89880 ~2.5:1 → 6.2:1 AA on cream) */
-    muted: '#6A5B48',
-    /** Subtitle body color — companion to muted */
-    mutedDark: '#6F6353',
-    /** Decorative ONLY — slot numbers, hairlines. Never load-bearing text */
-    faint: '#9A8B73',
-    /** Watch image card backdrop */
-    paper: '#F4EFE6',
-    /** Strap / news thumb backdrop */
-    paperWarm: '#F1ECE2',
-    /** BRIGHT gold — dark surfaces & decorative accents ONLY (fails as text on cream) */
-    gold: '#C9A84C',
-    /** Antique gold — prices, labels, links & accents on LIGHT surfaces (4.9:1 AA) */
-    goldDeep: '#876A12',
-    /** Soft gold wash for selected luxury controls */
-    goldWash: 'rgba(201,168,76,0.08)',
-    /** Soft gold line for selected luxury controls */
-    goldLine: 'rgba(201,168,76,0.34)',
-    /** Dark badge background */
-    dark: '#2A2520',
-    /** Empty-state sample tray — oak frame gradient (start → end) */
+    bg: '#FFFFFF',
+    slot: '#F8FAFA',
+    ink: '#17282C',
+    inkSoft: '#34464B',
+    muted: '#52666B',
+    mutedDark: '#465B60',
+    faint: '#829397',
+    paper: '#EEF2F2',
+    paperWarm: '#F3F5F4',
+    primary: '#163D46',
+    primaryHover: '#24535C',
+    signal: '#B64028',
+    signalOnDark: '#F28A69',
+    // Legacy accent keys are kept for existing selection, action and chart callers.
+    gold: '#ABD1CB',
+    goldDeep: '#15575C',
+    goldWash: 'rgba(22,61,70,0.07)',
+    goldLine: 'rgba(22,61,70,0.28)',
+    dark: '#142B30',
     trayStart: '#C99A5B',
     trayEnd: '#B6863F',
-    /** Pure white — card surfaces */
     white: '#FFFFFF',
-    /** Primary dividers */
-    border: '#EAE5DC',
-    /** Card borders */
-    borderMid: '#E8E2D8',
-    /** Secondary borders, light button borders */
-    borderLight: '#D4CBBF',
-    /** Empty slot dashed border */
-    borderSlot: '#D0C9BE',
-    /** Hero dark panel — start */
-    heroDark1: '#1e1b16',
-    /** Hero dark panel — end */
-    heroDark2: '#2a2420',
-    /** Body/heading text on dark surfaces */
-    onDark: '#F5F1E9',
-    /** Muted/meta text on dark surfaces (7.8:1 on #1C1814) */
-    onDarkMuted: '#B8AB95',
-    /** News card image placeholder gradient — start */
-    placeholderStart: '#EDE9E2',
-    /** News card image placeholder gradient — end */
-    placeholderEnd: '#E0DAD0',
+    border: '#DDE4E4',
+    borderMid: '#D2DCDC',
+    borderLight: '#B1C0C2',
+    borderSlot: '#A9BCBC',
+    heroDark1: '#163D46',
+    heroDark2: '#102B32',
+    onDark: '#F5FAFA',
+    onDarkMuted: '#C2D7D8',
+    placeholderStart: '#EEF2F2',
+    placeholderEnd: '#DBE3E3',
   },
 
   /** Ownership status badge colors */
@@ -144,10 +123,10 @@ export const brand = {
   },
 
   font: {
-    /** Cormorant Garamond — display headings, card titles, prices */
-    serif: 'var(--font-cormorant)',
-    /** DM Sans — UI labels, body, buttons, meta */
-    sans: 'var(--font-dm-sans)',
+    /** Source Serif 4, display and editorial titles */
+    serif: 'var(--font-display)',
+    /** Instrument Sans, interface and text */
+    sans: 'var(--font-ui)',
   },
 
   /**
@@ -157,11 +136,11 @@ export const brand = {
    */
   text: {
     /** Hero H1 */
-    hero:       'clamp(54px, 6vw, 90px)',
+    hero:       'clamp(52px, 5.9vw, 84px)',
     /** Section H2 */
-    h2:         'clamp(33px, 3.6vw, 46px)',
+    h2:         'clamp(30px, 3.4vw, 46px)',
     /** Page masthead title — one per page; sits below the homepage hero */
-    pageTitle:  'clamp(34px, 4.5vw, 48px)',
+    pageTitle:  'clamp(32px, 4vw, 48px)',
     /** H3 / sidebar title */
     h3:          26,
     /** Card title */
@@ -189,8 +168,8 @@ export const brand = {
   /** Border radius scale (px) */
   radius: {
     btn:    4,
-    sm:     6,
-    md:     8,
+    sm:     4,
+    md:     6,
     lg:     10,
     xl:     12,
     pill:   20,
@@ -206,7 +185,7 @@ export const brand = {
     lg:   '0 4px 24px rgba(26,20,16,0.06)',
     xl:   '0 8px 24px rgba(26,20,16,0.13)',
     drop: 'drop-shadow(0 8px 16px rgba(26,20,16,0.10))',
-    gold: '0 0 0 1px rgba(201,168,76,0.4), 0 6px 24px rgba(201,168,76,0.12)',
+    gold: '0 0 0 1px rgba(22,61,70,0.28), 0 4px 14px rgba(22,61,70,0.08)',
   },
 
   /** Transition shorthand strings */
@@ -249,19 +228,19 @@ export const brand = {
    */
   studio: {
     /** Page canvas — site cream with a faint white halo behind the watch. */
-    canvas: 'radial-gradient(ellipse 64% 44% at 50% 32%, rgba(255,255,255,0.85) 0%, rgba(250,248,244,0) 70%), #FAF8F4',
+    canvas: '#F8FAFA',
     /** Flat background fallback (matches colors.bg). */
-    void: '#FAF8F4',
+    void: '#F8FAFA',
     /** Panels / trays / dropdowns / sheets. */
     panel: '#FFFFFF',
     panelSolid: '#FFFFFF',
     /** Hairline borders (mirror colors.borderLight / colors.border). */
-    hairline: '#D4CBBF',
-    hairlineSoft: '#EAE5DC',
+    hairline: '#B1C0C2',
+    hairlineSoft: '#DDE4E4',
     /** Text tiers (mirror colors.ink / inkSoft / muted). */
-    textHi: '#1A1410',
-    textMid: '#43392E',
-    textLow: '#6A5B48',
+    textHi: '#17282C',
+    textMid: '#34464B',
+    textLow: '#52666B',
     /** Soft warm shadow beneath the composite. */
     compositeShadow: '0 24px 44px rgba(26,20,16,0.14)',
   },
@@ -276,15 +255,15 @@ const mastheadEyebrow: CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: brand.text.label,
   fontWeight: 600,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
+  textTransform: 'none',
   color: brand.colors.muted,
 }
 const mastheadTitle: CSSProperties = {
   fontFamily: brand.font.serif,
   fontSize: brand.text.pageTitle,
-  fontWeight: 400,
-  lineHeight: 1.1,
+  fontWeight: 500,
+  lineHeight: 1.12,
   letterSpacing: '-0.01em',
   color: brand.colors.ink,
   margin: 0,

@@ -67,7 +67,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
         <SectionHead eyebrow="The file cabinet" title="Every piece, on the record" />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: sans, fontSize: 12, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>Sort</span>
+          <span style={{ fontFamily: sans, fontSize: 12, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted }}>Sort</span>
           <SortDropdown
             compact
             value={sort.key}
@@ -138,7 +138,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, padding: '14px 16px', background: brand.colors.bg, border: `1px solid ${brand.colors.border}`, borderRadius: brand.radius.lg }}>
-          <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.ink }}>{watches.length} piece{watches.length === 1 ? '' : 's'} · {totalDocs} docs</span>
+          <span style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.ink }}>{watches.length} piece{watches.length === 1 ? '' : 's'} · {totalDocs} docs</span>
           <span style={{ fontFamily: serif, fontSize: 20, fontWeight: 500, color: brand.colors.goldDeep }}>{formatCost(totalCost)}</span>
         </div>
       </div>
@@ -173,7 +173,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
                 <button key={c.id} type="button" onClick={() => toggleSort(c.id)} style={{
                   display: 'flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', cursor: 'pointer', padding: 0,
                   justifyContent: right ? 'flex-end' : 'flex-start', textAlign: right ? 'right' : 'left',
-                  fontFamily: sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontFamily: sans, fontSize: 12, fontWeight: 600, letterSpacing: 0,
                   color: active ? brand.colors.ink : brand.colors.muted,
                 }}>
                   {right ? <>{chevrons}{c.label}</> : <>{c.label}{chevrons}</>}
@@ -229,7 +229,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
 
           {/* totals */}
           <div style={{ display: 'grid', gridTemplateColumns: gridTemplate, gap: 14, alignItems: 'center', padding: '14px 20px', borderTop: `1.5px solid ${brand.colors.borderLight}`, background: brand.colors.bg }}>
-            <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.ink }}>{watches.length} piece{watches.length === 1 ? '' : 's'}</div>
+            <div style={{ fontFamily: sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.ink }}>{watches.length} piece{watches.length === 1 ? '' : 's'}</div>
             <div /><div /><div />
             <div style={{ fontFamily: sans, fontSize: 15, fontWeight: 700, color: brand.colors.goldDeep, textAlign: 'right' }}>{formatCost(totalCost)}</div>
             <div style={{ fontFamily: sans, fontSize: 14, color: brand.colors.muted }}>{totalDocs} docs</div>
@@ -244,7 +244,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
 function LedgerCell({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: string }) {
   return (
     <div>
-      <span style={{ display: 'block', marginBottom: 3, fontFamily: sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>{label}</span>
+      <span style={{ display: 'block', marginBottom: 3, fontFamily: sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted }}>{label}</span>
       <span style={{ fontFamily: sans, fontSize: 15, fontWeight: 600, color: accent ?? brand.colors.ink }}>{value}</span>
       {sub && <div style={{ fontFamily: sans, fontSize: 12, color: brand.colors.muted, marginTop: 1 }}>{sub}</div>}
     </div>

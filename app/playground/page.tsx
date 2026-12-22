@@ -414,7 +414,7 @@ function PlaygroundPageInner() {
         <div style={{ padding: '28px 20px 0' }}>
           <WatchboxHeader
             title="Playground"
-            subtitle="Build your dream collection. No limits."
+            subtitle="Try different watches in a box of your own."
             selector={{
               value: activeBoxId,
               options: boxOptions,
@@ -458,7 +458,7 @@ function PlaygroundPageInner() {
                 Playground
               </h1>
               <p style={masthead.subtitle}>
-                Build your dream collection. No limits.
+                Try different watches in a box of your own.
               </p>
             </div>
           </div>
@@ -637,8 +637,7 @@ function PlaygroundPageInner() {
                   fontFamily: brand.font.sans,
                   fontSize: 12,
                   fontWeight: 500,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   color: brand.colors.muted,
                 }}
               >
@@ -654,8 +653,7 @@ function PlaygroundPageInner() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '8px 14px',
                   background: brand.colors.ink,
                   color: brand.colors.bg,
@@ -681,8 +679,7 @@ function PlaygroundPageInner() {
                     fontFamily: brand.font.sans,
                     fontSize: 11,
                     fontWeight: 500,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
+                    letterSpacing: 0,
                     padding: '7px 14px',
                     background: brand.colors.white,
                     color: brand.colors.muted,
@@ -777,8 +774,7 @@ function PlaygroundPageInner() {
                 fontFamily: brand.font.sans,
                 fontSize: 11,
                 fontWeight: 500,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 padding: '7px 14px',
                 background: brand.colors.white,
                 color: brand.colors.muted,
@@ -943,24 +939,23 @@ function PlaygroundPageInner() {
               padding: 18,
             }}
           >
-            <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', marginBottom: 6 }}>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 600, letterSpacing: 0, color: '#A89880', marginBottom: 6 }}>
               Remove Watch
             </div>
-            <div style={{ fontFamily: 'var(--font-cormorant)', fontSize: 28, color: '#1A1410', lineHeight: 1.1, marginBottom: 8 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, color: '#1A1410', lineHeight: 1.1, marginBottom: 8 }}>
               Delete from Playground?
             </div>
-            <p style={{ margin: '0 0 16px', fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: '#A89880', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 16px', fontFamily: 'var(--font-ui)', fontSize: 14, color: '#A89880', lineHeight: 1.5 }}>
               {deleteEntryTarget.displayWatch.brand} {deleteEntryTarget.displayWatch.model} will be removed from this box.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               <button
                 onClick={() => setDeleteEntryTarget(null)}
                 style={{
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: 'transparent',
                   color: '#1A1410',
@@ -974,11 +969,10 @@ function PlaygroundPageInner() {
               <button
                 onClick={handleDeleteEntry}
                 style={{
-                  fontFamily: 'var(--font-dm-sans)',
+                  fontFamily: 'var(--font-ui)',
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: '#1A1410',
                   color: '#FAF8F4',
@@ -1040,7 +1034,7 @@ function RenameBoxModal({
         </div>
 
         <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, fontFamily: brand.font.sans, marginBottom: 8 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, fontFamily: brand.font.sans, marginBottom: 8 }}>
             Box Name
           </div>
           <input
@@ -1077,8 +1071,7 @@ function RenameBoxModal({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: 'transparent',
               color: brand.colors.ink,
@@ -1096,8 +1089,7 @@ function RenameBoxModal({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: value.trim() ? brand.colors.ink : brand.colors.borderLight,
               color: brand.colors.bg,
@@ -1149,7 +1141,7 @@ function DeleteBoxConfirmModal({
           padding: 18,
         }}
       >
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
           Delete Box
         </div>
         <div style={{ fontFamily: brand.font.serif, fontSize: 28, color: brand.colors.ink, lineHeight: 1.1, marginBottom: 8 }}>
@@ -1165,8 +1157,7 @@ function DeleteBoxConfirmModal({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '9px 12px',
               background: 'transparent',
               color: brand.colors.ink,
@@ -1183,8 +1174,7 @@ function DeleteBoxConfirmModal({
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '9px 12px',
               background: brand.colors.ink,
               color: brand.colors.bg,
@@ -1305,7 +1295,7 @@ function WatchboxView({
 
         <div ref={customizerRef} className="configurator-wrap" style={{ marginTop: 10, position: 'relative' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, color: '#A89880' }}>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: '#A89880' }}>
               {fr.label} · {ln.label} · {sc.n} slots
             </span>
             <button
@@ -1315,7 +1305,7 @@ function WatchboxView({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 5,
-                fontFamily: 'var(--font-dm-sans)',
+                fontFamily: 'var(--font-ui)',
                 fontSize: 12,
                 fontWeight: 500,
                 letterSpacing: '0.06em',
@@ -1375,11 +1365,10 @@ function WatchboxView({
           display: 'none',
           margin: '14px auto 0',
           width: 'fit-content',
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 12,
           fontWeight: 600,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           padding: '10px 20px',
           background: '#FFFFFF',
           color: '#A89880',
@@ -1423,7 +1412,7 @@ function WatchboxView({
           </div>
           <div style={{ padding: '12px 20px 0', flexShrink: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880' }}>
+              <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12, fontWeight: 600, letterSpacing: 0, color: '#A89880' }}>
                 Customize Watchbox
               </span>
               <button
@@ -1534,7 +1523,7 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
           zIndex: 201,
         }}
       >
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 500, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
           New Box
         </div>
         <h3 style={{ fontFamily: brand.font.serif, fontSize: 28, fontWeight: 400, color: brand.colors.ink, margin: '0 0 18px', lineHeight: 1.1 }}>
@@ -1542,7 +1531,7 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
         </h3>
 
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', fontFamily: 'var(--font-dm-sans)', marginBottom: 8 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: 0, color: '#A89880', fontFamily: 'var(--font-ui)', marginBottom: 8 }}>
             Box Name
           </div>
           <input
@@ -1558,7 +1547,7 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
               padding: '11px 12px',
               border: '1px solid #E0DAD0',
               borderRadius: 6,
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               // 16px is the iOS Safari focus-zoom threshold — anything smaller
               // triggers an auto-zoom that persists and breaks the layout.
               fontSize: 16,
@@ -1571,7 +1560,7 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
         </div>
 
         <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A89880', fontFamily: 'var(--font-dm-sans)', marginBottom: 8 }}>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: 0, color: '#A89880', fontFamily: 'var(--font-ui)', marginBottom: 8 }}>
             Tags (Optional)
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -1582,7 +1571,7 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
                   key={tag}
                   onClick={() => toggleTag(tag)}
                   style={{
-                    fontFamily: 'var(--font-dm-sans)',
+                    fontFamily: 'var(--font-ui)',
                     fontSize: 12,
                     padding: '5px 10px',
                     borderRadius: 20,
@@ -1603,11 +1592,10 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
           <button
             onClick={onClose}
             style={{
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: 'transparent',
               color: '#1A1410',
@@ -1622,11 +1610,10 @@ function NewBoxModal({ onClose, onCreate }: NewBoxModalProps) {
             onClick={() => name.trim() && onCreate(name, selectedTags)}
             disabled={!name.trim()}
             style={{
-              fontFamily: 'var(--font-dm-sans)',
+              fontFamily: 'var(--font-ui)',
               fontSize: 11,
               fontWeight: 600,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               padding: '10px 12px',
               background: name.trim() ? '#1A1410' : '#C8BFAF',
               color: '#FAF8F4',

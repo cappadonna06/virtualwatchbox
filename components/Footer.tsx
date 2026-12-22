@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { BrandLockup } from '@/components/BrandLockup'
 import { brand } from '@/lib/brand'
 import { useAuth } from '@/lib/auth/AuthProvider'
 import { isAdminEmail } from '@/lib/auth/admin'
@@ -8,10 +9,8 @@ import { isAdminEmail } from '@/lib/auth/admin'
 const linkStyle: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: brand.text.label,
-  fontWeight: 600,
-  letterSpacing: '0.1em',
-  textTransform: 'uppercase',
-  color: brand.colors.goldDeep,
+  fontWeight: 500,
+  color: brand.colors.muted,
   textDecoration: 'none',
   whiteSpace: 'nowrap',
 }
@@ -41,9 +40,7 @@ export default function Footer() {
           flexWrap: 'wrap',
         }}
       >
-        <span style={{ fontFamily: brand.font.serif, fontSize: brand.text.cardTitle, fontWeight: 500, color: brand.colors.ink }}>
-          Virtual Watchbox
-        </span>
+        <BrandLockup />
 
         <div
           className="site-footer__links"
@@ -60,8 +57,8 @@ export default function Footer() {
           )}
         </div>
 
-        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: brand.colors.muted }}>
-          © 2026 · virtualwatchbox.com
+        <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, color: brand.colors.muted }}>
+          © 2026 Virtual Watchbox
         </span>
       </div>
     </footer>

@@ -253,9 +253,7 @@ function SectionHeader({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 20, marginBottom: 20, flexWrap: 'wrap' }}>
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-          <span style={masthead.eyebrow}>
-            {eyebrow}
-          </span>
+
           {hiddenFromPreview && (
             <span
               style={{
@@ -269,8 +267,7 @@ function SectionHeader({
                 fontFamily: brand.font.sans,
                 fontSize: 11,
                 fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
               }}
             >
               Hidden in Public Preview
@@ -315,8 +312,7 @@ function ActionButton({
     fontFamily: brand.font.sans,
     fontSize: 12,
     fontWeight: 600,
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
+    letterSpacing: 0,
     textDecoration: 'none',
     cursor: 'pointer',
   }
@@ -352,7 +348,7 @@ function SummaryStat({
         padding: '12px 14px',
       }}
     >
-      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 4 }}>
+      <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 4 }}>
         {label}
       </div>
       <div style={{ fontFamily: brand.font.serif, fontSize: 24, color: brand.colors.ink, lineHeight: 1 }}>
@@ -491,8 +487,7 @@ function UploadButton({
           fontFamily: brand.font.sans,
           fontSize: 12,
           fontWeight: 600,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           cursor: 'pointer',
         }}
       >
@@ -716,7 +711,7 @@ function ProfileTextEditModal({
     <ModalShell open={open} title="Edit Profile" onClose={onClose}>
       <div style={{ display: 'grid', gap: 14 }}>
         <label style={{ display: 'grid', gap: 6 }}>
-          <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
             Display Name
           </span>
           <input
@@ -739,7 +734,7 @@ function ProfileTextEditModal({
         </label>
 
         <label style={{ display: 'grid', gap: 6 }}>
-          <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
             Bio / Tagline
           </span>
           <textarea
@@ -955,7 +950,7 @@ function ProfileImageCropModal({
           {sourceUrl ? (
             <div style={{ display: 'grid', gap: 12 }}>
               <label style={{ display: 'grid', gap: 8 }}>
-                <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+                <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                   Zoom
                 </span>
                 <div style={{ display: 'grid', gridTemplateColumns: '34px minmax(0, 1fr) 34px', gap: 10, alignItems: 'center' }}>
@@ -1095,7 +1090,7 @@ function VisibilityModal({
 
         <div style={{ display: 'grid', gap: 18 }}>
           <div style={{ display: 'grid', gap: 10 }}>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
               Hero
             </div>
             <VisibilityToggle
@@ -1107,7 +1102,7 @@ function VisibilityModal({
           </div>
 
           <div style={{ display: 'grid', gap: 10 }}>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
               Collection
             </div>
             <VisibilityToggle
@@ -1125,7 +1120,7 @@ function VisibilityModal({
           </div>
 
           <div style={{ display: 'grid', gap: 10 }}>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
               Aspirations
             </div>
             <VisibilityToggle
@@ -1319,7 +1314,7 @@ function CollectionStatsRow({
 
 function CrownIcon() {
   return (
-    <span style={{ color: brand.colors.gold, display: 'inline-flex' }}>
+    <span style={{ color: brand.colors.goldDeep, display: 'inline-flex' }}>
       <SavedStateCrownIcon size={14} />
     </span>
   )
@@ -1327,7 +1322,7 @@ function CrownIcon() {
 
 function JewelIcon() {
   return (
-    <span style={{ color: brand.colors.gold, display: 'inline-flex' }}>
+    <span style={{ color: brand.colors.goldDeep, display: 'inline-flex' }}>
       <SavedStateJewelIcon size={14} />
     </span>
   )
@@ -1422,7 +1417,7 @@ function FeaturedWatchEditPopover({
         }}
       >
         <div style={{ padding: '6px 10px 8px' }}>
-          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
             Featured Watch
           </div>
         </div>
@@ -1495,11 +1490,11 @@ function GrailFeature({
     <section style={getSectionShellStyle()}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
         <CrownIcon />
-        <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep }}>
+        <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep }}>
           Grail
         </span>
         {ownerMode && hiddenFromPreview && (
-          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.muted }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
             Hidden in public preview
           </span>
         )}
@@ -1528,7 +1523,7 @@ function GrailFeature({
           </div>
 
           <div>
-            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
               {grailWatch.brand}
             </div>
             <h3 style={{ fontFamily: brand.font.serif, fontSize: 32, fontWeight: 400, color: brand.colors.ink, lineHeight: 1.05, margin: '0 0 6px' }}>
@@ -1555,8 +1550,7 @@ function GrailFeature({
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 textDecoration: 'none',
               }}
             >
@@ -1650,7 +1644,7 @@ function BoxPreviewVisual({
                   }}
                 >
                   <span style={{ fontFamily: brand.font.serif, fontSize: 20, lineHeight: 1 }}>+{overflowCount}</span>
-                  <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+                  <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                     More
                   </span>
                 </div>
@@ -1735,7 +1729,7 @@ function BoxPreviewCarousel({
               <Link href={getBoxSharePath(box.slug, box.source)} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <div>
                   <div style={{ marginBottom: 12 }}>
-                    <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.goldDeep, marginBottom: 5 }}>
+                    <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: 5 }}>
                       {box.subtitle}
                     </div>
                     <div style={{ fontFamily: brand.font.serif, fontSize: 24, color: brand.colors.ink, lineHeight: 1.05, marginBottom: 4 }}>
@@ -1765,8 +1759,7 @@ function BoxPreviewCarousel({
                         fontFamily: brand.font.sans,
                         fontSize: 11,
                         fontWeight: 600,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
+                        letterSpacing: 0,
                       }}
                     >
                       {tag}
@@ -1929,7 +1922,7 @@ function CompactStatNav({
             maxWidth: '100%',
           }}
         >
-          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
             {item.label}
           </span>
           <span style={{ fontFamily: brand.font.serif, fontSize: isMobile ? 18 : 20, lineHeight: 1, color: brand.colors.ink }}>
@@ -2006,7 +1999,7 @@ function FeaturedHeroPanel({
             }}
           >
             {FeatureIcon ? <FeatureIcon /> : null}
-            <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: featuredProfileWatch === 'none' ? brand.colors.muted : brand.colors.goldDeep }}>
+            <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: featuredProfileWatch === 'none' ? brand.colors.muted : brand.colors.goldDeep }}>
               {label}
             </span>
           </div>
@@ -2045,7 +2038,7 @@ function FeaturedHeroPanel({
             <div style={{ display: 'grid', gridTemplateColumns: '68px minmax(0, 1fr)', gap: 10 }}>
               <div style={{ width: 68 }} />
               <div style={{ minWidth: 0, maxWidth: 120, paddingRight: 2, paddingTop: 2 }}>
-                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 3 }}>
+                <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 3 }}>
                   {watch.brand}
                 </div>
                 <div style={{ fontFamily: brand.font.serif, fontSize: 16, color: brand.colors.ink, lineHeight: 1.02, marginBottom: 3, overflowWrap: 'break-word' }}>
@@ -2112,11 +2105,11 @@ function FeaturedHeroPanel({
           }}
         >
           {FeatureIcon ? <FeatureIcon /> : null}
-          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: featuredProfileWatch === 'none' ? brand.colors.muted : brand.colors.goldDeep }}>
+          <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: featuredProfileWatch === 'none' ? brand.colors.muted : brand.colors.goldDeep }}>
             {label}
           </span>
           {hiddenFromPreview && (
-            <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: brand.colors.muted }}>
+            <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
               Hidden in public preview
             </span>
           )}
@@ -2157,7 +2150,7 @@ function FeaturedHeroPanel({
             <div style={{ width: 130 }} />
 
             <div style={{ paddingRight: 6 }}>
-              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 7 }}>
+              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 7 }}>
                 {watch.brand}
               </div>
               <div style={{ fontFamily: brand.font.serif, fontSize: 30, color: brand.colors.ink, lineHeight: 1, marginBottom: 5 }}>
@@ -2244,7 +2237,7 @@ function PublicProfileHero({
     background: 'rgba(26,20,16,0.62)', backdropFilter: 'blur(8px)',
     border: '1px solid rgba(255,255,255,0.15)', color: brand.colors.white,
     fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600,
-    letterSpacing: '0.08em', textTransform: 'uppercase',
+    letterSpacing: 0,
     textDecoration: 'none', cursor: 'pointer',
   }
 
@@ -2292,7 +2285,7 @@ function PublicProfileHero({
                   ) : null}
                 </div>
                 <div style={{ minWidth: 0, marginTop: 12 }}>
-                  <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
+                  <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 8 }}>
                     Collector Profile
                   </div>
                   <h1 style={{ fontFamily: brand.font.serif, fontSize: 34, fontWeight: 400, color: brand.colors.ink, lineHeight: 0.98, margin: '0 0 8px', overflowWrap: 'break-word' }}>
@@ -2312,7 +2305,7 @@ function PublicProfileHero({
               <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 18, flexWrap: 'wrap', marginTop: -62 }}>
                 <ProfileAvatar displayName={snapshot.profile.displayName} imageUrl={snapshot.profile.profileImageUrl} imageCrop={snapshot.profile.profileImageCrop} size={124} />
                 <div style={{ paddingTop: 70, minWidth: 0, flex: 1 }}>
-                  <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
+                  <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 8 }}>
                     Collector Profile
                   </div>
                   <h1 style={{ fontFamily: brand.font.serif, fontSize: 48, fontWeight: 400, color: brand.colors.ink, lineHeight: 0.98, margin: '0 0 8px', overflowWrap: 'anywhere' }}>
@@ -2378,7 +2371,7 @@ function OwnerProfileHero({
     background: 'rgba(26,20,16,0.62)', backdropFilter: 'blur(8px)',
     border: '1px solid rgba(255,255,255,0.15)', color: brand.colors.white,
     fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600,
-    letterSpacing: '0.08em', textTransform: 'uppercase',
+    letterSpacing: 0,
     textDecoration: 'none', cursor: 'pointer',
   }
 
@@ -2439,7 +2432,7 @@ function OwnerProfileHero({
                 </div>
                 <div style={{ minWidth: 0, marginTop: 12 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
-                    <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+                    <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                       Collector Profile
                     </span>
                     <IconCircleButton label="Edit name and bio" onClick={onEditText}>
@@ -2471,7 +2464,7 @@ function OwnerProfileHero({
                 </div>
                 <div style={{ paddingTop: 70, minWidth: 0, flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
-                    <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+                    <span style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                       Collector Profile
                     </span>
                     <IconCircleButton label="Edit name and bio" onClick={onEditText}>
@@ -2541,7 +2534,7 @@ function PublicBoxFeatureCard({
     <section id={sectionId} style={{ ...(isMobile ? getMobileFlowSectionStyle() : getSectionShellStyle()), scrollMarginTop: 88 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 14 }}>
         <div>
-          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
+          <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 8 }}>
             Collection
           </div>
           <h2 style={{ fontFamily: brand.font.serif, fontSize: 34, fontWeight: 400, color: brand.colors.ink, margin: 0, lineHeight: 1.02 }}>
@@ -2711,7 +2704,7 @@ function PublicRadarSection({
 
   return (
     <section id={SECTION_IDS.radar} style={isMobile ? getMobileFlowSectionStyle() : getSectionShellStyle()}>
-      <SectionHeader eyebrow="Followed Watches" title="On the Radar" actions={actions} />
+      <SectionHeader eyebrow="Followed Watches" title="Followed watches" actions={actions} />
 
       {visibleWatches.length === 0 ? (
         <p style={{ margin: 0, fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, lineHeight: 1.6 }}>
@@ -2797,7 +2790,7 @@ function OwnerProfileCard({
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 18 }}>
             <div>
-              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
                 Profile Demo
               </div>
               <h1 style={{ fontFamily: brand.font.serif, fontSize: 42, fontWeight: 400, color: brand.colors.ink, lineHeight: 1.02, margin: 0 }}>
@@ -2812,7 +2805,7 @@ function OwnerProfileCard({
 
           <div style={{ display: 'grid', gap: 14, marginBottom: 18 }}>
             <label style={{ display: 'grid', gap: 6 }}>
-              <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                 Display Name
               </span>
               <input
@@ -2834,7 +2827,7 @@ function OwnerProfileCard({
             </label>
 
             <label style={{ display: 'grid', gap: 6 }}>
-              <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted }}>
+              <span style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted }}>
                 Bio / Tagline
               </span>
               <textarea
@@ -2873,7 +2866,7 @@ function OwnerProfileCard({
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 10 }}>
               <div>
-                <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+                <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
                   Collection Hero Image
                 </div>
                 <div style={{ fontFamily: brand.font.sans, fontSize: 14, color: brand.colors.muted, lineHeight: 1.6 }}>
@@ -2897,7 +2890,7 @@ function OwnerProfileCard({
       </div>
 
       <div style={{ marginTop: 24, paddingTop: 24, borderTop: `1px solid ${brand.colors.border}` }}>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 12 }}>
+        <div style={{ fontFamily: brand.font.sans, fontSize: 12, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 12 }}>
           Public Visibility
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2969,7 +2962,7 @@ function PublicProfileCard({
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
             <div>
-              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 8 }}>
+              <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 8 }}>
                 Collector Profile
               </div>
               <h1 style={{ fontFamily: brand.font.serif, fontSize: 44, fontWeight: 400, color: brand.colors.ink, lineHeight: 1.02, margin: '0 0 8px' }}>

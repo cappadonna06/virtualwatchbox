@@ -140,14 +140,13 @@ export default function CollectionPage() {
       className="collection-page-section"
       style={{ padding: '0 0 120px', borderTop: `1px solid ${brand.colors.border}` }}
     >
-      <div style={{ padding: isMobile ? '24px 16px 0' : '56px 56px 0' }}>
+      <div style={{ padding: isMobile ? '24px 16px 0' : '36px 56px 0' }}>
         {isMobile ? (
           <WatchboxHeader
             title="My Collection"
-            subtitle="Your collection, wherever you go."
             summary={
               collectionWatches.length === 0
-                ? 'A virtual home for what you wear, what you want, and what’s next.'
+                ? undefined
                 : (
                   <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <span style={{ whiteSpace: 'nowrap' }}>
@@ -241,8 +240,7 @@ export default function CollectionPage() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '7px 14px',
                   background: brand.colors.white,
                   color: brand.colors.muted,
@@ -384,7 +382,7 @@ export default function CollectionPage() {
               padding: 18,
             }}
           >
-            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: brand.colors.muted, marginBottom: 6 }}>
+            <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.muted, marginBottom: 6 }}>
               Remove Watch
             </div>
             <div style={{ fontFamily: brand.font.serif, fontSize: 28, color: brand.colors.ink, lineHeight: 1.1, marginBottom: 8 }}>
@@ -400,8 +398,7 @@ export default function CollectionPage() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 500,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: 'transparent',
                   color: brand.colors.ink,
@@ -418,8 +415,7 @@ export default function CollectionPage() {
                   fontFamily: brand.font.sans,
                   fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: 0,
                   padding: '9px 12px',
                   background: brand.colors.ink,
                   color: brand.colors.bg,

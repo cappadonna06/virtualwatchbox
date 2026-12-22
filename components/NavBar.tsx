@@ -203,7 +203,7 @@ export default function NavBar() {
     fontFamily: brand.font.sans,
     fontSize: brand.text.bodySm,
     fontWeight: 500,
-    letterSpacing: '0.04em',
+    letterSpacing: '0',
     textDecoration: 'none',
   }) as CSSProperties
 
@@ -238,7 +238,7 @@ export default function NavBar() {
         className="nav-root"
         style={{
           borderBottom: `1px solid ${brand.colors.border}`,
-          background: brand.colors.bg,
+          background: brand.colors.white,
           position: 'sticky', top: 0, zIndex: brand.zIndex.nav,
         }}
         >
@@ -254,7 +254,7 @@ export default function NavBar() {
         >
         <BrandLockup />
 
-        <div className="nav-links" style={{ display: 'flex', gap: 32 }}>
+        <div className="nav-links" style={{ display: 'flex', gap: 26 }}>
           {LINKS.map(link => {
             const active = isLinkActive(link.href)
             return link.coming ? (

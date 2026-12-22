@@ -352,24 +352,9 @@ function FilterPanel({
 function Header({ articleCount }: { articleCount: number | null }) {
   return (
     <header style={{ marginBottom: 24 }}>
-      <div
-        style={{
-          ...masthead.eyebrow,
-          marginBottom: 12,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-        }}
-      >
-        <span>From the Watch World</span>
-        <span style={{ width: 24, height: 1, background: brand.colors.borderLight }} />
-        <span style={{ color: brand.colors.muted }}>
-          Live · updated every 15 min
-        </span>
-      </div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, flexWrap: 'wrap' }}>
         <h1 style={masthead.title}>
-          Horological <em>Intelligence.</em>
+          Watch news
         </h1>
         {articleCount !== null && (
           <span
@@ -377,8 +362,7 @@ function Header({ articleCount }: { articleCount: number | null }) {
               fontFamily: brand.font.sans,
               fontSize: 11,
               fontWeight: 500,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.muted,
               padding: '4px 10px',
               border: `1px solid ${brand.colors.borderLight}`,
@@ -393,7 +377,7 @@ function Header({ articleCount }: { articleCount: number | null }) {
       <p
         style={{ ...masthead.subtitle, margin: '10px 0 0', maxWidth: 520 }}
       >
-        The watch world&apos;s best writing, in one place.
+        Recent stories from watch publications.
       </p>
     </header>
   )
@@ -435,8 +419,7 @@ function ContextBanner({
         style={{
           fontSize: 11,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.muted,
           marginRight: 4,
         }}
@@ -536,8 +519,7 @@ function ErrorState({ message, onRetry }: { message: string; onRetry: () => void
           fontFamily: brand.font.sans,
           fontSize: 12,
           fontWeight: 500,
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           cursor: 'pointer',
         }}
       >
@@ -594,8 +576,7 @@ function EmptyState({
             borderRadius: brand.radius.pill,
             fontSize: 12,
             fontWeight: 500,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             textDecoration: 'none',
           }}
         >

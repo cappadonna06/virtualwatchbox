@@ -49,8 +49,7 @@ const microLabel: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 11,
   fontWeight: 500,
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  letterSpacing: 0,
   color: brand.colors.muted,
 }
 
@@ -153,7 +152,7 @@ export default function ShareBoxModal({
             >
               {title ? title : (
                 <>
-                  Your Public <em style={{ fontStyle: 'italic' }}>Watchbox.</em>
+                  Share your watchbox
                 </>
               )}
             </h3>
@@ -261,8 +260,7 @@ export default function ShareBoxModal({
                 fontFamily: brand.font.sans,
                 fontSize: 12,
                 fontWeight: 500,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 padding: '7px 12px',
                 background: copied ? SUCCESS_BG : brand.colors.ink,
                 color: copied ? SUCCESS_GREEN : brand.colors.bg,
@@ -438,8 +436,7 @@ function ShareTargetBtn({
         fontFamily: brand.font.sans,
         fontSize: 12,
         fontWeight: 500,
-        letterSpacing: '0.1em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
         padding: '14px 10px 12px',
         background: 'transparent',
         color: brand.colors.ink,
@@ -585,8 +582,7 @@ function OGPreview({
     fontFamily: brand.font.sans,
     fontSize: 24,
     fontWeight: 500,
-    letterSpacing: '0.24em',
-    textTransform: 'uppercase',
+    letterSpacing: 0,
     color: 'rgba(255,255,255,0.7)',
   }
 
@@ -644,8 +640,7 @@ function OGPreview({
                 fontFamily: brand.font.sans,
                 fontSize: 26,
                 fontWeight: 700,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
+                letterSpacing: 0,
                 color: brand.colors.gold,
                 lineHeight: 1.1,
                 marginBottom: 28,
@@ -676,8 +671,7 @@ function OGPreview({
                     fontFamily: brand.font.sans,
                     fontSize: 22,
                     fontWeight: 500,
-                    letterSpacing: '0.22em',
-                    textTransform: 'uppercase',
+                    letterSpacing: 0,
                     color: 'rgba(255,255,255,0.6)',
                     marginTop: 18,
                   }}

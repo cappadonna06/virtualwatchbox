@@ -30,7 +30,7 @@ export default function HoverCard({ watch }: Props) {
     >
       <div
         style={{
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 11,
           fontWeight: 600,
           letterSpacing: '0.1em',
@@ -43,7 +43,7 @@ export default function HoverCard({ watch }: Props) {
       </div>
       <div
         style={{
-          fontFamily: 'var(--font-cormorant)',
+          fontFamily: 'var(--font-display)',
           fontSize: 18,
           fontWeight: 400,
           color: '#1A1410',
@@ -56,7 +56,7 @@ export default function HoverCard({ watch }: Props) {
       </div>
       <div
         style={{
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 12,
           color: '#A89880',
           marginBottom: 2,
@@ -66,7 +66,7 @@ export default function HoverCard({ watch }: Props) {
       </div>
       <div
         style={{
-          fontFamily: 'var(--font-dm-sans)',
+          fontFamily: 'var(--font-ui)',
           fontSize: 12,
           color: '#A89880',
           marginBottom: 8,
@@ -85,7 +85,7 @@ export default function HoverCard({ watch }: Props) {
       >
         <span
           style={{
-            fontFamily: 'var(--font-cormorant)',
+            fontFamily: 'var(--font-display)',
             fontSize: 18,
             fontWeight: 500,
             color: brand.colors.goldDeep,
@@ -95,7 +95,7 @@ export default function HoverCard({ watch }: Props) {
         </span>
         <span
           style={{
-            fontFamily: 'var(--font-dm-sans)',
+            fontFamily: 'var(--font-ui)',
             fontSize: 11,
             color: '#A89880',
             letterSpacing: '0.04em',

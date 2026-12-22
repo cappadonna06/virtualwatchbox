@@ -118,8 +118,7 @@ export default function WatchboxConfigControls({
     fontFamily: brand.font.sans,
     fontSize: 11,
     fontWeight: 600,
-    letterSpacing: '0.12em',
-    textTransform: 'uppercase',
+    letterSpacing: 0,
     color: brand.colors.muted,
     marginBottom: 8,
   }
