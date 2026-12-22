@@ -5,6 +5,7 @@ import { BrandLockup } from '@/components/BrandLockup'
 import { brand } from '@/lib/brand'
 import { useAuth } from '@/lib/auth/AuthProvider'
 import { isAdminEmail } from '@/lib/auth/admin'
+import { collectorDestinations } from '@/lib/siteMetadata'
 
 const linkStyle: React.CSSProperties = {
   fontFamily: brand.font.sans,
@@ -42,10 +43,14 @@ export default function Footer() {
       >
         <BrandLockup tone="dark" />
 
-        <div
+        <nav
+          aria-label="Footer"
           className="site-footer__links"
           style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}
         >
+          {collectorDestinations.map(({ title, href }) => (
+            <Link key={href} href={href} style={linkStyle}>{title}</Link>
+          ))}
           <Link href="/guides/three-watch-collection" style={linkStyle}>Three-Watch Guide</Link>
           <Link href="/privacy" style={linkStyle}>Privacy</Link>
           <Link href="/terms" style={linkStyle}>Terms</Link>
@@ -55,7 +60,7 @@ export default function Footer() {
               Admin
             </Link>
           )}
-        </div>
+        </nav>
 
         <span style={{ fontFamily: brand.font.sans, fontSize: brand.text.bodySm, fontWeight: 500, color: brand.colors.onDarkMuted }}>
           © 2026 Virtual Watchbox

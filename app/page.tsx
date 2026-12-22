@@ -4,16 +4,43 @@ import StrapStudioPreview from '@/components/StrapStudioPreview'
 import DiscoverPreview from '@/components/DiscoverPreview'
 import FeaturesSection from '@/components/FeaturesSection'
 import OnYourRadar from '@/components/OnYourRadar'
-import { publicPageMetadata } from '@/lib/siteMetadata'
+import { publicPageMetadata, publicPages, SITE_URL } from '@/lib/siteMetadata'
 
 export const metadata = publicPageMetadata('/')
 
-// The market Ticker section is intentionally removed until we have a real
-// price API behind it. The Ticker component (`components/Ticker.tsx`) is
-// preserved for when we wire up live pricing.
+const homepage = `${SITE_URL}/`
+const publisherId = `${homepage}#organization`
+const siteIdentity = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': publisherId,
+      name: 'Virtual Watchbox',
+      url: homepage,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${homepage}#website`,
+      name: 'Virtual Watchbox',
+      url: homepage,
+      description: publicPages['/'].description,
+      publisher: { '@id': publisherId },
+      inLanguage: 'en',
+    },
+  ],
+}
+
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteIdentity).replace(/</g, '\\u003c') }} />
       <HomeShowcase />
       <HeroCarousel />
       <StrapStudioPreview />

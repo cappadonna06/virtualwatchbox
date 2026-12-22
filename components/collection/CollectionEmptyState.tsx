@@ -27,13 +27,13 @@ export default function CollectionEmptyState() {
       </div>
       <div style={{ padding: isMobile ? '0 0 12px' : '16px 0', maxWidth: 390 }}>
         <h2 style={{ fontFamily: brand.font.serif, fontSize: 'clamp(30px, 3.4vw, 44px)', fontWeight: 500, lineHeight: 1.1, margin: 0 }}>Add your first watch</h2>
-        <p style={{ color: brand.colors.muted, fontSize: brand.text.body, lineHeight: 1.6, margin: '16px 0 24px' }}>Search by brand, model or reference. Keep photos, purchase details and service records with each watch.</p>
+        <p style={{ color: brand.colors.muted, fontSize: brand.text.body, lineHeight: 1.6, margin: '16px 0 24px' }}>Find a watch by brand, model or reference and add it to your box. Keep photos and purchase details with each watch, and log maintenance in the Service Room.</p>
         <button type="button" onClick={handleAdd} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 44, border: 'none', background: brand.colors.primary, color: brand.colors.onDark, padding: '12px 22px', fontWeight: 600, fontSize: 14, borderRadius: brand.radius.btn, cursor: 'pointer' }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
           Search watches
         </button>
         <div style={{ marginTop: 22, borderTop: `1px solid ${brand.colors.border}`, paddingTop: 16 }}>
-          <Link href="/playground" style={{ color: brand.colors.primary, fontSize: 14, fontWeight: 600, textUnderlineOffset: 4 }}>Build a dream box in Playground</Link>
+          <Link href="/playground" style={{ color: brand.colors.primary, fontSize: 14, fontWeight: 600, textUnderlineOffset: 4 }}>Build a dream watch box in Playground</Link>
           {!user && <p style={{ color: brand.colors.muted, fontSize: 13, lineHeight: 1.55, margin: '12px 0 0' }}>Sign in when you’re ready to sync your collection across devices.</p>}
         </div>
       </div>
