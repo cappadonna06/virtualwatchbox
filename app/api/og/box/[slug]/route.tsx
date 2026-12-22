@@ -26,9 +26,7 @@ const COLORS = {
   slot: brand.colors.slot,
   slotBorder: brand.colors.border,
   emptySlot: brand.colors.paperWarm,
-  frameTop: '#C9A04C',
-  frameBottom: '#B58836',
-  frameBorder: '#A87A2E',
+  frame: brand.watchbox.ashWood,
   darkStart: brand.colors.primary,
   darkEnd: brand.colors.heroDark2,
 }
@@ -73,19 +71,10 @@ export async function GET(
           width: W,
           height: H,
           display: 'flex',
-          background: `linear-gradient(160deg, ${COLORS.darkStart} 0%, ${COLORS.darkEnd} 100%)`,
+          background: COLORS.darkStart,
           position: 'relative',
         }}
       >
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: brand.colors.primary,
-            display: 'flex',
-          }}
-        />
-
         <div
           style={{
             width: LEFT_W,
@@ -110,7 +99,7 @@ export async function GET(
                 maxWidth: '100%',
               }}
             >
-              <BrandLogo tone="dark" width={286} />
+              <BrandLogo tone="dark" width={286} responsive={false} />
             </div>
             {isPlayground ? (
               <PlaygroundTitle boxTitle={boxTitle || 'Dream Box'} handle={handle} />
@@ -337,8 +326,7 @@ function Watchbox({ images, cols, rows }: { images: (string | null)[]; cols: num
       style={{
         width: boxW,
         height: boxH,
-        background: `linear-gradient(180deg, ${COLORS.frameTop} 0%, ${COLORS.frameBottom} 100%)`,
-        border: `1px solid ${COLORS.frameBorder}`,
+        background: COLORS.frame,
         borderRadius: 8,
         padding: innerPad,
         display: 'flex',
@@ -360,7 +348,7 @@ function Watchbox({ images, cols, rows }: { images: (string | null)[]; cols: num
                   height: cellH,
                   borderRadius: 5,
                   background: img ? COLORS.slot : COLORS.emptySlot,
-                  border: img ? `1px solid ${COLORS.slotBorder}` : '2px dashed #D0C9BE',
+                  border: img ? `1px solid ${COLORS.slotBorder}` : `1px solid ${brand.colors.borderSlot}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { brand } from '@/lib/brand'
 import { strapBandPlacement, strapCaseFrame, type CaseOnlyEntry } from '@/lib/caseOnlyImages'
@@ -27,6 +27,7 @@ export default function StudioComposite({ c, rowHeight }: { c: StudioController;
         reducedMotion={c.reducedMotion}
         isSwapping={c.isSwapping}
         onCaseError={c.setFailedCaseUrl}
+        fallbackUrl={studioWatch?.transparentUrl || studioWatch?.imageUrl}
       />
     : <SideBySideWatchPreview
         watch={studioWatch}
@@ -38,7 +39,7 @@ export default function StudioComposite({ c, rowHeight }: { c: StudioController;
 
 // ── Composite: worn band halves behind the case ──────────────────────────────
 export function MountedWatchPreview({
-  caseOnly, strap, rowHeight, watchLabel, reducedMotion, isSwapping, onCaseError, loading,
+  caseOnly, strap, rowHeight, watchLabel, reducedMotion, isSwapping, onCaseError, loading, fallbackUrl,
 }: {
   caseOnly: CaseOnlyEntry
   strap?: StudioStrap
@@ -48,12 +49,17 @@ export function MountedWatchPreview({
   isSwapping?: boolean
   onCaseError: (url: string) => void
   loading?: 'lazy'
+  fallbackUrl?: string | null
 }) {
   const caseImage = useRef<HTMLImageElement>(null)
   const caseUrl = caseOnly.caseOnlyUrl
+  const [loadedCaseUrl, setLoadedCaseUrl] = useState<string | null>(null)
+  const caseReady = loadedCaseUrl === caseUrl
   useEffect(() => {
     const image = caseImage.current
-    if (image?.complete && !image.naturalWidth) onCaseError(caseUrl)
+    if (!image?.complete) return
+    if (image.naturalWidth) setLoadedCaseUrl(caseUrl)
+    else onCaseError(caseUrl)
   }, [caseUrl, onCaseError])
   const g = caseOnly.lugGeometry
 
@@ -78,10 +84,15 @@ export function MountedWatchPreview({
       }
 
   return (
-    <div style={{ position: 'relative', width: stageW, height: stageH, flex: '0 0 auto' }}>
+    <div aria-busy={!caseReady} style={{ position: 'relative', width: stageW, height: stageH, flex: '0 0 auto' }}>
+      {!caseReady && (fallbackUrl ? (
+        <img src={fallbackUrl} alt="" loading={loading} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
+      ) : (
+        <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: brand.colors.muted, fontSize: 13 }}>Loading watch…</span>
+      ))}
       {/* z1 — band halves; each slides into its lug channel on swap */}
       <AnimatePresence mode="popLayout" initial={false}>
-        {band && (
+        {caseReady && band && (
           <motion.div
             key={strap.key}
             exit={{ opacity: 0, transition: { duration: reducedMotion ? 0 : 0.14 } }}
@@ -127,11 +138,12 @@ export function MountedWatchPreview({
           position: 'absolute',
           ...frame,
           zIndex: 2,
+          visibility: caseReady ? 'visible' : 'hidden',
           filter: 'drop-shadow(0 14px 22px rgba(26,20,16,0.18))',
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={caseImage} src={caseUrl} onError={() => onCaseError(caseUrl)} alt="" loading={loading} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+        <img ref={caseImage} src={caseUrl} onLoad={() => setLoadedCaseUrl(caseUrl)} onError={() => onCaseError(caseUrl)} alt="" loading={loading} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
       </motion.div>
 
       <span style={srOnly}>

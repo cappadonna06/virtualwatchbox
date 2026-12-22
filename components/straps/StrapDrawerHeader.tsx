@@ -38,14 +38,9 @@ export function StrapDrawerHeader({
         Collection
       </Link>
 
-      {/* Title — desktop (single line, matches mobile copy) */}
-      <div className="sd-head-d">
-        <h1 style={{ ...masthead.title, whiteSpace: 'nowrap' }}>The Strap Drawer</h1>
-      </div>
-      {/* Title — mobile is a single line, no eyebrow */}
-      <h1 className="sd-head-m" style={masthead.title}>The Strap Drawer</h1>
+      <h1 style={masthead.title}>The Strap Drawer</h1>
 
-      {/* Toolbar row: Add Strap + stats on one line */}
+      {/* Toolbar row: Add strap + stats on one line */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', marginTop: 18 }}>
         {/* Desktop: dark primary button */}
         <button onClick={onAdd} className="sd-add-d" style={{
@@ -53,7 +48,7 @@ export function StrapDrawerHeader({
           letterSpacing: 0, padding: '11px 20px', background: brand.colors.primary, color: brand.colors.onDark,
           border: 'none', borderRadius: brand.radius.btn, cursor: 'pointer',
         }}>
-          <StrapIcon name="plus" size={14} /> Add Strap
+          <StrapIcon name="plus" size={14} /> Add strap
         </button>
         {/* Mobile: outline pill */}
         <button onClick={onAdd} className="sd-add-m" style={{
@@ -61,7 +56,7 @@ export function StrapDrawerHeader({
           padding: '11px 16px', background: brand.colors.slot, color: brand.colors.ink,
           border: `1px solid ${brand.colors.borderLight}`, borderRadius: 9, cursor: 'pointer',
         }}>
-          <StrapIcon name="plus" size={15} color={brand.colors.gold} sw={2} /> Add Strap
+          <StrapIcon name="plus" size={15} color={brand.colors.primary} sw={2} /> Add strap
         </button>
 
         {strapCount > 0 && (
@@ -69,8 +64,7 @@ export function StrapDrawerHeader({
             {/* Desktop: full stats pill */}
             <div className="sd-stats-d" style={{
               alignItems: 'center', gap: 14, flexWrap: 'wrap',
-              background: brand.colors.slot, border: `1px solid ${brand.colors.borderMid}`, borderRadius: brand.radius.lg,
-              padding: '13px 22px', boxShadow: brand.shadow.xs, width: 'fit-content',
+              padding: '10px 6px', width: 'fit-content',
             }}>
               <Stat value={strapCount} label={strapCount === 1 ? 'strap' : 'straps'} />
               <Dot />

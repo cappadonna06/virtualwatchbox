@@ -343,8 +343,8 @@ function AuthPageInner() {
                   style={{
                     width: '100%',
                     padding: '12px 20px',
-                    background: busy ? brand.colors.muted : brand.colors.ink,
-                    color: brand.colors.bg,
+                    background: busy || !email.trim() ? brand.colors.borderMid : brand.colors.primary,
+                    color: busy || !email.trim() ? brand.colors.mutedDark : brand.colors.onDark,
                     border: 'none',
                     borderRadius: brand.radius.md,
                     fontFamily: brand.font.sans,
@@ -355,7 +355,7 @@ function AuthPageInner() {
                     transition: `background ${brand.transition.fast}`,
                   }}
                 >
-                  {authState === 'sending' ? 'Sending…' : 'Send Magic Link'}
+                  {authState === 'sending' ? 'Sending…' : 'Send magic link'}
                 </button>
               </form>
             </>

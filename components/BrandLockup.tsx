@@ -14,10 +14,11 @@ export function BrandMark({ tone = 'light', size = 34 }: { tone?: Tone; size?: n
   )
 }
 
-export function BrandLogo({ tone = 'light', className, width = 286 }: { tone?: Tone; className?: string; width?: number }) {
+export function BrandLogo({ tone = 'light', className, width = 286, responsive = true }: { tone?: Tone; className?: string; width?: number; responsive?: boolean }) {
   const { mark, wordmark, lockup } = brandIdentity
+  const height = width * lockup.height / lockup.width
   return (
-    <svg aria-hidden="true" focusable="false" className={className} viewBox={`0 0 ${lockup.width} ${lockup.height}`} width={width} height={width * lockup.height / lockup.width} style={{ maxWidth: '100%', height: 'auto' }}>
+    <svg aria-hidden="true" focusable="false" className={className} viewBox={`0 0 ${lockup.width} ${lockup.height}`} width={width} height={height} style={responsive ? { maxWidth: '100%', height: 'auto' } : { width, height }}>
       <path d={mark.path} fill={tone === 'dark' ? brand.colors.onDark : brand.colors.primary} />
       <path d={wordmark.path} transform={`translate(${lockup.wordmarkX} 0)`} fill={tone === 'dark' ? brand.colors.onDark : brand.colors.ink} />
     </svg>

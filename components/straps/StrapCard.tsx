@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { brand } from '@/lib/brand'
 import type { StrapWatchOverride, UserStrap } from '@/types/watch'
 import {
@@ -9,7 +10,7 @@ import {
   fitBasis,
 } from '@/lib/strapCompatibility'
 import { materialLabel } from '@/lib/strapDrawer/constants'
-import { findTemplatePhoto } from '@/lib/strapTemplates'
+import { findTemplate, findTemplatePhoto } from '@/lib/strapTemplates'
 import { StrapPhotoFallback } from './StrapPhotoFallback'
 import { Kicker, SpecBadge, StrapIcon, PrimaryBtn, strapTitle, type StrapDrawerWatch } from './atoms'
 
@@ -124,29 +125,39 @@ export function StrapGrid({
   )
 }
 
+const drawerExamples = ['leather-suede-sand', 'fabric-sailcloth-charcoal', 'rubber-tropical-oxblood']
+  .flatMap(id => {
+    const template = findTemplate(id)
+    return template?.imageUrl ? [template] : []
+  })
+
 export function EmptyDrawer({ onAdd }: { onAdd: () => void }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-      <div style={{
-        maxWidth: 460, width: '100%', textAlign: 'center',
-        background: brand.colors.white, border: `1px solid ${brand.colors.borderMid}`, borderRadius: brand.radius.xl,
-        padding: '52px 40px', boxShadow: brand.shadow.xs,
-      }}>
-        <div style={{
-          width: 56, height: 56, margin: '0 auto 22px', borderRadius: '50%',
-          background: brand.colors.bg, border: `1px solid ${brand.colors.border}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <div style={{ width: 9, height: 30, borderRadius: 3, background: brand.colors.borderLight, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4)' }} />
-        </div>
-        <h2 style={{ fontFamily: brand.font.serif, fontSize: 28, fontWeight: 400, color: brand.colors.ink, margin: '0 0 12px' }}>Your strap drawer is empty</h2>
-        <p style={{ fontFamily: brand.font.sans, fontSize: 15, lineHeight: 1.65, color: brand.colors.mutedDark, margin: '0 auto 26px', maxWidth: 340 }}>
-          Track the leathers, rubbers, NATOs and bracelets you swap between. We&rsquo;ll tell you which watches each one fits.
+    <section style={{
+      display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+      alignItems: 'center', gap: 'clamp(24px, 5vw, 72px)', padding: 'clamp(24px, 4vw, 48px) 0',
+      borderTop: `1px solid ${brand.colors.border}`,
+    }}>
+      <div style={{ maxWidth: 440 }}>
+        <h2 style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, color: brand.colors.ink, margin: '0 0 12px', lineHeight: 1.1 }}>A different look for your watches.</h2>
+        <p style={{ fontFamily: brand.font.sans, fontSize: 15, lineHeight: 1.65, color: brand.colors.muted, margin: '0 0 24px' }}>
+          Add the straps you own and see which watches they fit.
         </p>
-        <PrimaryBtn onClick={onAdd}>
-          <StrapIcon name="plus" size={14} /> Add your first strap
-        </PrimaryBtn>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <PrimaryBtn onClick={onAdd}>
+            <StrapIcon name="plus" size={14} /> Add your first strap
+          </PrimaryBtn>
+          <Link href="/collection/straps/studio" style={{ color: brand.colors.primary, fontSize: 13, fontWeight: 500, textUnderlineOffset: 4 }}>Try Strap Studio →</Link>
+        </div>
       </div>
-    </div>
+      <figure style={{ margin: 0 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12, alignItems: 'center', background: brand.colors.paper, padding: 'clamp(12px, 3vw, 32px)' }}>
+          {drawerExamples.map(template => (
+            <img key={template.id} src={template.imageUrl} alt={`${template.color} ${template.subMaterial}`} width={180} height={230} style={{ width: '100%', height: 'auto', aspectRatio: '3 / 4', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+          ))}
+        </div>
+        <figcaption style={{ color: brand.colors.muted, fontSize: 12, padding: '12px 0' }}>Explore suede, sailcloth and rubber in Strap Studio.</figcaption>
+      </figure>
+    </section>
   )
 }

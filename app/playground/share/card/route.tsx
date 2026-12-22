@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
         color: brand.colors.onDark,
       }}>
         <div style={{ display: 'flex', width: 350, flexDirection: 'column', flexShrink: 0 }}>
-          <div style={{ display: 'flex', marginBottom: 25 }}><BrandLogo tone="dark" width={286} /></div>
+          <div style={{ display: 'flex', marginBottom: 25 }}><BrandLogo tone="dark" width={286} responsive={false} /></div>
           <div style={{ display: 'flex', flexDirection: 'column', fontSize: 59, lineHeight: 1.03 }}>
             {share.challenge ? <span>{draftName(share.challenge)}</span> : <><span>Shared</span><span>Playground Box</span></>}
           </div>
