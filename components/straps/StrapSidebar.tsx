@@ -119,7 +119,7 @@ function SidebarContent({ strap, watches, overrides, onClose, onSetOverride, onR
             {strap.color}{strap.subMaterial ? ` · ${strap.subMaterial} ${materialLabel(strap.material).toLowerCase()}` : ` ${materialLabel(strap.material).toLowerCase()}`}
           </div>
           {strap.notes && (
-            <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14.5, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14, paddingLeft: 12, borderLeft: `2px solid ${brand.colors.gold}` }}>{strap.notes}</div>
+            <div style={{ fontFamily: brand.font.serif, fontStyle: 'italic', fontSize: 14.5, color: brand.colors.inkSoft, lineHeight: 1.5, marginTop: 14 }}>{strap.notes}</div>
           )}
         </div>
 

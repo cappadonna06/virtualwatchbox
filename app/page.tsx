@@ -15,9 +15,9 @@ export default function HomePage() {
   return (
     <>
       <HomeShowcase />
+      <HeroCarousel />
       <StrapStudioPreview />
       <DiscoverPreview />
-      <HeroCarousel />
       <FeaturesSection />
       <OnYourRadar />
     </>

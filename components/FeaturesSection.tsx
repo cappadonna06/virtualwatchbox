@@ -110,8 +110,7 @@ export default function FeaturesSection() {
               fontFamily: brand.font.sans,
               fontSize: brand.text.label,
               fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              letterSpacing: 0,
               color: brand.colors.goldDeep,
               textDecoration: 'none',
               display: 'inline-flex',
@@ -211,33 +210,13 @@ function FeaturedStory({ item }: { item: NewsItem }) {
             ◷
           </div>
         )}
-        {/* Featured pill */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 16,
-            left: 16,
-            padding: '7px 13px',
-            background: brand.colors.ink,
-            borderRadius: brand.radius.pill,
-            fontFamily: brand.font.sans,
-            fontSize: brand.text.labelSm,
-            fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: brand.colors.bg,
-          }}
-        >
-          Featured
-        </div>
       </div>
       <div
         style={{
           fontFamily: brand.font.sans,
           fontSize: brand.text.label,
           fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          letterSpacing: 0,
           color: brand.colors.muted,
           marginBottom: 10,
         }}
@@ -360,8 +339,7 @@ function SideRow({
             fontFamily: brand.font.sans,
             fontSize: brand.text.labelSm,
             fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
+            letterSpacing: 0,
             color: brand.colors.muted,
             marginBottom: 6,
           }}

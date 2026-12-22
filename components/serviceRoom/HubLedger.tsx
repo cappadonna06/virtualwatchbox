@@ -104,7 +104,7 @@ export function HubLedger({ watches, now, onPick, onLog, activeId, isMobile }: L
             const ws = warrantyStatus(sw, now)
             return (
               <div key={sw.watch.id} onClick={() => onPick(sw)} style={{
-                background: brand.colors.white, border: `1px solid ${brand.colors.border}`, borderLeft: `3px solid ${st.dot}`,
+                background: brand.colors.white, border: `1px solid ${brand.colors.border}`,
                 borderRadius: brand.radius.lg, padding: 14, cursor: 'pointer',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

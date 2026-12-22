@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { brand } from '@/lib/brand'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Build a watch collection, keep its records and explore your next watch.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFFFF',
-    theme_color: '#163D46',
+    background_color: brand.colors.bg,
+    theme_color: brand.colors.primary,
     orientation: 'portrait-primary',
     scope: '/',
     lang: 'en',

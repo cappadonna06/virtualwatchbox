@@ -82,7 +82,7 @@ const btnPrimary: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: '0.08em',
+  letterSpacing: 0,
   padding: '9px 18px',
   background: brand.colors.ink,
   color: brand.colors.bg,
@@ -98,7 +98,7 @@ const btnSecondary: React.CSSProperties = {
   fontFamily: brand.font.sans,
   fontSize: 12,
   fontWeight: 600,
-  letterSpacing: '0.08em',
+  letterSpacing: 0,
   padding: '9px 18px',
   background: 'transparent',
   color: brand.colors.ink,
@@ -246,7 +246,7 @@ export default function WatchSidebar({
         )}
       </div>
 
-      <div style={{ position: 'relative', width: 160, maxWidth: '100%', margin: '0 auto 16px', aspectRatio: '1/1' }}>
+      <div className="watch-sidebar-photo" style={{ position: 'relative', width: 160, maxWidth: '100%', margin: '0 auto 16px', aspectRatio: '1/1' }}>
         <WatchImageOrDial
           watch={watch}
           fill
@@ -263,7 +263,7 @@ export default function WatchSidebar({
       </div>
 
       <div style={{ ...metaLabel, marginBottom: 4 }}>
-        {watch.brand.toUpperCase()}
+        {watch.brand}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 3 }}>
         {isOwnedWatch ? (

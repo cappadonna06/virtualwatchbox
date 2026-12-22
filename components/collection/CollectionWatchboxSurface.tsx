@@ -11,6 +11,7 @@ import ResponsiveSidebarSheet from './ResponsiveSidebarSheet'
 import WatchBox from './WatchBox'
 import WatchboxConfigControls from './WatchboxConfigControls'
 import WatchSidebar from './WatchSidebar'
+import CollectionWatchIndex from './CollectionWatchIndex'
 
 const PREVIEW_WIDTH_PADDING = 38
 const PREVIEW_HEIGHT_PADDING = 45
@@ -194,7 +195,7 @@ export default function CollectionWatchboxSurface({
   const watchboxContainerWidth = columnWidth > 0
     ? columnWidth
     : (isMobile ? screenWidth - 40 : Math.max(200, screenWidth - 444))
-  const watchboxMaxHeight = isMobile ? 300 : 480
+  const watchboxMaxHeight = isMobile ? 350 : 440
   const slotPad = watchboxSlotPadding(isMobile)
   const watchboxSlotWidth = screenWidth > 0
     ? Math.floor(
@@ -337,14 +338,15 @@ export default function CollectionWatchboxSurface({
       )}
 
       <div
-        className="collection-grid"
-        style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 32, alignItems: 'start' }}
+        className="collection-grid collection-archive"
+        style={{ display: 'grid', gridTemplateColumns: 'minmax(285px, 0.83fr) minmax(0, 1.17fr)', gap: 32, alignItems: 'start' }}
       >
         {/* minWidth:0 keeps a fixed-width descendant from blowing out
             the 1fr track; without it, the page scrolls horizontally
             on mobile. The ref + ResizeObserver lets the slot-grid math
             use the column's actual rendered width instead of estimating
             from window.innerWidth. */}
+        <div className="collection-object-stage" style={{ minWidth: 0, background: brand.colors.paper }}>
         <div ref={columnRef} style={{ minWidth: 0 }}>
           <div
             style={{
@@ -377,13 +379,13 @@ export default function CollectionWatchboxSurface({
               showFirstSlotLabel={watches.length === 0}
             />
 
-            <div ref={customizerRef} className="configurator-wrap" style={{ marginTop: 10, position: 'relative' }}>
+            <div ref={customizerRef} className="configurator-wrap" style={{ marginTop: 14, position: 'relative' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
                 <span style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.muted }}>
                   {frame.label} · {lining.label} · {slotConfig.n} slots
                 </span>
                 <button
-                  onClick={() => setCustomizerOpen(open => !open)}
+                  onClick={() => isMobile ? setConfigOpen(true) : setCustomizerOpen(open => !open)}
                   aria-expanded={customizerOpen}
                   style={{
                     display: 'flex',
@@ -392,8 +394,8 @@ export default function CollectionWatchboxSurface({
                     fontFamily: brand.font.sans,
                     fontSize: 12,
                     fontWeight: 500,
-                    letterSpacing: '0.06em',
-                    padding: '5px 12px',
+                    letterSpacing: 0,
+                    padding: '8px 12px',
                     background: brand.colors.white,
                     color: brand.colors.muted,
                     border: `1px solid ${brand.colors.border}`,
@@ -467,19 +469,29 @@ export default function CollectionWatchboxSurface({
             Customize Watchbox
           </button>
         </div>
+        </div>
 
         <ResponsiveSidebarSheet
           active={Boolean(activeWatch)}
           onClose={() => setSelectedWatchId(null)}
           top={88}
         >
-          <WatchSidebar
-            watch={activeWatch}
-            sticky={false}
-            onRequestDelete={watch => setDeleteTarget(watch as ResolvedOwnedWatch)}
-            onRequestEdit={watch => setEditTarget(watch as ResolvedOwnedWatch)}
-          />
+          {activeWatch ? <>
+            <button type="button" className="collection-index-back" onClick={() => setSelectedWatchId(null)} style={{
+              border: 'none', borderBottom: `1px solid ${brand.colors.border}`, background: 'transparent',
+              width: '100%', fontSize: 13, color: brand.colors.muted, textAlign: 'left', padding: '0 0 12px', cursor: 'pointer',
+            }}>← Watch index</button>
+            <WatchSidebar
+              watch={activeWatch}
+              sticky={false}
+              onRequestDelete={watch => setDeleteTarget(watch as ResolvedOwnedWatch)}
+              onRequestEdit={watch => setEditTarget(watch as ResolvedOwnedWatch)}
+            />
+          </> : <CollectionWatchIndex watches={watches} selectedId={selectedWatchId} onSelect={setSelectedWatchId} />}
         </ResponsiveSidebarSheet>
+        <div className="collection-mobile-index">
+          <CollectionWatchIndex watches={watches} selectedId={selectedWatchId} onSelect={setSelectedWatchId} />
+        </div>
       </div>
 
       <AnimatePresence>

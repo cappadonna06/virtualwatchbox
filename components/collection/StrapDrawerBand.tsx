@@ -106,7 +106,6 @@ function Header({ strapCount, comboCount, variant }: { strapCount: number; combo
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: isMobile ? 12 : 24, flexWrap: 'wrap', marginBottom: isMobile ? 14 : 22 }}>
       <div>
-        <div style={{ fontFamily: brand.font.sans, fontSize: isMobile ? 11 : 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: isMobile ? 7 : 10 }}>Also in your collection</div>
         <h2 style={{ fontFamily: brand.font.serif, fontSize: isMobile ? 26 : 34, fontWeight: 400, lineHeight: isMobile ? 1 : 1.04, color: brand.colors.ink, margin: '0 0 8px' }}>The Strap Drawer</h2>
         {isMobile
           ? <div style={{ fontFamily: brand.font.sans, fontSize: 12, color: brand.colors.muted }}>{strapCount} straps · {comboCount} combinations</div>
@@ -148,7 +147,6 @@ function Promo({ variant }: { variant: 'desktop' | 'mobile' }) {
   return (
     <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'center', justifyContent: 'space-between', gap: 18, flexWrap: 'wrap', flexDirection: isMobile ? 'column' : 'row' }}>
       <div>
-        <div style={{ fontFamily: brand.font.sans, fontSize: 11, fontWeight: 600, letterSpacing: 0, color: brand.colors.goldDeep, marginBottom: isMobile ? 7 : 10 }}>Also in your collection</div>
         <h2 style={{ fontFamily: brand.font.serif, fontSize: isMobile ? 26 : 34, fontWeight: 400, lineHeight: 1.04, color: brand.colors.ink, margin: '0 0 8px' }}>The Strap Drawer</h2>
         <p style={{ fontFamily: brand.font.sans, fontSize: isMobile ? 14 : 15, color: brand.colors.mutedDark, lineHeight: 1.55, margin: 0, maxWidth: 440 }}>
           Track the leathers, rubbers, NATOs, and bracelets you swap between. We&rsquo;ll tell you which of your watches each one fits.

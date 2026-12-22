@@ -17,37 +17,37 @@ export const brand = {
 
   colors: {
     bg: '#FFFFFF',
-    slot: '#F8FAFA',
-    ink: '#17282C',
-    inkSoft: '#34464B',
-    muted: '#52666B',
-    mutedDark: '#465B60',
-    faint: '#829397',
-    paper: '#EEF2F2',
-    paperWarm: '#F3F5F4',
-    primary: '#163D46',
-    primaryHover: '#24535C',
-    signal: '#B64028',
-    signalOnDark: '#F28A69',
+    slot: '#F8F9F8',
+    ink: '#202321',
+    inkSoft: '#3A433D',
+    muted: '#626A63',
+    mutedDark: '#4D5850',
+    faint: '#7A857C',
+    paper: '#F1F2F1',
+    paperWarm: '#E9EDE9',
+    primary: '#252D28',
+    primaryHover: '#414F46',
+    signal: '#743C48',
+    signalOnDark: '#E6B4BC',
     // Legacy accent keys are kept for existing selection, action and chart callers.
-    gold: '#ABD1CB',
-    goldDeep: '#15575C',
-    goldWash: 'rgba(22,61,70,0.07)',
-    goldLine: 'rgba(22,61,70,0.28)',
-    dark: '#142B30',
+    gold: '#A6B7A8',
+    goldDeep: '#385647',
+    goldWash: 'rgba(56,86,71,0.07)',
+    goldLine: 'rgba(56,86,71,0.28)',
+    dark: '#252D28',
     trayStart: '#C99A5B',
     trayEnd: '#B6863F',
     white: '#FFFFFF',
-    border: '#DDE4E4',
-    borderMid: '#D2DCDC',
-    borderLight: '#B1C0C2',
-    borderSlot: '#A9BCBC',
-    heroDark1: '#163D46',
-    heroDark2: '#102B32',
-    onDark: '#F5FAFA',
-    onDarkMuted: '#C2D7D8',
-    placeholderStart: '#EEF2F2',
-    placeholderEnd: '#DBE3E3',
+    border: '#DCE0DC',
+    borderMid: '#D2D8D2',
+    borderLight: '#B7C0B7',
+    borderSlot: '#ABB8AE',
+    heroDark1: '#252D28',
+    heroDark2: '#1D2520',
+    onDark: '#FFFFFF',
+    onDarkMuted: '#CDD8CE',
+    placeholderStart: '#F1F2F1',
+    placeholderEnd: '#E3E7E3',
   },
 
   /** Ownership status badge colors */
@@ -77,10 +77,10 @@ export const brand = {
     excluded:    { bg: '#F3EEE7', text: '#A89880', dot: '#D4CBBF' },
     unknown:     { bg: '#FBF3DC', text: '#8A6A10', dot: '#C9A84C' },
     destructive: '#8A2020',
-    /** Lug-width spec badge — gold-wash chip */
-    widthBadge:  { bg: '#FBF6EA', text: '#A8862F', border: 'rgba(201,168,76,0.35)' },
+    /** Lug-width spec badge */
+    widthBadge:  { bg: '#E9EDE9', text: '#385647', border: 'rgba(56,86,71,0.28)' },
     /** Plain spec badge — material / style */
-    plainBadge:  { bg: '#F6F1E9', text: '#6F6353' },
+    plainBadge:  { bg: '#F1F2F1', text: '#626A63' },
   },
 
   /**
@@ -123,9 +123,9 @@ export const brand = {
   },
 
   font: {
-    /** Source Serif 4, display and editorial titles */
+    /** Baskervville, display and editorial titles */
     serif: 'var(--font-display)',
-    /** Instrument Sans, interface and text */
+    /** Geist, interface and text */
     sans: 'var(--font-ui)',
   },
 
@@ -185,7 +185,7 @@ export const brand = {
     lg:   '0 4px 24px rgba(26,20,16,0.06)',
     xl:   '0 8px 24px rgba(26,20,16,0.13)',
     drop: 'drop-shadow(0 8px 16px rgba(26,20,16,0.10))',
-    gold: '0 0 0 1px rgba(22,61,70,0.28), 0 4px 14px rgba(22,61,70,0.08)',
+    gold: '0 0 0 1px rgba(56,86,71,0.28), 0 4px 14px rgba(56,86,71,0.08)',
   },
 
   /** Transition shorthand strings */
@@ -228,19 +228,19 @@ export const brand = {
    */
   studio: {
     /** Page canvas — site cream with a faint white halo behind the watch. */
-    canvas: '#F8FAFA',
+    canvas: '#F8F9F8',
     /** Flat background fallback (matches colors.bg). */
-    void: '#F8FAFA',
+    void: '#F8F9F8',
     /** Panels / trays / dropdowns / sheets. */
     panel: '#FFFFFF',
     panelSolid: '#FFFFFF',
     /** Hairline borders (mirror colors.borderLight / colors.border). */
-    hairline: '#B1C0C2',
-    hairlineSoft: '#DDE4E4',
+    hairline: '#B7C0B7',
+    hairlineSoft: '#DCE0DC',
     /** Text tiers (mirror colors.ink / inkSoft / muted). */
-    textHi: '#17282C',
-    textMid: '#34464B',
-    textLow: '#52666B',
+    textHi: '#202321',
+    textMid: '#3A433D',
+    textLow: '#626A63',
     /** Soft warm shadow beneath the composite. */
     compositeShadow: '0 24px 44px rgba(26,20,16,0.14)',
   },

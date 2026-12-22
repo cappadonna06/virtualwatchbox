@@ -169,11 +169,11 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
               margin: 0,
             }}
           >
-            {mode === 'playground' ? 'Box Stats' : 'Collection Stats'}
+            {mode === 'playground' ? 'Box stats' : 'Collection stats'}
           </h2>
         </div>
 
-        <ModeTogglePill view={view} setView={setView} />
+        <StatsViewSwitcher view={view} setView={setView} />
       </div>
 
       <PortfolioValueRow watches={watches} mode={mode} />
@@ -187,7 +187,7 @@ export default function CollectionStats({ watches, mode = 'collection' }: Props)
   )
 }
 
-function ModeTogglePill({
+function StatsViewSwitcher({
   view,
   setView,
 }: {
@@ -199,11 +199,8 @@ function ModeTogglePill({
       role="tablist"
       style={{
         display: 'inline-flex',
-        gap: 4,
-        background: brand.colors.ink,
-        borderRadius: brand.radius.circle,
-        padding: 4,
-        boxShadow: '0 2px 10px rgba(26,20,16,0.10)',
+        gap: 20,
+        borderBottom: `1px solid ${brand.colors.border}`,
       }}
     >
       {(['overview', 'graphical'] as const).map(v => {
@@ -216,16 +213,16 @@ function ModeTogglePill({
             onClick={() => setView(v)}
             style={{
               fontFamily: brand.font.sans,
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: 0,
-              padding: '8px 20px',
-              borderRadius: brand.radius.circle,
+              fontSize: 13,
+              fontWeight: active ? 600 : 450,
+              padding: '12px 0',
+              minHeight: 40,
               border: 'none',
+              borderBottom: `2px solid ${active ? brand.colors.ink : 'transparent'}`,
               cursor: 'pointer',
-              background: active ? brand.colors.bg : 'transparent',
-              color: active ? brand.colors.ink : 'rgba(250,248,244,0.55)',
-              transition: `background ${brand.transition.fast}, color ${brand.transition.fast}`,
+              background: 'transparent',
+              color: active ? brand.colors.ink : brand.colors.muted,
+              transition: `border-color ${brand.transition.fast}, color ${brand.transition.fast}`,
             }}
           >
             {v === 'overview' ? 'Overview' : 'Graphical'}
@@ -256,10 +253,8 @@ function PortfolioValueRow({ watches, mode }: { watches: Props['watches']; mode:
   return (
     <div
       style={{
-        background: brand.colors.slot,
-        border: `1px solid ${brand.colors.border}`,
-        borderRadius: brand.radius.xl,
-        padding: '20px 24px',
+        borderBlock: `1px solid ${brand.colors.border}`,
+        padding: '24px 0',
         display: 'flex',
         flexWrap: 'wrap',
         gap: 24,

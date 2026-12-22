@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Source_Serif_4, Instrument_Sans } from 'next/font/google'
+import { Baskervville } from 'next/font/google'
+import localFont from 'next/font/local'
+import { brand } from '@/lib/brand'
 import './globals.css'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
@@ -10,25 +12,25 @@ import { CatalogProvider } from '@/lib/catalog/CatalogProvider'
 import SiteAnalytics from '@/components/SiteAnalytics'
 import { publicPages, SITE_URL } from '@/lib/siteMetadata'
 
-const display = Source_Serif_4({
+const display = Baskervville({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 })
 
-const ui = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const ui = localFont({
+  src: './fonts/geist-latin.woff2',
+  weight: '100 900',
   variable: '--font-ui',
   display: 'swap',
 })
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#163D46' },
+    { media: '(prefers-color-scheme: light)', color: brand.colors.bg },
+    { media: '(prefers-color-scheme: dark)', color: brand.colors.primary },
   ],
 }
 

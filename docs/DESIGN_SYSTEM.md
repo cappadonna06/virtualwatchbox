@@ -29,7 +29,7 @@ Exports a single `brand` object with:
 - **`brand.controls.dropdown`** — dropdown sizing and spacing tokens (`minWidth`, `triggerHeight`, `menuOffset`, `menuPadding`, `optionMinHeight`)
 - **`brand.status`** — ownership status badge `{ bg, text }` pairs
 - **`brand.condition`** — condition badge `{ bg, text }` pairs
-- **`brand.font`** — `serif` (`var(--font-cormorant)`) and `sans` (`var(--font-dm-sans)`)
+- **`brand.font`** — `serif` (`var(--font-display)`) and `sans` (`var(--font-ui)`)
 - **`brand.radius`** — border radius scale in px (`btn`, `sm`, `md`, `lg`, `xl`, `pill`)
 - **`brand.shadow`** — box shadow strings (`xs`, `sm`, `md`, `menu`, `lg`, `xl`, `drop`, `gold`)
 - **`brand.transition`** — transition shorthands (`fast`, `base`, `slide`, `sheet`, `smooth`)
@@ -57,7 +57,7 @@ Both layers reference the same underlying values. Do not introduce a third sourc
 
 1. **No new one-off hex values.** Any color added to a component must be in `brand.ts` first. If extending the palette (e.g. a new semantic status), add it to `brand` and then use it.
 
-2. **No new one-off font strings.** Always use `brand.font.serif` or `brand.font.sans` instead of hardcoding `var(--font-cormorant)` or `var(--font-dm-sans)`.
+2. **No new one-off font strings.** Always use `brand.font.serif` or `brand.font.sans` instead of hardcoding `var(--font-display)` or `var(--font-ui)`.
 
 3. **Radius, shadow, transition values must come from `brand`.** The scale exists — use it rather than introducing arbitrary pixel values.
 
@@ -78,7 +78,7 @@ The canonical product dropdown is the shared sort control in `components/collect
 - **Option copy** — use plain domain labels. For collection ordering, the canonical set is `Watchbox`, `Brand`, `Value`, `Type`.
 - **Trigger surface** — white fill, light border, compact 40px height, right-aligned chevron.
 - **Menu surface** — white card, 8px offset below trigger, rounded corners, elevated shadow, compact inner padding.
-- **Selected option** — subtle petrol wash, petrol outline and check, ink text.
+- **Selected option** — subtle woodland wash, full outline and check, ink text.
 - **Hover state** — warm slot-toned fill, not browser blue.
 
 This control should feel like jewelry-case hardware, not OS chrome.

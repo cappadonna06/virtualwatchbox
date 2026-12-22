@@ -1,8 +1,8 @@
-# Virtual Watchbox / Contemporary Showroom
+# Virtual Watchbox / White Gallery
 
 ## Art direction
 
-An original, contemporary collector's showroom and working archive. The photography should have the presence of A Collected Man, the product should have NOMOS's precision, the editorial hierarchy should have Hodinkee's authority, and the interaction should evoke the pleasure of trying materials in Delugs' configurator. The visual identity is built around a deep petrol surface, graphite ink, white and mineral gray galleries, and a selective vermilion signal.
+An original, contemporary collector's showroom and working archive. The photography should have the presence of A Collected Man, the product should have NOMOS's precision, the editorial hierarchy should have Hodinkee's authority, and the interaction should evoke the pleasure of trying materials in Delugs' configurator. The visual identity uses a true white gallery, graphite ink, mineral gray object stages, muted woodland green and a restrained oxblood signal. An unadorned serif wordmark carries the name. The real watches and materials supply color and character.
 
 ## Color
 
@@ -11,29 +11,29 @@ An original, contemporary collector's showroom and working archive. The photogra
 | Role | Value | Usage |
 |---|---|---|
 | Gallery | `#FFFFFF` | Working canvas and open pages |
-| Mineral | `#EEF2F2` | Catalog image wells and secondary surfaces |
-| Graphite | `#17282C` | Primary ink and high-contrast text |
-| Petrol | `#163D46` | Brand stage, principal control and selection |
-| Signal | `#B64028` | Discrete attention, links/icons where appropriate |
-| Signal on dark | `#F28A69` | Accent on petrol surfaces |
-| Mist | `#ABD1CB` | Selection and light-on-dark treatment |
-| Text secondary | `#52666B` | Labels and supporting information |
+| Mineral | `#F1F2F1` | Catalog image wells and secondary surfaces |
+| Graphite | `#202321` | Primary ink and high-contrast text |
+| Forest ink | `#252D28` | Principal controls, type and selection |
+| Oxblood | `#743C48` | Discrete attention, links/icons where appropriate |
+| Signal on dark | `#E6B4BC` | Accent on dark ink surfaces |
+| Sage | `#A6B7A8` | Selection and light-on-dark treatment |
+| Text secondary | `#626A63` | Labels and supporting information |
 
 Legacy `gold`, `goldDeep`, `goldWash`, and `goldLine` retain their names for existing components but carry the new selection/brand accent palette. Use named primary/signal tokens in new UI. Materials, watch dials and service status have their own semantic colors. No decorative gold is added to make a section feel luxurious.
 
 ## Typography
 
-Source Serif 4 at 400–600 for upright display/feature headlines and object titles. Instrument Sans for body, controls, captions, specs and tabular figures. Use `brand.font.serif` and `brand.font.sans`; these map to next/font CSS variables `--font-display` and `--font-ui`. Page titles are direct and compact, section headings sit close to their content. Sentence case and legible sizes for metadata. Italic only for semantic emphasis and editorial quotes.
+Baskervville at regular weight for upright display headlines and object titles. Geist for body, controls, captions, specs and tabular figures. Use `brand.font.serif` and `brand.font.sans`; these map to next/font CSS variables `--font-display` and `--font-ui`. Page titles are direct and compact, section headings sit close to their content. Sentence case and legible sizes for metadata. Italic only for semantic emphasis and editorial quotes.
 
 ## Composition
 
-Homepage: interactive, accurately imaged watchbox at feature scale. Collector workspace: actual box, tools, records and compact factual summaries. Discover: object-led spread with the actual watch name, specs and reason to consider. Strap Studio: open photo stage, real strap swatches and useful fit. Service Room: ledger, horizon and documents. Public profile: user's own watches and imagery lead.
+Homepage: the interactive watchbox at feature scale, then a daily editorial selection with a photograph close-up and full-watch view. Collector workspace: a compact watch index next to the actual box, tools, records and factual summaries. The selected row opens the existing detail panel. Discover: object-led spread with the actual watch name, specs and reason to consider. Strap Studio: open photo stage, real strap swatches and useful fit. Service Room: ledger, horizon and documents. Public profile: user's own watches and imagery lead.
 
 Place each object on an appropriate background, with actual photography and the existing image pipeline. Keep the same visual identity across different compositions. Use a 1280px max-width with responsive grid and enough breathing room to appreciate the watches. Allow horizontal scrolling only where the control or gallery calls for it.
 
 ## Interaction
 
-Use the existing canonical WatchBox, CollectionWatchboxSurface, WatchSidebar, CatalogProvider and Studio controller. Maintain direct manipulation, keyboard and touch, selection, data storage and accurate composite behavior. A sample box is explicitly illustrative. Style buttons as direct actions with small radii, real drawers and menus for disclosure, and strong visible focus. Reserve shadows for material objects and actual overlays. Render cards only for independent content; use flat rows, rules and unboxed structure for working spaces.
+Use the existing canonical WatchBox, CollectionWatchboxSurface, WatchSidebar, CatalogProvider and Studio controller. Maintain direct manipulation, keyboard and touch, selection, data storage and accurate composite behavior. A sample box is explicitly illustrative. Style buttons as direct actions with small radii, real drawers and menus for disclosure, and strong visible focus. Use an underline, a whole-row tint or a full outline for selected states; side accent bars and inset left strokes are retired. Reserve shadows for material objects and actual overlays. Render cards only for independent content; use flat rows, rules and unboxed structure for working spaces.
 
 ## Copy and quality
 

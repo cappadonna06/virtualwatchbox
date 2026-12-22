@@ -142,40 +142,67 @@ const INITIAL_CAROUSEL: CarouselWatch[] = CAROUSEL_POOL.slice(0, CAROUSEL_COUNT)
 
 export default function HeroCarousel() {
   const [dateSeed, setDateSeed] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const [closeUp, setCloseUp] = useState(true)
   useEffect(() => setDateSeed(todayUTC()), [])
   const selection = useMemo(
     () => dateSeed ? pickSeeded(CAROUSEL_POOL, dateSeed, CAROUSEL_COUNT) : INITIAL_CAROUSEL,
     [dateSeed],
   )
-  if (!selection.length) return null
+  const watch = selection.find(item => item.id === activeId) ?? selection[0]
+  if (!watch) return null
+  const detailUrl = `/collection/add/${watch.id}?from=home`
 
   return (
-    <section className="home-watch-edit" style={{ borderTop: `1px solid ${brand.colors.border}`, padding: '46px clamp(20px, 4.4vw, 56px)' }}>
+    <section aria-labelledby="home-watch-edit-title" className="home-watch-edit" style={{ borderTop: `1px solid ${brand.colors.border}`, padding: '48px clamp(20px, 4.4vw, 56px)' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
-        <h2 style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 500, margin: 0 }}>Worth a closer look</h2>
-        <Link href="/collection/add?dest=explore" style={{ fontSize: 14, color: brand.colors.primary, fontWeight: 600, textUnderlineOffset: 4 }}>
-          Browse the catalog
-        </Link>
+        <h2 id="home-watch-edit-title" style={{ fontFamily: brand.font.serif, fontSize: brand.text.h2, fontWeight: 400, letterSpacing: '-0.035em', margin: 0 }}>Worth a closer look</h2>
+        <Link href="/collection/add?dest=explore" style={{ fontSize: 14, color: brand.colors.primary, fontWeight: 500, textUnderlineOffset: 4 }}>Browse the catalog →</Link>
       </div>
-      <div className="home-watch-edit-grid">
-        {selection.map(watch => (
-          <article key={watch.id} style={{ minWidth: 0 }}>
-            <div style={{ position: 'relative', background: brand.colors.paper, aspectRatio: '4 / 5', marginBottom: 12 }}>
-              <Link href={`/collection/add/${watch.id}?from=home`} aria-label={`View ${watch.brand} ${watch.model}`} className="home-watch-edit-image"
-                style={{ position: 'absolute', inset: '8% 13%', display: 'grid', placeItems: 'center' }}>
-                {watch.img ? <Image src={watch.img} alt={`${watch.brand} ${watch.model}`} fill sizes="(max-width: 767px) 42vw, 20vw" style={{ objectFit: 'contain' }} /> : <DialSVG {...watch.dialConfig} size={120} />}
-              </Link>
-              <WatchStateControl catalogWatchId={watch.id} source="hero" />
+      <div className="home-editorial-grid">
+        <div className="home-editorial-stage" style={{ background: brand.colors.paper, position: 'relative', overflow: 'hidden' }}>
+          <Link href={detailUrl} aria-label={`View ${watch.brand} ${watch.model}`} style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+            {watch.img ? (
+              <div className="home-editorial-photograph" style={{ position: 'absolute', inset: '5% 12%', transform: closeUp ? 'scale(2.25)' : 'scale(1)' }}>
+                <Image key={watch.id} src={watch.img} alt={`${watch.brand} ${watch.model}`} fill sizes="(max-width: 767px) 100vw, 1000px" quality={90} style={{ objectFit: 'contain' }} />
+              </div>
+            ) : <DialSVG {...watch.dialConfig} size={240} />}
+          </Link>
+          <div role="group" aria-label="Watch photograph view" style={{ position: 'absolute', bottom: 14, right: 14, display: 'flex', padding: 3, background: brand.colors.white, border: `1px solid ${brand.colors.border}` }}>
+            {[true, false].map(detail => (
+              <button key={String(detail)} type="button" aria-pressed={closeUp === detail} onClick={() => setCloseUp(detail)} style={{
+                border: 'none', padding: '9px 13px', minHeight: 36, cursor: 'pointer', fontSize: 12,
+                background: closeUp === detail ? brand.colors.primary : 'transparent', color: closeUp === detail ? brand.colors.onDark : brand.colors.muted,
+              }}>{detail ? 'Close-up' : 'Full watch'}</button>
+            ))}
+          </div>
+        </div>
+        <div className="home-editorial-information" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
+          <div aria-live="polite" style={{ paddingTop: 5 }}>
+            <p style={{ margin: '0 0 8px', fontSize: 14, fontWeight: 550, color: brand.colors.muted }}>{watch.brand}</p>
+            <h3 style={{ fontFamily: brand.font.serif, fontSize: 'clamp(32px, 4vw, 46px)', lineHeight: 1.04, fontWeight: 400, letterSpacing: '-0.035em', margin: '0 0 18px' }}>{watch.model}</h3>
+            <dl style={{ margin: 0, borderBlock: `1px solid ${brand.colors.border}`, padding: '13px 0', display: 'grid', gap: 12, fontSize: 13 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20 }}><dt style={{ color: brand.colors.muted }}>Reference</dt><dd style={{ margin: 0, textAlign: 'right', overflowWrap: 'anywhere' }}>{watch.ref}</dd></div>
+              {watch.dial && <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20 }}><dt style={{ color: brand.colors.muted }}>Dial</dt><dd style={{ margin: 0, textAlign: 'right' }}>{watch.dial}</dd></div>}
+              {watch.value > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', gap: 20 }}><dt style={{ color: brand.colors.muted }}>Estimated value</dt><dd style={{ margin: 0, fontWeight: 550, fontVariantNumeric: 'tabular-nums' }}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(watch.value)}</dd></div>}
+            </dl>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 18 }}>
+              <Link href={detailUrl} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '10px 18px', background: brand.colors.primary, color: brand.colors.onDark, borderRadius: brand.radius.btn, fontSize: 14, fontWeight: 500, textDecoration: 'none' }}>View watch →</Link>
+              <WatchStateControl catalogWatchId={watch.id} source="hero" layout="inline" />
             </div>
-            <Link href={`/collection/add/${watch.id}?from=home`} style={{ color: brand.colors.ink, textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'block' }}>
-              {watch.brand}<span style={{ display: 'block', fontWeight: 400 }}>{watch.model}</span>
-            </Link>
-            <p style={{ color: brand.colors.muted, fontSize: 12, margin: '5px 0 0', overflowWrap: 'anywhere' }}>{watch.ref}</p>
-            {watch.value > 0 && <p style={{ color: brand.colors.ink, fontSize: 14, margin: '5px 0 0', fontVariantNumeric: 'tabular-nums' }}>
-              {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(watch.value)} est.
-            </p>}
-          </article>
-        ))}
+          </div>
+          <div style={{ marginTop: 28 }}>
+            <span style={{ display: 'block', fontSize: 12, color: brand.colors.muted, marginBottom: 10 }}>Today’s selection</span>
+            <div role="group" aria-label="Select a featured watch" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: 7 }}>
+              {selection.map(item => (
+                <button key={item.id} type="button" title={`${item.brand} ${item.model}`} aria-label={`Preview ${item.brand} ${item.model}`} aria-pressed={watch.id === item.id} onClick={() => setActiveId(item.id)}
+                  style={{ position: 'relative', padding: 0, aspectRatio: '4 / 5', border: `1px solid ${watch.id === item.id ? brand.colors.ink : brand.colors.border}`, background: brand.colors.paper, cursor: 'pointer' }}>
+                  {item.img ? <Image src={item.img} alt="" fill sizes="90px" style={{ objectFit: 'contain', padding: '6px' }} /> : <DialSVG {...item.dialConfig} size={36} />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
