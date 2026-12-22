@@ -5,7 +5,7 @@ import { BrandLogo, BrandMark } from '@/components/BrandLockup'
 import { brand } from '@/lib/brand'
 
 export const metadata: Metadata = {
-  title: 'Brand identity | Virtual Watchbox',
+  title: 'Brand identity',
   robots: { index: false, follow: false },
 }
 
