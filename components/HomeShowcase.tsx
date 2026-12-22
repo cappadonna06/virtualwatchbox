@@ -8,14 +8,13 @@ import { useAuth } from '@/lib/auth/AuthProvider'
 import { trackHomeEntry, type HomeEntry } from '@/lib/launchAnalytics'
 import { SAMPLE_BOX_WATCHES as showcaseWatches } from '@/lib/sampleBox'
 import { FRAMES } from '@/lib/frameConfig'
+import { collectorDestinations } from '@/lib/siteMetadata'
 import WatchBox from '@/components/collection/WatchBox'
 import CollectionSection from '@/components/collection/CollectionSection'
 
 const finishes = ['pale-ash', 'dark-walnut', 'carbon'].flatMap(id => FRAMES.filter(frame => frame.id === id))
 const destinations = [
-  { title: 'My Collection', description: 'Keep what you own', href: '/collection', entry: 'collection' },
-  { title: 'Playground', description: 'Build a dream box', href: '/playground', entry: 'playground' },
-  { title: 'Strap Studio', description: 'Try new combinations', href: '/collection/straps/studio', entry: 'strap_studio' },
+  ...collectorDestinations,
   { title: 'Service Room', description: 'Care for your watches', href: '/service-room', entry: 'service_room' },
 ] satisfies { title: string; description: string; href: string; entry: HomeEntry }[]
 
@@ -46,7 +45,7 @@ export default function HomeShowcase() {
               lineHeight: 1.02, letterSpacing: '-0.042em', margin: 0,
             }}>Your watches.<br />Your watchbox.</h1>
             <p style={{ fontSize: 17, lineHeight: 1.62, maxWidth: '35ch', color: brand.colors.muted, margin: '24px 0 30px' }}>
-              Build your collection, keep its records and try the watches you’re considering.
+              Track the watches you own, try a different strap or build a box around the watches you want.
             </p>
             <div className="home-showcase-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '9px 20px', alignItems: 'center' }}>
               <Link href="/collection/add" onClick={buildWatchbox} className="showcase-primary" style={{

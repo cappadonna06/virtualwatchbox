@@ -10,7 +10,7 @@ import { CollectionSessionProvider } from './collection/CollectionSessionProvide
 import { WatchImagesProvider } from '@/lib/watchImages/WatchImagesProvider'
 import { CatalogProvider } from '@/lib/catalog/CatalogProvider'
 import SiteAnalytics from '@/components/SiteAnalytics'
-import { publicPages, SITE_URL } from '@/lib/siteMetadata'
+import { SITE_URL } from '@/lib/siteMetadata'
 
 const display = Baskervville({
   subsets: ['latin'],
@@ -76,32 +76,10 @@ export const metadata: Metadata = {
   },
 }
 
-const STRUCTURED_DATA = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Virtual Watchbox',
-    url: SITE_URL,
-    description: publicPages['/'].description,
-    inLanguage: 'en-US',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Virtual Watchbox',
-    url: SITE_URL,
-    logo: `${SITE_URL}/icon.svg`,
-  },
-]
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${ui.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
-        />
         <AuthProvider>
           <CatalogProvider>
             <CollectionSessionProvider>

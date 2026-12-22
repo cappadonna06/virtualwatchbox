@@ -91,7 +91,7 @@ export default function PlaygroundPage() {
 function PlaygroundIntro() {
   return (
     <section style={{ padding: 'clamp(24px, 5vw, 56px)' }}>
-      <h1 style={masthead.title}>Build a Dream Watch Collection</h1>
+      <h1 style={masthead.title}>Playground</h1>
       <p style={{ ...masthead.subtitle, marginTop: 8 }}>{publicPages['/playground'].description}</p>
       <Link href="/collection/add?dest=playground" style={{ color: brand.colors.goldDeep, display: 'inline-block', marginTop: 16 }}>
         Browse watches →
@@ -414,7 +414,7 @@ function PlaygroundPageInner() {
         <div style={{ padding: '28px 20px 0' }}>
           <WatchboxHeader
             title="Playground"
-            subtitle="Try different watches in a box of your own."
+            subtitle="Build and share a dream watch box."
             selector={{
               value: activeBoxId,
               options: boxOptions,
@@ -458,7 +458,7 @@ function PlaygroundPageInner() {
                 Playground
               </h1>
               <p style={masthead.subtitle}>
-                Try different watches in a box of your own.
+                Build and share a dream watch box.
               </p>
             </div>
           </div>

@@ -110,15 +110,15 @@ function Masthead({ c, isMobile, stacked }: { c: StudioController; isMobile: boo
       >
         <span aria-hidden="true" style={{ fontSize: isMobile ? 14 : 15 }}>←</span> {back.label}
       </Link>
-      <div
+      <h1
         style={{
-          justifySelf: 'center', font: `600 ${isMobile ? 10.5 : 12}px ${brand.font.sans}`,
+          margin: 0, justifySelf: 'center', font: `600 ${isMobile ? 10.5 : 12}px ${brand.font.sans}`,
           letterSpacing: 0, color: brand.colors.primary,
           whiteSpace: 'nowrap', gridColumn: stacked ? '1 / -1' : undefined, gridRow: stacked ? 2 : undefined,
         }}
       >
         Strap Studio
-      </div>
+      </h1>
       <div style={{
         justifySelf: 'end', display: 'flex', flexWrap: stacked ? 'wrap' : undefined,
         justifyContent: 'flex-end', alignItems: 'center', gap: 8,
@@ -188,7 +188,7 @@ function CaptionBlock({ c, isMobile }: { c: StudioController; isMobile: boolean 
         padding: '0 12px',
       }}
     >
-      <h1
+      <h2
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -206,7 +206,7 @@ function CaptionBlock({ c, isMobile }: { c: StudioController; isMobile: boolean 
       >
         {w ? `${w.brand} ${w.model}`.trim() : 'Select a watch'}
         {w?.lugWidthMm != null && <SpecBadge tone="width">{w.lugWidthMm} mm</SpecBadge>}
-      </h1>
+      </h2>
       <div style={{ height: isMobile ? 22 : 26, marginTop: 2 }}>
         <AnimatePresence mode="wait">
           <motion.div

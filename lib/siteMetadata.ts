@@ -2,6 +2,12 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://virtualwatchbox.com'
 
+export const collectorDestinations = [
+  { title: 'My Collection', description: 'Track the watches you own', href: '/collection', entry: 'collection' },
+  { title: 'Playground', description: 'Build a dream watch box', href: '/playground', entry: 'playground' },
+  { title: 'Strap Studio', description: 'Preview straps on a watch', href: '/collection/straps/studio', entry: 'strap_studio' },
+] as const
+
 export const privatePageMetadata: Metadata = {
   alternates: null,
   openGraph: null,
@@ -11,16 +17,16 @@ export const privatePageMetadata: Metadata = {
 
 export const publicPages = {
   '/': {
-    title: 'Virtual Watchbox | Watch Collection Tracker & Dream Boxes',
-    description: 'Organize your watches in a virtual watch box. Track service records, try new straps and build a dream collection for free.',
+    title: 'Virtual Watchbox | Watch Collection Tracker',
+    description: 'Track the watches you own in a virtual watch box, build a dream collection in Playground and preview straps in Strap Studio. Start free without an account.',
   },
   '/collection': {
-    title: 'Watch Collection Tracker',
-    description: 'Organize the watches you own in a virtual watch box. Keep photos and ownership details together and see your collection at a glance.',
+    title: 'My Collection · Watch Collection Tracker',
+    description: 'Arrange the watches you own in a customizable watch box. Keep photos, purchase details and service records by reference. Sign in to sync across devices.',
   },
   '/playground': {
-    title: 'Build a Dream Watch Collection',
-    description: 'Build a dream watch box with real watch references, try different lineups, and plan what to buy next. Free to start without an account.',
+    title: 'Playground · Dream Watch Box Builder',
+    description: 'Build and share a dream watch box with real watch references. Compare lineups or try your next purchase alongside watches you already own.',
   },
   '/discover': {
     title: 'Discover Your Next Watch',
@@ -32,7 +38,7 @@ export const publicPages = {
   },
   '/collection/straps/studio': {
     title: 'Watch Strap Studio',
-    description: 'Preview different colors and materials on supported watch references, or compare a watch and strap side by side.',
+    description: 'Pair watches with leather, rubber and fabric straps. Preview a mounted strap on supported references and compare other pairings side by side.',
   },
   '/news': {
     title: 'Watch News',
@@ -52,12 +58,19 @@ export const publicPages = {
   },
 } satisfies Record<string, { title: string; description: string }>
 
+const publicRobots: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
+}
+
 export function publicPageMetadata(path: keyof typeof publicPages): Metadata {
   const { title, description } = publicPages[path]
   const socialTitle = path === '/' ? title : `${title} | Virtual Watchbox`
   return {
     title: path === '/' ? { absolute: title } : title,
     description,
+    robots: publicRobots,
     alternates: { canonical: path },
     openGraph: {
       type: 'website',
